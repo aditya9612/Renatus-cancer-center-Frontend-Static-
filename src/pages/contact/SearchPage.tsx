@@ -1,0 +1,108 @@
+import { ArrowRight, Search } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { PageHero } from '@/components/common/PageHero';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import { searchSiteContent } from '@/services/searchService';
+
+export default function SearchPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialQuery = searchParams.get('q') ?? '';
+  const [inputValue, setInputValue] = useState(initialQuery);
+
+  useDocumentMeta({
+    title: initialQuery ? `Search: ${initialQuery} | Renatus Cancer Centre` : 'Search | Renatus Cancer Centre',
+    description: 'Search treatments, specialist pathways, blogs, events, and FAQs at Renatus Cancer Centre.',
+    canonicalPath: '/search',
+  });
+
+  const results = useMemo(() => searchSiteContent(initialQuery), [initialQuery]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = inputValue.trim();
+    setSearchParams(cleaned ? { q: cleaned } : {});
+  };
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Site Search"
+        title="Search Renatus Cancer Centre"
+        description="Locate treatments, supportive care pathways, sample specialist profiles, articles, events, or Pune contact details."
+        breadcrumbs={[{ label: 'Search Results' }]}
+      />
+
+      <section className="section-padding bg-soft-white">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <form onSubmit={handleSubmit} className="flex gap-3">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-teal" />
+              <input
+                type="search"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                placeholder="Try: Breast Surgery, Medical Oncology, Nutrition, Pune..."
+                className="w-full rounded-xl border border-border-subtle bg-white py-3.5 pl-11 pr-4 text-sm text-navy shadow-sm focus:border-teal focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              className="rounded-xl bg-navy px-6 py-3.5 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
+            >
+              Search
+            </button>
+          </form>
+
+          <div className="mt-8">
+            {initialQuery.trim() ? (
+              <>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                  {results.length} result{results.length === 1 ? '' : 's'} for “{initialQuery}”
+                </p>
+
+                {results.length > 0 ? (
+                  <div className="mt-4 space-y-3">
+                    {results.map((item) => (
+                      <Link
+                        key={item.id}
+                        to={item.to}
+                        className="flex items-start justify-between gap-4 rounded-2xl border border-border-subtle bg-white p-5 editorial-shadow transition hover:border-teal/40"
+                      >
+                        <div>
+                          <span className="rounded-full bg-teal/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-teal">
+                            {item.category}
+                          </span>
+                          <h2 className="mt-2 font-serif text-xl font-semibold text-navy">
+                            {item.title}
+                          </h2>
+                          <p className="mt-1 text-sm text-muted">{item.snippet}</p>
+                        </div>
+                        <ArrowRight className="mt-2 h-4 w-4 shrink-0 text-teal" />
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="mt-6 rounded-2xl border border-border-subtle bg-white p-10 text-center">
+                    <h2 className="font-serif text-2xl font-semibold text-navy">
+                      No matching entries found
+                    </h2>
+                    <p className="mt-2 text-sm text-muted">
+                      Try broader terms like Oncology, Breast, Nutrition, Physiotherapy, or Contact.
+                    </p>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="rounded-2xl border border-border-subtle bg-white p-8 text-center">
+                <p className="font-serif text-xl text-navy">
+                  Enter a keyword above to search across the website.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

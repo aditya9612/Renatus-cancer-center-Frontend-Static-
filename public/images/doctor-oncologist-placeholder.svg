@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="bgOnc" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF3F7" />
+      <stop offset="100%" stop-color="#E2EBF2" />
+    </linearGradient>
+    <linearGradient id="accentOnc" x1="100" y1="150" x2="500" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#102B46" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#167C80" stop-opacity="0.1" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bgOnc)" />
+  <circle cx="300" cy="360" r="210" fill="url(#accentOnc)" />
+  <circle cx="300" cy="360" r="168" stroke="#C6A56B" stroke-opacity="0.4" stroke-width="1.5" />
+  <circle cx="300" cy="275" r="64" fill="#102B46" fill-opacity="0.2" />
+  <path
+    d="M174 522C174 446 230 396 300 396C370 396 426 446 426 522V560H174V522Z"
+    fill="#102B46"
+    fill-opacity="0.18"
+  />
+  <path d="M270 400L300 448L330 400" stroke="#167C80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="130" y="615" width="340" height="58" rx="29" fill="#FFFFFF" fill-opacity="0.9" stroke="#102B46" stroke-opacity="0.1" />
+  <text x="300" y="642" text-anchor="middle" fill="#102B46" font-family="Inter, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2">
+    MEDICAL ONCOLOGIST
+  </text>
+  <text x="300" y="661" text-anchor="middle" fill="#667085" font-family="Inter, sans-serif" font-size="12">
+    Visual Portrait Placeholder · Demo Profile
+  </text>
+</svg>

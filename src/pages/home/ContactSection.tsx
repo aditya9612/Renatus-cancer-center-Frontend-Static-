@@ -1,0 +1,113 @@
+import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { Reveal } from '@/components/animations/Reveal';
+import { SpotlightCard } from '@/components/animations/SpotlightCard';
+import { SectionHeading } from '@/components/common/SectionHeading';
+import { ContactForm } from '@/components/forms/ContactForm';
+import { HOSPITAL_INFO } from '@/data/hospital';
+
+export function ContactSection() {
+  return (
+    <section className="section-padding bg-soft-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Contact & Location"
+            title="Visit Renatus Cancer Centre in Pune"
+            description="Reach our reception desk directly by telephone or email, or explore directions to our Parvati Paytha centre near Saras Baug Road."
+          />
+        </Reveal>
+
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Verified Contact Details & Map Preview */}
+          <Reveal direction="left" className="space-y-6 lg:col-span-5">
+            <SpotlightCard
+              spotlightColor="rgba(22, 124, 128, 0.1)"
+              className="space-y-6 rounded-2xl border border-border-subtle bg-white p-7 editorial-shadow"
+            >
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal/10 text-teal">
+                  <Phone className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                    Phone
+                  </p>
+                  <a
+                    href={HOSPITAL_INFO.phoneHref}
+                    className="mt-1 block font-serif text-xl font-semibold text-navy transition hover:text-teal"
+                  >
+                    {HOSPITAL_INFO.phoneDisplay}
+                  </a>
+                  <p className="mt-0.5 text-xs text-muted">Click to call hospital reception</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 border-t border-border-subtle pt-5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal/10 text-teal">
+                  <Mail className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                    Email
+                  </p>
+                  <a
+                    href={HOSPITAL_INFO.emailHref}
+                    className="mt-1 block break-all font-serif text-lg font-semibold text-navy transition hover:text-teal"
+                  >
+                    {HOSPITAL_INFO.email}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 border-t border-border-subtle pt-5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal/10 text-teal">
+                  <MapPin className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                    Address
+                  </p>
+                  <address className="mt-1 not-italic text-sm leading-relaxed text-ink">
+                    {HOSPITAL_INFO.addressLine1}
+                    <br />
+                    {HOSPITAL_INFO.addressLine2}
+                  </address>
+                  <a
+                    href={HOSPITAL_INFO.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-teal hover:text-navy"
+                  >
+                    <span>Open in Google Maps</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+            </SpotlightCard>
+
+            {/* Interactive Map Preview */}
+            <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow">
+              <div className="flex items-center justify-between border-b border-border-subtle px-5 py-3">
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-navy">
+                  Map Preview · Parvati Paytha, Pune
+                </span>
+                <span className="text-[11px] text-muted">411009</span>
+              </div>
+              <iframe
+                title="Renatus Cancer Centre Pune Location Map"
+                src={HOSPITAL_INFO.openStreetMapEmbedUrl}
+                loading="lazy"
+                className="h-56 w-full border-0"
+              />
+            </div>
+          </Reveal>
+
+          {/* Contact Form */}
+          <Reveal direction="right" delay={0.08} className="lg:col-span-7">
+            <ContactForm />
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,36 @@
+:root {
+  /* Core Brand Palette — Renatus Cancer Centre */
+  --brand-primary: #102B46;
+  --brand-primary-deep: #0B1F33;
+  --brand-secondary: #167C80;
+  --brand-secondary-dark: #116265;
+  --brand-accent: #C6A56B;
+  --brand-accent-light: #DFC796;
+
+  /* RGB Tuples for Canvas & Dynamic Color-Mix */
+  --brand-primary-rgb: 16, 43, 70;
+  --brand-secondary-rgb: 22, 124, 128;
+  --brand-accent-rgb: 198, 165, 107;
+  --brand-mist-rgb: 123, 188, 192;
+  --brand-pearl-rgb: 245, 248, 250;
+
+  /* Surfaces & Typography */
+  --background-main: #F5F8FA;
+  --background-soft: #FFFFFF;
+  --text-primary: #102B46;
+  --text-body: #273444;
+  --text-secondary: #667085;
+  --border-hairline: #E2E8F0;
+
+  /* Glassmorphism Surfaces */
+  --glass-background: rgba(255, 255, 255, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.92);
+  --glass-dark-background: rgba(16, 43, 70, 0.72);
+  --glass-dark-border: rgba(198, 165, 107, 0.28);
+
+  /* Motion & Layout Tokens */
+  --animation-duration: 650ms;
+  --animation-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --section-spacing: clamp(56px, 7.5vw, 104px);
+  --container-width: 1280px;
+}

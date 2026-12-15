@@ -1,0 +1,52 @@
+import { ArrowLeft, CalendarCheck, Search } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+
+export default function NotFoundPage() {
+  useDocumentMeta({
+    title: 'Page Not Found | Renatus Cancer Centre',
+    description: 'The requested page could not be located on Renatus Cancer Centre.',
+    canonicalPath: '/404',
+  });
+
+  return (
+    <section className="flex min-h-[75vh] items-center justify-center bg-soft-white px-4 pb-20 pt-32">
+      <div className="max-w-xl rounded-2xl border border-border-subtle bg-white p-8 text-center editorial-shadow sm:p-12">
+        <span className="inline-block rounded-full bg-teal/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-teal">
+          404 · Page Not Found
+        </span>
+        <h1 className="mt-4 font-serif text-3xl font-semibold text-navy sm:text-4xl">
+          We Couldn’t Find That Page
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+          The page you visited may have been moved or does not exist. Explore our treatments,
+          search the site, or return to the Renatus Cancer Centre homepage.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
+          >
+            <ArrowLeft className="h-4 w-4 text-gold" />
+            <span>Back to Home</span>
+          </Link>
+          <Link
+            to="/search"
+            className="inline-flex items-center gap-2 rounded-lg border border-navy/20 bg-soft-white px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-navy transition hover:border-teal"
+          >
+            <Search className="h-4 w-4 text-teal" />
+            <span>Search Site</span>
+          </Link>
+          <Link
+            to="/book-appointment"
+            className="inline-flex items-center gap-2 rounded-lg border border-teal/30 bg-teal/5 px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-teal transition hover:bg-teal hover:text-white"
+          >
+            <CalendarCheck className="h-4 w-4" />
+            <span>Book Appointment</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

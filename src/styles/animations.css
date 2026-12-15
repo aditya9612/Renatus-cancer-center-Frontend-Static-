@@ -1,0 +1,382 @@
+/* ===================== KEYFRAMES & HERO / AURORA MOTION ===================== */
+
+@keyframes renatusFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes renatusFloatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0);
+  }
+}
+
+@keyframes renatusPulseRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes renatusShimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+@keyframes renatusMarqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes renatusBlobOrbit {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(22px, -18px, 0) scale(1.05);
+  }
+  66% {
+    transform: translate3d(-16px, 14px, 0) scale(0.97);
+  }
+}
+
+@keyframes renatusFloorGlide {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 64px;
+  }
+}
+
+@keyframes renatusRingOrbit1 {
+  0%, 100% {
+    transform: rotateX(66deg) rotateY(-16deg) rotateZ(0deg) translateZ(18px);
+  }
+  50% {
+    transform: rotateX(58deg) rotateY(14deg) rotateZ(180deg) translateZ(44px);
+  }
+}
+
+@keyframes renatusRingOrbit2 {
+  0%, 100% {
+    transform: rotateX(70deg) rotateY(20deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(62deg) rotateY(-14deg) rotateZ(-180deg);
+  }
+}
+
+@keyframes renatusAssemblyDropIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -68px, 46px) scale(0.9) rotateX(12deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(0, 6px, 0) scale(1.01) rotateX(-1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
+  }
+}
+
+@keyframes renatusAssemblyGlowFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes renatusMeshDrift {
+  0% {
+    transform: translate3d(-10px, -6px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, 8px, 0) scale(1.025);
+  }
+  100% {
+    transform: translate3d(-5px, 12px, 0) scale(1.01);
+  }
+}
+
+@keyframes renatusAuroraRibbon1 {
+  0%, 100% {
+    transform: translate3d(-3%, 0, 0) rotate(-3deg) scale(1, 0.96);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translate3d(4%, 22px, 0) rotate(2.5deg) scale(1.05, 1.07);
+    opacity: 0.5;
+  }
+}
+
+@keyframes renatusAuroraRibbon2 {
+  0%, 100% {
+    transform: translate3d(3%, 0, 0) rotate(2.5deg) scale(1.02, 0.95);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(-4%, -20px, 0) rotate(-2.5deg) scale(1.06, 1.05);
+    opacity: 0.48;
+  }
+}
+
+@keyframes renatusLiquidOrb1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
+  }
+  50% {
+    transform: translate3d(38px, 24px, 0) scale(1.08);
+    border-radius: 56% 44% 46% 54% / 42% 58% 42% 58%;
+  }
+}
+
+@keyframes renatusLiquidOrb2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    border-radius: 52% 48% 44% 56% / 54% 46% 54% 46%;
+  }
+  50% {
+    transform: translate3d(-40px, -28px, 0) scale(1.07);
+    border-radius: 42% 58% 56% 44% / 46% 54% 46% 54%;
+  }
+}
+
+@keyframes renatusLiquidOrb3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+  50% {
+    transform: translate3d(26px, -28px, 0) scale(1.1);
+  }
+}
+
+@keyframes renatusSlideProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes renatusLiquidGlassSheen {
+  0% {
+    transform: translateX(0) skewX(-18deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(350%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes renatusSlideInNext {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, 6px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes renatusSlideInPrev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28px, 6px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes renatusItemRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Header entrance animation inspired by NexaCare 360 AI (logo stays visible & stable) */
+@keyframes renatusHeaderSlideDown {
+  0% {
+    transform: translate3d(0, -5px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes renatusHeaderNavFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ===================== MIXKIT-INSPIRED LETTERBOX SLIDESHOW REVEALS ===================== */
+@keyframes renatusLetterboxCardLift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes renatusLetterboxMediaReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(16% 100% 16% 0%);
+    transform: translate3d(var(--lb-slide-x, 22px), 0, 0) scale(var(--lb-scale-from, 1.075));
+  }
+  16% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+    clip-path: inset(16% 0% 16% 0%);
+    transform: translate3d(calc(var(--lb-slide-x, 22px) * 0.22), 0, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0%);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes renatusLetterboxBarTop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -24%, 0);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(0, -68%, 0);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(0, -68%, 0);
+  }
+  96% {
+    opacity: 0;
+    transform: translate3d(0, -104%, 0);
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, -106%, 0);
+  }
+}
+
+@keyframes renatusLetterboxBarBottom {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 24%, 0);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(0, 68%, 0);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(0, 68%, 0);
+  }
+  96% {
+    opacity: 0;
+    transform: translate3d(0, 104%, 0);
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 106%, 0);
+  }
+}
+
+@keyframes renatusLetterboxCurtainSweep {
+  0% {
+    opacity: 0.92;
+    transform: translate3d(-100%, 0, 0);
+  }
+  26% {
+    opacity: 0.85;
+    transform: translate3d(-16%, 0, 0);
+  }
+  58% {
+    opacity: 0;
+    transform: translate3d(104%, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(104%, 0, 0);
+  }
+}
+
+@keyframes renatusLetterboxTextUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes renatusLetterboxRuleGrow {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}

@@ -1,0 +1,790 @@
+/* ===================== VISUAL EFFECTS, MOTION LAYERS & 3D DECKS ===================== */
+
+/* Top Scroll Progress Bar */
+.renatus-scroll-progress {
+  box-shadow: 0 0 12px rgba(var(--brand-accent-rgb), 0.55);
+}
+
+/* Shimmer CTA Sweep */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 46%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.28),
+      transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-shimmer:hover::after {
+  animation: renatusShimmerSweep 0.85s ease forwards;
+}
+
+/* Pulse Dot Status Indicator */
+.renatus-pulse-dot {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 9999px;
+}
+
+.renatus-pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 1.5px solid currentColor;
+  animation: renatusPulseRing 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Mouse-Tracking Spotlight Card */
+.renatus-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.32s var(--animation-easing),
+    box-shadow 0.32s ease,
+    border-color 0.32s ease;
+}
+
+.renatus-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      var(--spotlight-color, rgba(22, 124, 128, 0.12)),
+      transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.renatus-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.renatus-spotlight-card>* {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero Motion Background Layers */
+.renatus-hero-motion {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.renatus-hero-3d-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 840px;
+  perspective-origin: 50% 42%;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.renatus-hero-3d-floor {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: -24%;
+  height: 92%;
+  background-image:
+    linear-gradient(to right, rgba(var(--brand-accent-rgb), 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--brand-secondary-rgb), 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: rotateX(72deg) translateZ(-40px);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 6%, transparent 66%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 6%, transparent 66%);
+  animation: renatusFloorGlide 14s linear infinite;
+}
+
+.renatus-hero-3d-ring {
+  position: absolute;
+  border-radius: 9999px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.renatus-hero-3d-ring-1 {
+  width: clamp(260px, 42vw, 560px);
+  height: clamp(260px, 42vw, 560px);
+  top: -120px;
+  right: -40px;
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.24);
+  box-shadow:
+    inset 0 0 48px rgba(var(--brand-secondary-rgb), 0.1),
+    0 0 32px rgba(var(--brand-accent-rgb), 0.1);
+  animation: renatusRingOrbit1 22s ease-in-out infinite;
+}
+
+.renatus-hero-3d-ring-2 {
+  width: clamp(210px, 34vw, 440px);
+  height: clamp(210px, 34vw, 440px);
+  bottom: -140px;
+  left: 8%;
+  border: 1px dashed rgba(var(--brand-mist-rgb), 0.24);
+  animation: renatusRingOrbit2 26s ease-in-out infinite;
+}
+
+.renatus-hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: renatusBlobOrbit 16s ease-in-out infinite;
+}
+
+.renatus-hero-orb-1 {
+  width: 360px;
+  height: 360px;
+  top: -90px;
+  left: -80px;
+  background: rgba(var(--brand-secondary-rgb), 0.22);
+}
+
+.renatus-hero-orb-2 {
+  width: 320px;
+  height: 320px;
+  bottom: -80px;
+  right: -40px;
+  background: rgba(var(--brand-accent-rgb), 0.18);
+  animation-delay: -6s;
+}
+
+.renatus-hero-orb-3 {
+  width: 280px;
+  height: 280px;
+  top: 24%;
+  left: 44%;
+  background: rgba(var(--brand-mist-rgb), 0.14);
+  animation-delay: -10s;
+}
+
+.renatus-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.renatus-cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(var(--brand-accent-rgb), 0.65);
+  box-shadow:
+    0 0 18px rgba(var(--brand-accent-rgb), 0.34),
+    inset 0 0 10px rgba(var(--brand-secondary-rgb), 0.22);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 4;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+  mix-blend-mode: screen;
+}
+
+.renatus-cursor-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: radial-gradient(circle,
+      #ffffff 0%,
+      rgba(var(--brand-accent-rgb), 0.95) 60%,
+      rgba(var(--brand-secondary-rgb), 0.9) 100%);
+  box-shadow: 0 0 12px rgba(var(--brand-accent-rgb), 0.8);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 4;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+/* Staggered 3D Hero Sanctuary Assembly */
+.renatus-assembly-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 220px;
+  perspective: 1100px;
+  overflow: visible;
+  cursor: zoom-in;
+}
+
+.renatus-assembly-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1100px;
+  overflow: visible;
+}
+
+.renatus-assembly-glow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -7%;
+  height: 28%;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center,
+      rgba(var(--brand-accent-rgb), 0.32) 0%,
+      rgba(var(--brand-secondary-rgb), 0.24) 48%,
+      transparent 76%);
+  filter: blur(22px);
+  opacity: 0;
+  pointer-events: none;
+  animation: renatusAssemblyGlowFade 0.9s ease 1.15s forwards;
+}
+
+.renatus-assembly-layer {
+  position: absolute;
+  opacity: 0;
+  will-change: transform, opacity;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 22px 44px rgba(7, 20, 34, 0.45);
+  background: var(--brand-primary);
+}
+
+.renatus-assembly-primary {
+  left: 0;
+  top: 0;
+  width: 78%;
+  height: 82%;
+  z-index: 1;
+  animation: renatusAssemblyDropIn 0.78s cubic-bezier(0.22, 1.12, 0.36, 1) 0.15s forwards;
+}
+
+.renatus-assembly-secondary {
+  right: 8%;
+  bottom: 4%;
+  width: 44%;
+  height: 54%;
+  z-index: 2;
+  border-color: rgba(var(--brand-accent-rgb), 0.55);
+  animation: renatusAssemblyDropIn 0.74s cubic-bezier(0.22, 1.12, 0.36, 1) 0.65s forwards;
+}
+
+.renatus-assembly-tertiary {
+  right: 0;
+  top: 8%;
+  width: 32%;
+  height: 44%;
+  z-index: 3;
+  border-color: rgba(255, 255, 255, 0.45);
+  animation: renatusAssemblyDropIn 0.72s cubic-bezier(0.22, 1.12, 0.36, 1) 1.12s forwards;
+}
+
+/* Floating KPI Callout */
+.renatus-floating-kpi {
+  animation: renatusFloatSlow 4.8s ease-in-out infinite;
+}
+
+.renatus-floating-kpi-reverse {
+  animation: renatusFloatReverse 5.4s ease-in-out infinite;
+}
+
+/* Marquee Capabilities Strip */
+.renatus-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: renatusMarqueeScroll 34s linear infinite;
+}
+
+.renatus-marquee-strip:hover .renatus-marquee-track,
+.renatus-marquee-strip:focus-within .renatus-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Liquid Aurora Backdrop */
+.renatus-aurora-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.renatus-aurora-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.renatus-aurora-mesh {
+  position: absolute;
+  inset: -8%;
+  opacity: 0.34;
+  background-image: radial-gradient(rgba(var(--brand-secondary-rgb), 0.16) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 72% at 50% 48%, rgba(0, 0, 0, 0.85) 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 48%, rgba(0, 0, 0, 0.85) 20%, transparent 80%);
+  translate: 0 calc(var(--aurora-scroll-p, 0) * 24px);
+  animation: renatusMeshDrift 26s ease-in-out infinite alternate;
+  will-change: transform, translate;
+}
+
+.renatus-aurora-ribbon {
+  position: absolute;
+  left: -18%;
+  width: 136%;
+  height: clamp(200px, 28vw, 360px);
+  border-radius: 9999px;
+  filter: blur(58px);
+  opacity: 0.4;
+  will-change: transform, opacity;
+  transition: background 0.9s ease;
+}
+
+.renatus-aurora-ribbon-1 {
+  top: -6%;
+  translate: 0 calc(var(--aurora-scroll-p, 0) * -36px);
+  background: linear-gradient(105deg,
+      rgba(var(--brand-secondary-rgb), 0.24) 0%,
+      color-mix(in srgb, var(--pathway-accent, #167C80) 20%, rgba(var(--brand-accent-rgb), 0.22)) 52%,
+      rgba(var(--brand-mist-rgb), 0.24) 100%);
+  animation: renatusAuroraRibbon1 22s ease-in-out infinite;
+}
+
+.renatus-aurora-ribbon-2 {
+  bottom: -8%;
+  translate: 0 calc(var(--aurora-scroll-p, 0) * 38px);
+  background: linear-gradient(255deg,
+      rgba(var(--brand-accent-rgb), 0.2) 0%,
+      rgba(var(--brand-mist-rgb), 0.22) 48%,
+      color-mix(in srgb, var(--pathway-accent, #167C80) 18%, rgba(var(--brand-primary-rgb), 0.14)) 100%);
+  animation: renatusAuroraRibbon2 26s ease-in-out infinite;
+}
+
+.renatus-liquid-orb {
+  position: absolute;
+  border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
+  filter: blur(68px);
+  opacity: 0.42;
+  transition: background 0.85s ease;
+  will-change: transform, border-radius;
+}
+
+.renatus-liquid-orb-1 {
+  width: clamp(260px, 34vw, 460px);
+  height: clamp(260px, 34vw, 460px);
+  top: 4%;
+  left: -6%;
+  translate: 0 calc(var(--aurora-scroll-p, 0) * -44px);
+  background: radial-gradient(circle, color-mix(in srgb, var(--pathway-accent, #167C80) 56%, #7BBCC0), transparent 72%);
+  animation: renatusLiquidOrb1 16s ease-in-out infinite;
+}
+
+.renatus-liquid-orb-2 {
+  width: clamp(280px, 38vw, 500px);
+  height: clamp(280px, 38vw, 500px);
+  bottom: 0%;
+  right: -8%;
+  translate: 0 calc(var(--aurora-scroll-p, 0) * 48px);
+  background: radial-gradient(circle, rgba(var(--brand-accent-rgb), 0.45) 0%, rgba(var(--brand-secondary-rgb), 0.35) 55%, transparent 75%);
+  animation: renatusLiquidOrb2 19s ease-in-out infinite;
+}
+
+.renatus-liquid-orb-3 {
+  width: clamp(200px, 26vw, 340px);
+  height: clamp(200px, 26vw, 340px);
+  top: 40%;
+  left: 42%;
+  translate: 0 calc(var(--aurora-scroll-p, 0) * -24px);
+  background: radial-gradient(circle, rgba(var(--brand-mist-rgb), 0.4), transparent 72%);
+  animation: renatusLiquidOrb3 15s ease-in-out infinite;
+}
+
+/* Liquid Glass Stage & Care Pathways 3D Deck */
+.renatus-glass-stage {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(255, 255, 255, 0.64) 52%,
+      rgba(255, 255, 255, 0.8) 100%);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 24px 64px -18px rgba(16, 43, 70, 0.14),
+    0 0 48px -16px color-mix(in srgb, var(--pathway-accent, #167C80) 24%, transparent),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96);
+  transition:
+    box-shadow 0.4s var(--animation-easing),
+    border-color 0.4s ease;
+}
+
+.renatus-glass-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(520px circle at var(--aurora-hover-x, 50%) var(--aurora-hover-y, 50%),
+      color-mix(in srgb, var(--pathway-accent, #167C80) 12%, rgba(255, 255, 255, 0.4)),
+      transparent 65%);
+  transition: opacity 0.35s ease;
+}
+
+.renatus-glass-stage:hover::before {
+  opacity: 1;
+}
+
+.renatus-glass-sheen {
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 52%;
+  height: 160%;
+  background: linear-gradient(105deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.46) 50%,
+      transparent 80%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 1;
+  animation: renatusLiquidGlassSheen 1.15s var(--animation-easing) forwards;
+}
+
+.renatus-tab-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.5px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), #DFC796);
+  transform-origin: left;
+  animation: renatusSlideProgressFill linear forwards;
+}
+
+.renatus-info-slide-next {
+  animation: renatusSlideInNext 0.52s var(--animation-easing) both;
+}
+
+.renatus-info-slide-prev {
+  animation: renatusSlideInPrev 0.52s var(--animation-easing) both;
+}
+
+.renatus-motion-stagger {
+  animation: renatusItemRise 0.5s var(--animation-easing) var(--stagger, 0ms) both;
+}
+
+/* 3D Layered Care Pathways Card Deck */
+.renatus-3d-deck {
+  --step-x: 9px;
+  --step-y: -8px;
+  --step-z: -14px;
+  padding: 52px 58px 8px 0;
+  perspective: 1500px;
+}
+
+.renatus-3d-stage {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+}
+
+.renatus-3d-card {
+  width: 100%;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 0.68s var(--animation-easing),
+    opacity 0.5s ease,
+    filter 0.5s ease;
+  will-change: transform, opacity;
+}
+
+.renatus-3d-card.is-front {
+  position: relative;
+  transform: translate3d(0, 0, 18px) scale(1) rotateY(-2.5deg) rotateX(1.2deg);
+}
+
+.renatus-3d-card.is-front:hover {
+  transform: translate3d(0, -4px, 28px) scale(1.015) rotateY(0deg) rotateX(0deg);
+}
+
+.renatus-3d-card.is-behind {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform:
+    translate3d(calc(var(--layer-offset, 1) * var(--step-x)),
+      calc(var(--layer-offset, 1) * var(--step-y)),
+      calc(var(--layer-offset, 1) * var(--step-z))) scale(calc(1 - var(--layer-offset, 1) * 0.012)) rotateY(-2.5deg) rotateX(1.2deg);
+  filter: saturate(0.88);
+}
+
+.renatus-3d-card.is-behind:hover {
+  opacity: 1 !important;
+  filter: saturate(1);
+  transform:
+    translate3d(calc(var(--layer-offset, 1) * var(--step-x) + 4px),
+      calc(var(--layer-offset, 1) * var(--step-y) - 7px),
+      calc(var(--layer-offset, 1) * var(--step-z) + 10px)) scale(calc(1 - var(--layer-offset, 1) * 0.008)) rotateY(-1.2deg) rotateX(0.6deg);
+}
+
+/* ===================== PREMIUM HOSPITAL SERVICES CARDS & LETTERBOX SLIDESHOW ===================== */
+.renatus-service-card {
+  --lb-col-stagger: 0ms;
+  --lb-card-duration: 400ms;
+  --lb-media-duration: 880ms;
+  --lb-heading-delay: 290ms;
+  --lb-desc-delay: 410ms;
+  --lb-meta-delay: 510ms;
+  --lb-text-duration: 440ms;
+  --lb-slide-x: 22px;
+  --lb-scale-from: 1.075;
+  box-shadow:
+    0 6px 24px -8px rgba(16, 43, 70, 0.08),
+    0 2px 6px -2px rgba(16, 43, 70, 0.04);
+  transition:
+    transform 320ms var(--animation-easing),
+    box-shadow 320ms var(--animation-easing),
+    border-color 280ms ease;
+}
+
+.renatus-service-card[data-col='right'] {
+  --lb-col-stagger: 140ms;
+}
+
+.renatus-service-media {
+  background-color: #0b1f33;
+}
+
+.renatus-letterbox-motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.renatus-letterbox-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, #091a2c 0%, #0b1f33 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.renatus-letterbox-bar--top {
+  top: 0;
+  border-bottom: 1px solid rgba(var(--brand-accent-rgb), 0.55);
+  box-shadow: 0 4px 14px rgba(7, 19, 32, 0.4);
+}
+
+.renatus-letterbox-bar--bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(var(--brand-secondary-rgb), 0.55);
+  box-shadow: 0 -4px 14px rgba(7, 19, 32, 0.4);
+}
+
+.renatus-letterbox-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+      rgba(11, 31, 51, 0.94) 0%,
+      rgba(15, 76, 129, 0.72) 55%,
+      rgba(22, 124, 128, 0.42) 90%,
+      rgba(198, 165, 107, 0.72) 100%);
+  transform: translate3d(-100%, 0, 0);
+}
+
+.renatus-letterbox-rule {
+  transform-origin: left center;
+}
+
+/* Idle state before card enters viewport */
+.renatus-service-card[data-letterbox-phase='idle'] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+.renatus-service-card[data-letterbox-phase='idle'] .renatus-letterbox-motion,
+.renatus-service-card[data-letterbox-phase='idle'] .renatus-letterbox-heading,
+.renatus-service-card[data-letterbox-phase='idle'] .renatus-letterbox-desc,
+.renatus-service-card[data-letterbox-phase='idle'] .renatus-letterbox-meta {
+  opacity: 0;
+}
+
+.renatus-service-card[data-letterbox-phase='idle'] .renatus-letterbox-rule {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+/* Active cinematic letterbox slideshow reveal */
+.renatus-service-card[data-letterbox-phase='active'] {
+  animation: renatusLetterboxCardLift var(--lb-card-duration) var(--animation-easing) var(--lb-col-stagger) both;
+  will-change: transform, opacity;
+}
+
+.renatus-service-card[data-letterbox-phase='active'] .renatus-letterbox-motion {
+  animation: renatusLetterboxMediaReveal var(--lb-media-duration) var(--animation-easing) var(--lb-col-stagger) both;
+  will-change: clip-path, transform, opacity;
+}
+
+.renatus-service-card[data-letterbox-phase='active'] .renatus-letterbox-bar--top {
+  animation: renatusLetterboxBarTop var(--lb-media-duration) var(--animation-easing) var(--lb-col-stagger) both;
+  will-change: transform, opacity;
+}
+
+.renatus-service-card[data-letterbox-phase='active'] .renatus-letterbox-bar--bottom {
+  animation: renatusLetterboxBarBottom var(--lb-media-duration) var(--animation-easing) var(--lb-col-stagger) both;
+  will-change: transform, opacity;
+}
+
+.renatus-service-card[data-letterbox-phase='active'] .renatus-letterbox-curtain {
+  animation: renatusLetterboxCurtainSweep var(--lb-media-duration) var(--animation-easing) var(--lb-col-stagger) both;
+  will-change: transform, opacity;
+}
+
+.renatus-service-card[data-letterbox-phase='active'] .renatus-letterbox-heading {
+  animation: renatusLetterboxTextUp var(--lb-text-duration) var(--animation-easing) calc(var(--lb-col-stagger) + var(--lb-heading-delay)) both;
+}
+
+.renatus-service-card[data-letterbox-phase='active'] .renatus-letterbox-rule {
+  animation: renatusLetterboxRuleGrow 400ms var(--animation-easing) calc(var(--lb-col-stagger) + var(--lb-heading-delay) + 80ms) both;
+}
+
+.renatus-service-card[data-letterbox-phase='active'] .renatus-letterbox-desc {
+  animation: renatusLetterboxTextUp var(--lb-text-duration) var(--animation-easing) calc(var(--lb-col-stagger) + var(--lb-desc-delay)) both;
+}
+
+.renatus-service-card[data-letterbox-phase='active'] .renatus-letterbox-meta {
+  animation: renatusLetterboxTextUp var(--lb-text-duration) var(--animation-easing) calc(var(--lb-col-stagger) + var(--lb-meta-delay)) both;
+}
+
+/* Complete resting state: clean full photo, zero bars, GPU layers freed */
+.renatus-service-card[data-letterbox-phase='complete'],
+.renatus-service-card[data-letterbox-phase='complete'] .renatus-letterbox-motion,
+.renatus-service-card[data-letterbox-phase='complete'] .renatus-letterbox-heading,
+.renatus-service-card[data-letterbox-phase='complete'] .renatus-letterbox-rule,
+.renatus-service-card[data-letterbox-phase='complete'] .renatus-letterbox-desc,
+.renatus-service-card[data-letterbox-phase='complete'] .renatus-letterbox-meta {
+  opacity: 1;
+  clip-path: none;
+  will-change: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .renatus-service-card[data-letterbox-phase='complete']:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(22, 124, 128, 0.34);
+    box-shadow:
+      0 20px 42px -14px rgba(16, 43, 70, 0.14),
+      0 6px 16px -6px rgba(22, 124, 128, 0.12);
+  }
+}
+
+/* ===================== EDITORIAL TESTIMONIALS STAGE & CARDS ===================== */
+.renatus-testimonial-card-active {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg,
+      rgba(22, 54, 86, 0.92) 0%,
+      rgba(13, 36, 59, 0.95) 55%,
+      rgba(10, 27, 45, 0.98) 100%);
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.28);
+  box-shadow:
+    0 28px 64px -18px rgba(4, 12, 22, 0.72),
+    0 0 40px -16px rgba(var(--brand-secondary-rgb), 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    border-color 320ms var(--animation-easing),
+    box-shadow 360ms var(--animation-easing);
+}
+
+.renatus-testimonial-card-active::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(460px circle at var(--mouse-x, 50%) var(--mouse-y, 35%),
+      rgba(var(--brand-accent-rgb), 0.11),
+      rgba(var(--brand-secondary-rgb), 0.06) 36%,
+      transparent 68%);
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.renatus-testimonial-card-active:hover::before {
+  opacity: 1;
+}
+
+.renatus-testimonial-card-preview {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg,
+      rgba(255, 255, 255, 0.065) 0%,
+      rgba(255, 255, 255, 0.025) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 38px -18px rgba(4, 12, 22, 0.65);
+  transition:
+    transform 360ms var(--animation-easing),
+    border-color 300ms ease,
+    background-color 300ms ease,
+    box-shadow 360ms var(--animation-easing),
+    opacity 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .renatus-testimonial-card-active:hover {
+    border-color: rgba(var(--brand-accent-rgb), 0.44);
+    box-shadow:
+      0 32px 72px -18px rgba(4, 12, 22, 0.78),
+      0 0 48px -14px rgba(var(--brand-secondary-rgb), 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .renatus-testimonial-card-preview:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(var(--brand-accent-rgb), 0.45);
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow:
+      0 22px 44px -16px rgba(4, 12, 22, 0.72),
+      0 0 28px -12px rgba(var(--brand-accent-rgb), 0.22);
+  }
+}
+
+.renatus-testimonial-progress-fill {
+  transform-origin: left center;
+  animation: renatusSlideProgressFill linear forwards;
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="bgNutr" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F8FA" />
+      <stop offset="100%" stop-color="#E6EFF3" />
+    </linearGradient>
+    <linearGradient id="accentNutr" x1="120" y1="180" x2="480" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#167C80" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#102B46" stop-opacity="0.08" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bgNutr)" />
+  <circle cx="300" cy="360" r="210" fill="url(#accentNutr)" />
+  <circle cx="300" cy="360" r="168" stroke="#C6A56B" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6" />
+  <!-- Minimalist editorial silhouette + botanical leaf motif for Nutritionist placeholder -->
+  <circle cx="300" cy="275" r="64" fill="#102B46" fill-opacity="0.18" />
+  <path
+    d="M178 518C178 446 232 396 300 396C368 396 422 446 422 518V560H178V518Z"
+    fill="#102B46"
+    fill-opacity="0.16"
+  />
+  <path
+    d="M300 416C300 416 334 452 334 486C334 508 318.8 524 300 524C281.2 524 266 508 266 486C266 452 300 416 300 416Z"
+    stroke="#167C80"
+    stroke-width="2.5"
+    fill="#FFFFFF"
+    fill-opacity="0.6"
+  />
+  <path d="M300 446V512" stroke="#167C80" stroke-width="2" stroke-linecap="round" />
+  <rect x="130" y="615" width="340" height="58" rx="29" fill="#FFFFFF" fill-opacity="0.88" stroke="#102B46" stroke-opacity="0.1" />
+  <text x="300" y="642" text-anchor="middle" fill="#102B46" font-family="Inter, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2">
+    CLINICAL NUTRITIONIST
+  </text>
+  <text x="300" y="661" text-anchor="middle" fill="#667085" font-family="Inter, sans-serif" font-size="12">
+    Visual Portrait Placeholder · Demo Profile
+  </text>
+</svg>
