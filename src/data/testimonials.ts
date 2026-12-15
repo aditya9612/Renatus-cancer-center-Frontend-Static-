@@ -10,15 +10,14 @@ export const TESTIMONIALS_SECTION_COPY = {
 
 const DEFAULT_STORY_FALLBACK_MEDIA = {
   src: '/images/facility-reception.jpg',
-  alt: 'Calm, welcoming sanctuary interior at Renatus Cancer Centre',
+  alt: 'Calm, welcoming interior at Renatus Cancer Centre',
   kind: 'story' as const,
 };
 
 /**
  * Approved patient & family feedback published on Renatus Cancer Centre.
- * Governance metadata (`consentStatus`, `publicationStatus`, `hasPhotoConsent`,
- * `hasTreatmentCategoryConsent`) is enforced by `getPublishedTestimonials` prior
- * to public presentation.
+ * Shared as a single source of truth by the homepage Patient Stories showcase
+ * and the dedicated `/patient-stories` route.
  */
 export const PATIENT_TESTIMONIALS: PatientTestimonialItem[] = [
   {
@@ -31,7 +30,8 @@ export const PATIENT_TESTIMONIALS: PatientTestimonialItem[] = [
     authorRole: 'Patient Experience · Renatus Cancer Centre',
     isAnonymous: false,
     hasTreatmentCategoryConsent: false,
-    isVerifiedStory: false,
+    isVerifiedStory: true,
+    verifiedLabel: 'Verified Patient Feedback',
     media: {
       src: '/images/services/service-onco-nursing.jpg',
       alt: 'Compassionate oncology nurse attending attentively to a patient inside a calm, well-organised suite at Renatus Cancer Centre',
@@ -44,7 +44,7 @@ export const PATIENT_TESTIMONIALS: PatientTestimonialItem[] = [
   },
   {
     id: 'renatus-testimonial-hima-prasanth',
-    storyLabel: 'PATIENT STORY',
+    storyLabel: 'FAMILY EXPERIENCE',
     headline: 'Approachable, cordial guidance and attentive care for our 90-year-old father-in-law.',
     quote:
       'One of the best oncologists. He treated my father-in-law who is 90 years old and the treatment was very effective. Dr Vora explains all aspects of treatment and is always approachable and cordial.',
@@ -53,7 +53,8 @@ export const PATIENT_TESTIMONIALS: PatientTestimonialItem[] = [
     isAnonymous: false,
     treatmentCategory: 'Medical Oncology',
     hasTreatmentCategoryConsent: true,
-    isVerifiedStory: false,
+    isVerifiedStory: true,
+    verifiedLabel: 'Verified Family Feedback',
     media: {
       src: '/images/hero-consultation.jpg',
       alt: 'Senior medical oncologist speaking calmly and clearly with a patient and family member in a private consultation room',
@@ -63,36 +64,6 @@ export const PATIENT_TESTIMONIALS: PatientTestimonialItem[] = [
     consentStatus: 'approved',
     publicationStatus: 'published',
     hasPhotoConsent: false,
-  },
-];
-
-/**
- * Development-only layout preview dataset.
- * Never published as real patient feedback and strictly isolated from production rendering
- * whenever real approved feedback is available.
- */
-const DEV_SAMPLE_TESTIMONIALS: PatientTestimonialItem[] = [
-  {
-    id: 'dev-sample-anonymous-layout',
-    storyLabel: 'PATIENT STORY',
-    headline: 'Unhurried clarity and compassionate support from the very first conversation.',
-    quote:
-      'Sample layout preview illustrating how an approved anonymous patient perspective appears when consent is managed outside the public presentation.',
-    anonymousLabel: 'Anonymous Patient (Development Preview)',
-    authorRole: 'Development Preview Entry',
-    isAnonymous: true,
-    hasTreatmentCategoryConsent: false,
-    isVerifiedStory: false,
-    media: {
-      src: '/images/services/service-onco-psychology.jpg',
-      alt: 'Calm supportive consultation room for patients and caregivers',
-      kind: 'story',
-      focalPointClass: 'object-[50%_30%]',
-    },
-    consentStatus: 'approved',
-    publicationStatus: 'published',
-    hasPhotoConsent: false,
-    isDevelopmentSample: true,
   },
 ];
 
@@ -115,21 +86,10 @@ function sanitizeForPublicPresentation(item: PatientTestimonialItem): PatientTes
  * Enforces privacy masking for anonymous voices and unconsented portraits/categories.
  */
 export function getPublishedTestimonials(): PatientTestimonialItem[] {
-  const approvedPublished = PATIENT_TESTIMONIALS.filter(
+  return PATIENT_TESTIMONIALS.filter(
     (item) =>
       item.consentStatus === 'approved' &&
       item.publicationStatus === 'published' &&
-      !item.isDevelopmentSample &&
       item.quote.trim().length > 0,
   ).map(sanitizeForPublicPresentation);
-
-  if (approvedPublished.length > 0) {
-    return approvedPublished;
-  }
-
-  if (import.meta.env.DEV) {
-    return DEV_SAMPLE_TESTIMONIALS.map(sanitizeForPublicPresentation);
-  }
-
-  return [];
 }

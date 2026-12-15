@@ -1,11 +1,3 @@
-export interface TrustStandard {
-  id: string;
-  label: string;
-  title: string;
-  summary: string;
-  accentProgress: number;
-}
-
 export const HOSPITAL_INFO = {
   name: 'Renatus Cancer Centre',
   shortName: 'Renatus',
@@ -25,9 +17,34 @@ export const HOSPITAL_INFO = {
   openStreetMapEmbedUrl:
     'https://www.openstreetmap.org/export/embed.html?bbox=73.845%2C18.492%2C73.865%2C18.506&layer=mapnik&marker=18.499%2C73.855',
   visitingHoursNote:
-    'Consultation schedules are coordinated via reception on 9403319191 (confirm exact OPD hours when booking).',
-  demoNotice:
-    'Frontend Demonstration Preview: Sample doctor profiles, patient stories, articles, events, and illustrative imagery are shown for layout review until verified hospital content is connected.',
+    'OPD consultation timings and specialist slots are confirmed directly by our reception desk on 9403319191.',
+} as const;
+
+export const OPD_SCHEDULE_POLICY = {
+  preferredTimeWindows: [
+    'Morning (09:30 AM – 12:30 PM)',
+    'Afternoon (01:30 PM – 04:00 PM)',
+    'Late Afternoon (04:00 PM – 06:30 PM)',
+  ],
+  confirmationDisclaimer:
+    'Selected dates and time windows indicate your preference only and require confirmation from our reception desk based on specialist OPD schedules.',
+} as const;
+
+export const EMERGENCY_GUIDANCE = {
+  eyebrow: 'Urgent & Emergency Medical Care',
+  title: 'Do Not Use Online Forms for Emergencies',
+  summary:
+    'Online appointment and inquiry forms are intended only for planned outpatient consultations and are not monitored for emergency medical triage.',
+  actionPoints: [
+    'If you experience severe breathlessness, chest pain, uncontrolled bleeding, sudden neurological symptoms, or high fever during chemotherapy, go immediately to the nearest hospital emergency / casualty department or call 108 / 112.',
+    'For urgent outpatient oncology coordination with Renatus Cancer Centre, please call our reception desk directly on 9403319191.',
+  ],
+} as const;
+
+export const FINANCIAL_GUIDANCE = {
+  title: 'Transparent Billing & Insurance Documentation',
+  summary:
+    'Consultation fees, daycare infusion charges, and planned treatment estimates are communicated clearly prior to care. Patients seeking insurance reimbursement paperwork or billing clarification may speak directly with our reception desk on 9403319191.',
 } as const;
 
 export const HERO_CONTENT = {
@@ -133,34 +150,3 @@ export const PATIENT_JOURNEY_STEPS = [
       'Post-treatment care focuses on structured follow-up visits, survivorship physiotherapy, emotional wellbeing, and long-term preventive guidance.',
   },
 ] as const;
-
-/**
- * Per project requirements: do NOT invent hospital statistics.
- * Display non-numeric verified trust commitments instead of fabricated numbers.
- */
-export const TRUST_STANDARDS: TrustStandard[] = [
-  {
-    id: 'protocol-clarity',
-    label: 'Clinical Integrity',
-    title: 'Evidence-Aligned Care Pathways',
-    summary:
-      'Every consultation follows structured oncology and breast care protocols reviewed directly with patients and caregivers.',
-    accentProgress: 92,
-  },
-  {
-    id: 'integrated-support',
-    label: 'Whole-Person Focus',
-    title: 'Medical + Supportive Synergy',
-    summary:
-      'Clinical oncology works hand-in-hand with nutrition, mental health support, and physiotherapy from day one.',
-    accentProgress: 88,
-  },
-  {
-    id: 'transparent-communication',
-    label: 'Patient Trust',
-    title: 'Clear, Unhurried Guidance',
-    summary:
-      'Verified hospital performance figures are shared transparently only when officially confirmed by Renatus Cancer Centre.',
-    accentProgress: 95,
-  },
-];

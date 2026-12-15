@@ -1,16 +1,16 @@
-import { Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
-import { DemoBadge } from '@/components/common/DemoBadge';
+import { EmergencyNotice } from '@/components/common/EmergencyNotice';
 import { PageHero } from '@/components/common/PageHero';
 import { AppointmentForm } from '@/components/forms/AppointmentForm';
-import { HOSPITAL_INFO } from '@/data/hospital';
+import { FINANCIAL_GUIDANCE, HOSPITAL_INFO, OPD_SCHEDULE_POLICY } from '@/data/hospital';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 export default function BookAppointmentPage() {
   useDocumentMeta({
     title: 'Book an Appointment | Renatus Cancer Centre',
     description:
-      'Preview the appointment request form for Renatus Cancer Centre in Pune or call reception directly on 9403319191.',
+      'Request an outpatient consultation at Renatus Cancer Centre in Pune or call reception directly on 9403319191.',
     canonicalPath: '/book-appointment',
   });
 
@@ -24,13 +24,14 @@ export default function BookAppointmentPage() {
       <PageHero
         eyebrow="Consultation Scheduling"
         title="Book an Appointment"
-        description="Complete the validated frontend booking preview below, or reach our Pune hospital reception directly by phone or email for confirmed scheduling."
+        description="Submit your preferred department, date, and time window below, or reach our Pune hospital reception directly by phone or email to confirm your OPD slot."
         breadcrumbs={[{ label: 'Book Appointment' }]}
-        badge={<DemoBadge label="Frontend Preview Form Only" variant="navy" />}
       />
 
       <section className="section-padding bg-soft-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <EmergencyNotice className="mb-8" />
+
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <AppointmentForm
@@ -41,13 +42,13 @@ export default function BookAppointmentPage() {
             </div>
 
             <aside className="space-y-6 lg:col-span-4">
-              <div className="rounded-2xl border border-border-subtle bg-white p-6 editorial-shadow space-y-5">
+              <div className="space-y-5 rounded-2xl border border-border-subtle bg-white p-6 editorial-shadow">
                 <h2 className="font-serif text-xl font-semibold text-navy">
                   Direct Reception Desk
                 </h2>
                 <p className="text-xs leading-relaxed text-muted">
-                  Because this is a frontend-only demonstration, live booking requests should be
-                  confirmed directly with our care desk in Pune:
+                  For immediate appointment confirmation or urgent outpatient coordination in Pune,
+                  reach our care desk directly:
                 </p>
 
                 <div className="space-y-3 border-t border-border-subtle pt-4 text-sm">
@@ -55,34 +56,49 @@ export default function BookAppointmentPage() {
                     href={HOSPITAL_INFO.phoneHref}
                     className="flex items-center gap-2.5 font-medium text-navy hover:text-teal"
                   >
-                    <Phone className="h-4 w-4 text-teal" />
+                    <Phone className="h-4 w-4 text-teal" aria-hidden="true" />
                     <span>{HOSPITAL_INFO.phoneDisplay}</span>
                   </a>
                   <a
                     href={HOSPITAL_INFO.emailHref}
                     className="flex items-center gap-2.5 break-all text-sm text-navy hover:text-teal"
                   >
-                    <Mail className="h-4 w-4 text-teal" />
+                    <Mail className="h-4 w-4 text-teal" aria-hidden="true" />
                     <span>{HOSPITAL_INFO.email}</span>
                   </a>
                   <div className="flex items-start gap-2.5 text-xs leading-relaxed text-muted">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                     <span>{HOSPITAL_INFO.fullAddress}</span>
                   </div>
+                </div>
+
+                <div className="border-t border-border-subtle pt-4 text-xs leading-relaxed text-muted">
+                  <p className="flex items-center gap-1.5 font-semibold text-navy">
+                    <Clock className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                    <span>OPD Timings &amp; Confirmation</span>
+                  </p>
+                  <p className="mt-1.5">{OPD_SCHEDULE_POLICY.confirmationDisclaimer}</p>
                 </div>
               </div>
 
               <div className="rounded-2xl border border-border-subtle bg-navy p-6 text-white">
-                <ShieldCheck className="h-6 w-6 text-gold" />
+                <ShieldCheck className="h-6 w-6 text-gold" aria-hidden="true" />
                 <h3 className="mt-3 font-serif text-lg font-semibold text-white">
                   What to Bring to Your Visit
                 </h3>
-                <ul className="mt-3 space-y-2 text-xs leading-relaxed text-white/80">
+                <ul className="mt-3 space-y-2 text-xs leading-relaxed text-white/85">
                   <li>· Prior pathology or biopsy reports</li>
                   <li>· Ultrasound, mammography, CT, MRI, or PET-CT films/CDs</li>
                   <li>· Current prescription and medication list</li>
                   <li>· Any specific questions noted down for your specialist</li>
                 </ul>
+              </div>
+
+              <div className="rounded-2xl border border-border-subtle bg-white p-6 text-xs leading-relaxed text-ink">
+                <h3 className="font-serif text-base font-semibold text-navy">
+                  {FINANCIAL_GUIDANCE.title}
+                </h3>
+                <p className="mt-2 text-muted">{FINANCIAL_GUIDANCE.summary}</p>
               </div>
             </aside>
           </div>

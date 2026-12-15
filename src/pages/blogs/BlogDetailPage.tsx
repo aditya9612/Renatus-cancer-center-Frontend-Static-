@@ -1,28 +1,29 @@
 import { ArrowLeft, CheckCircle2, Clock, User } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { BlogCard } from '@/components/cards/BlogCard';
-import { DemoBadge } from '@/components/common/DemoBadge';
 import { PageHero } from '@/components/common/PageHero';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
-import { DEMO_BLOGS } from '@/data/blogs';
+import { BLOG_ARTICLES } from '@/data/blogs';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import NotFoundPage from '@/pages/legal/NotFoundPage';
 
 export default function BlogDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const article = DEMO_BLOGS.find((item) => item.slug === slug);
+  const article = BLOG_ARTICLES.find((item) => item.slug === slug);
 
   useDocumentMeta({
     title: article ? `${article.title} | Renatus Cancer Centre` : 'Article Not Found',
     description: article?.excerpt ?? 'Requested blog article could not be found.',
     canonicalPath: article ? `/blogs/${article.slug}` : '/blogs',
+    image: article?.image,
+    noindex: !article,
   });
 
   if (!article) {
     return <NotFoundPage />;
   }
 
-  const related = DEMO_BLOGS.filter((b) => b.id !== article.id).slice(0, 2);
+  const related = BLOG_ARTICLES.filter((b) => b.id !== article.id).slice(0, 2);
 
   return (
     <>
@@ -34,7 +35,6 @@ export default function BlogDetailPage() {
           { label: 'Blogs', to: '/blogs' },
           { label: article.category },
         ]}
-        badge={<DemoBadge label="Sample Educational Content" variant="navy" />}
       />
 
       <article className="section-padding bg-white">
@@ -44,17 +44,17 @@ export default function BlogDetailPage() {
               to="/blogs"
               className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.14em] text-teal hover:text-navy"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>All Articles</span>
             </Link>
 
             <div className="flex flex-wrap items-center gap-4">
               <span className="inline-flex items-center gap-1.5">
-                <User className="h-3.5 w-3.5 text-teal" />
+                <User className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
                 {article.authorName}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-teal" />
+                <Clock className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
                 {article.readTime}
               </span>
               <span>{article.publishedDate}</span>
@@ -65,7 +65,9 @@ export default function BlogDetailPage() {
             <ResponsiveImage
               src={article.image}
               alt={article.imageAlt}
+              sizes="(min-width: 1024px) 840px, 95vw"
               aspectClassName="aspect-[16/9]"
+              priority
             />
           </div>
 
@@ -80,7 +82,7 @@ export default function BlogDetailPage() {
             <ul className="mt-4 space-y-3">
               {article.keyTakeaways.map((point) => (
                 <li key={point} className="flex items-start gap-2.5 text-sm text-ink">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -88,9 +90,8 @@ export default function BlogDetailPage() {
           </div>
 
           <p className="mt-8 rounded-xl border border-gold/40 bg-gold/10 p-4 text-xs leading-relaxed text-navy">
-            Medical Disclaimer: Educational articles are provided for general awareness and sample
-            layout demonstration. They do not replace personalised medical assessment by a qualified
-            oncologist.
+            Medical Disclaimer: Educational articles are provided for general awareness and do not
+            replace personalised medical assessment by a qualified specialist.
           </p>
 
           <div className="mt-14 border-t border-border-subtle pt-10">

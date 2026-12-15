@@ -1,6 +1,6 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { EmergencyNotice } from '@/components/common/EmergencyNotice';
 import { PageHero } from '@/components/common/PageHero';
 import { FAQ_CATEGORIES, FAQS } from '@/data/faq';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -12,7 +12,7 @@ export default function FaqPage() {
   useDocumentMeta({
     title: 'Frequently Asked Questions | Renatus Cancer Centre',
     description:
-      'Answers to common patient questions regarding appointments, medical oncology, breast care, specialists, and consultation preparation.',
+      'Answers to common patient questions regarding appointments, medical oncology, breast care, specialists, billing documentation, and consultation preparation.',
     canonicalPath: '/faq',
   });
 
@@ -37,18 +37,21 @@ export default function FaqPage() {
       <PageHero
         eyebrow="Patient Guidance"
         title="Frequently Asked Questions"
-        description="Helpful answers on requesting an appointment, preparing medical records, and navigating services at Renatus Cancer Centre."
+        description="Helpful answers on requesting an appointment, OPD confirmation, preparing medical records, and navigating services at Renatus Cancer Centre."
         breadcrumbs={[{ label: 'FAQ' }]}
       />
 
       <section className="section-padding bg-soft-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <EmergencyNotice className="mb-8" />
+
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter FAQs by category">
               {FAQ_CATEGORIES.map((cat) => (
                 <button
                   key={cat}
                   type="button"
+                  aria-pressed={category === cat}
                   onClick={() => setCategory(cat)}
                   className={cn(
                     'rounded-full px-3.5 py-2 text-xs font-medium transition',
@@ -63,7 +66,7 @@ export default function FaqPage() {
             </div>
 
             <div className="relative w-full sm:w-64">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
               <input
                 type="search"
                 value={query}
@@ -89,6 +92,7 @@ export default function FaqPage() {
                   <button
                     type="button"
                     aria-expanded={isOpen}
+                    aria-controls={`faq-page-panel-${faq.id}`}
                     onClick={() => setOpenId((prev) => (prev === faq.id ? null : faq.id))}
                     className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                   >
@@ -105,22 +109,16 @@ export default function FaqPage() {
                         'h-5 w-5 shrink-0 text-navy transition-transform',
                         isOpen && 'rotate-180 text-teal',
                       )}
+                      aria-hidden="true"
                     />
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <p className="border-t border-border-subtle/70 px-6 py-4 text-sm leading-relaxed text-muted">
-                          {faq.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {isOpen && (
+                    <div id={`faq-page-panel-${faq.id}`}>
+                      <p className="border-t border-border-subtle/70 px-6 py-4 text-sm leading-relaxed text-muted">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  )}
                 </div>
               );
             })}

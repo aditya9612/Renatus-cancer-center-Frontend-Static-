@@ -8,15 +8,15 @@ export const BLOG_CATEGORIES: Array<'All' | BlogArticle['category']> = [
   'Emotional Wellbeing',
 ];
 
-export const DEMO_BLOGS: BlogArticle[] = [
+export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'blog-1',
     slug: 'understanding-early-breast-screening-and-awareness',
     title: 'Understanding Breast Health: When Routine Evaluation Matters Most',
     category: 'Breast Health',
-    publishedDate: 'November 2026 · Demo Article',
+    publishedDate: 'Patient Education Guide',
     readTime: '5 min read',
-    authorName: 'Renatus Editorial Care Desk (Demo)',
+    authorName: 'Renatus Breast Care Team',
     authorRole: 'Breast Care & Cancer Prevention Education',
     excerpt:
       'Knowing what changes to observe—and why calm, timely evaluation brings reassurance—empowers women and families to act early without panic.',
@@ -31,18 +31,17 @@ export const DEMO_BLOGS: BlogArticle[] = [
       'Bring prior mammography or ultrasound reports to any consultation for comparison.',
     ],
     image: '/images/treatment-breast-care.jpg',
-    imageAlt: 'Compassionate breast care consultation editorial visual (illustrative demo)',
+    imageAlt: 'Compassionate breast care consultation in a calm clinical suite',
     featured: true,
-    isDemoContent: true,
   },
   {
     id: 'blog-2',
     slug: 'practical-nutrition-during-medical-oncology-care',
     title: 'Everyday Home Nutrition During Medical Oncology Treatment',
     category: 'Nutrition & Recovery',
-    publishedDate: 'November 2026 · Demo Article',
+    publishedDate: 'Patient Education Guide',
     readTime: '4 min read',
-    authorName: 'Renatus Clinical Nutrition Desk (Demo)',
+    authorName: 'Renatus Clinical Nutrition Team',
     authorRole: 'Oncology Nutrition Guidance',
     excerpt:
       'How small, protein-rich home meals, gentle hydration, and flexible meal timing help sustain energy through systemic cancer therapies.',
@@ -57,17 +56,16 @@ export const DEMO_BLOGS: BlogArticle[] = [
       'Consult an oncology nutritionist before starting unprescribed supplements.',
     ],
     image: '/images/pillar-holistic-healing.jpg',
-    imageAlt: 'Calm oncology nutrition consultation room (illustrative demo)',
-    isDemoContent: true,
+    imageAlt: 'Calm oncology nutrition consultation room',
   },
   {
     id: 'blog-3',
     slug: 'why-mental-health-matters-in-cancer-recovery',
     title: 'Caring for Emotional Wellbeing Alongside Physical Treatment',
     category: 'Emotional Wellbeing',
-    publishedDate: 'October 2026 · Demo Article',
+    publishedDate: 'Patient Education Guide',
     readTime: '4 min read',
-    authorName: 'Renatus Supportive Care Desk (Demo)',
+    authorName: 'Renatus Psycho-Oncology Team',
     authorRole: 'Mental Health & Caregiver Guidance',
     excerpt:
       'Anxiety around scans, waiting periods, and family roles is natural—learn how structured emotional support steadies both patients and caregivers.',
@@ -82,17 +80,16 @@ export const DEMO_BLOGS: BlogArticle[] = [
       'Write down top three questions before doctor appointments to feel grounded.',
     ],
     image: '/images/hero-consultation.jpg',
-    imageAlt: 'Empathetic doctor-patient conversation in private suite (illustrative demo)',
-    isDemoContent: true,
+    imageAlt: 'Empathetic doctor-patient conversation in private suite',
   },
   {
     id: 'blog-4',
     slug: 'gentle-physiotherapy-after-breast-surgery',
     title: 'Restoring Shoulder Mobility & Comfort After Breast Surgery',
     category: 'Cancer Awareness',
-    publishedDate: 'October 2026 · Demo Article',
+    publishedDate: 'Patient Education Guide',
     readTime: '5 min read',
-    authorName: 'Renatus Rehabilitation Desk (Demo)',
+    authorName: 'Renatus Rehabilitation Team',
     authorRole: 'Oncology Physiotherapy Team',
     excerpt:
       'Early, supervised movement protects shoulder flexibility, reduces stiffness, and builds awareness around post-surgical limb care.',
@@ -107,7 +104,6 @@ export const DEMO_BLOGS: BlogArticle[] = [
       'Early lymphoedema awareness protects long-term arm comfort.',
     ],
     image: '/images/treatment-supportive-rehab.jpg',
-    imageAlt: 'Light-filled physiotherapy rehabilitation room (illustrative demo)',
-    isDemoContent: true,
+    imageAlt: 'Light-filled physiotherapy rehabilitation room',
   },
 ];

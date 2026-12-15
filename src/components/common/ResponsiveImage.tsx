@@ -1,5 +1,6 @@
 import { ImageOff } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { IMAGE_MANIFEST } from '@/data/imageManifest';
 import { cn } from '@/utils/cn';
 
 interface ResponsiveImageProps {
@@ -23,8 +24,8 @@ interface ResponsiveImageProps {
 }
 
 /**
- * Supports progressive AVIF/WebP sources and responsive srcSets when provided,
- * explicit width/height and aspect ratio preservation to avoid layout shift (CLS),
+ * Supports progressive AVIF/WebP sources and responsive srcSets automatically
+ * via IMAGE_MANIFEST (or explicit props), explicit dimensions to prevent CLS,
  * lazy loading for below-the-fold assets, and graceful fallback visuals.
  */
 export function ResponsiveImage({
@@ -38,7 +39,7 @@ export function ResponsiveImage({
   avifSrc,
   webpSrcSet,
   avifSrcSet,
-  sizes,
+  sizes = '(min-width: 1024px) 50vw, 100vw',
   width,
   height,
   fit = 'cover',
@@ -50,6 +51,12 @@ export function ResponsiveImage({
   const [hasError, setHasError] = useState(false);
   const [loaded, setLoaded] = useState(priority);
   const [prevSrc, setPrevSrc] = useState(src);
+
+  const manifestEntry = IMAGE_MANIFEST[src];
+  const resolvedWidth = width ?? manifestEntry?.width;
+  const resolvedHeight = height ?? manifestEntry?.height;
+  const resolvedAvif = avifSrcSet ?? avifSrc ?? manifestEntry?.avifSrcSet ?? manifestEntry?.avifSrc;
+  const resolvedWebp = webpSrcSet ?? webpSrc ?? manifestEntry?.webpSrcSet ?? manifestEntry?.webpSrc;
 
   if (src !== prevSrc) {
     setPrevSrc(src);
@@ -66,8 +73,8 @@ export function ResponsiveImage({
   }, [src, onLoadComplete]);
 
   const aspectStyle =
-    naturalAspect && width && height && !aspectClassName
-      ? { aspectRatio: `${width} / ${height}` }
+    naturalAspect && resolvedWidth && resolvedHeight && !aspectClassName
+      ? { aspectRatio: `${resolvedWidth} / ${resolvedHeight}` }
       : undefined;
 
   if (hasError) {
@@ -88,25 +95,23 @@ export function ResponsiveImage({
     );
   }
 
-  const avifSource = avifSrcSet ?? avifSrc;
-  const webpSource = webpSrcSet ?? webpSrc;
-
   return (
     <div
       style={aspectStyle}
       className={cn('relative overflow-hidden bg-navy/5', aspectClassName, className)}
     >
       <picture className="block h-full w-full">
-        {avifSource && <source srcSet={avifSource} sizes={sizes} type="image/avif" />}
-        {webpSource && <source srcSet={webpSource} sizes={sizes} type="image/webp" />}
+        {resolvedAvif && <source srcSet={resolvedAvif} sizes={sizes} type="image/avif" />}
+        {resolvedWebp && <source srcSet={resolvedWebp} sizes={sizes} type="image/webp" />}
         <img
           ref={imgRef}
           src={src}
           alt={alt}
-          width={width}
-          height={height}
+          width={resolvedWidth}
+          height={resolvedHeight}
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}
+          fetchPriority={priority ? 'high' : undefined}
           onLoad={() => {
             setLoaded(true);
             onLoadComplete?.();
@@ -119,10 +124,10 @@ export function ResponsiveImage({
             'h-full w-full',
             fit === 'contain' ? 'object-contain' : 'object-cover',
             disableRevealTransition
-              ? 'transition-transform duration-700 ease-out group-hover:scale-[1.035]'
+              ? 'transition-transform duration-500 ease-out group-hover:scale-[1.03]'
               : cn(
-                  'transition-all duration-700 ease-out group-hover:scale-[1.035]',
-                  loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.02]',
+                  'transition-all duration-500 ease-out group-hover:scale-[1.03]',
+                  loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.01]',
                 ),
             imgClassName,
           )}

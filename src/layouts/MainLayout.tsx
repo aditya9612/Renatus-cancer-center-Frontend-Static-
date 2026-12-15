@@ -1,23 +1,26 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { ScrollProgressBar } from '@/components/animations/ScrollProgressBar';
 import { FloatingActions } from '@/components/common/FloatingActions';
 import { Footer } from '@/components/footer/Footer';
 import { Header } from '@/components/navigation/Header';
 import { MobileDrawer } from '@/components/navigation/MobileDrawer';
-import { SearchOverlay } from '@/components/navigation/SearchOverlay';
 import { useLanguage } from '@/hooks/useLanguage';
+
+const SearchOverlay = lazy(() => import('@/components/navigation/SearchOverlay'));
 
 export function MainLayout() {
   const [searchOpen, setSearchOpen] = useState(false);
+  const [hasLoadedSearch, setHasLoadedSearch] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const prefersReducedMotion = useReducedMotion();
   const { notice } = useLanguage();
 
-  const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
+  const openSearch = useCallback(() => {
+    setHasLoadedSearch(true);
+    setSearchOpen(true);
+  }, []);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
+  const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
   useEffect(() => {
     if (location.hash) {
@@ -39,40 +42,36 @@ export function MainLayout() {
         Skip to main content
       </a>
 
-      <ScrollProgressBar />
-
       <Header
-        onOpenSearch={() => setSearchOpen(true)}
+        onOpenSearch={openSearch}
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
       />
 
       <MobileDrawer
         isOpen={mobileMenuOpen}
         onClose={closeMobileMenu}
-        onOpenSearch={() => setSearchOpen(true)}
+        onOpenSearch={openSearch}
       />
 
-      <SearchOverlay isOpen={searchOpen} onClose={closeSearch} />
+      {hasLoadedSearch && (
+        <Suspense fallback={null}>
+          <SearchOverlay isOpen={searchOpen} onClose={closeSearch} />
+        </Suspense>
+      )}
 
       <main id="main-content" className="flex-1">
         {notice && (
-          <div className="pointer-events-none fixed inset-x-0 top-22 z-30 flex justify-center px-4">
-            <div className="pointer-events-auto rounded-full border border-gold/40 bg-navy/90 px-4 py-1.5 text-center text-[11px] text-white shadow-md backdrop-blur-md">
+          <div
+            role="status"
+            aria-live="polite"
+            className="pointer-events-none fixed inset-x-0 top-22 z-30 flex justify-center px-4"
+          >
+            <div className="pointer-events-auto rounded-full border border-gold/40 bg-navy/95 px-4 py-1.5 text-center text-[11px] text-white shadow-md">
               {notice}
             </div>
           </div>
         )}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Outlet />
-          </motion.div>
-        </AnimatePresence>
+        <Outlet />
       </main>
 
       <Footer />

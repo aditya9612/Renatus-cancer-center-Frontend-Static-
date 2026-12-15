@@ -19,6 +19,22 @@ export function getMaxBookingIsoDate(): string {
   return `${year}-${month}-${day}`;
 }
 
+export function isValidRequestedDate(dateStr: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const parsed = new Date(y, m - 1, d);
+  if (
+    parsed.getFullYear() !== y ||
+    parsed.getMonth() !== m - 1 ||
+    parsed.getDate() !== d
+  ) {
+    return false;
+  }
+  const today = getTodayIsoDate();
+  const maxDate = getMaxBookingIsoDate();
+  return dateStr >= today && dateStr <= maxDate;
+}
+
 export const appointmentFormSchema = z.object({
   patientName: z
     .string()
@@ -35,36 +51,36 @@ export const appointmentFormSchema = z.object({
   email: z
     .string()
     .trim()
-    .email('Please provide a valid email address for demo confirmation details.'),
+    .email('Please provide a valid email address for appointment coordination.'),
   preferredDepartment: z
     .string()
-    .min(1, 'Please choose a department.'),
-  preferredDoctor: z
-    .string()
-    .min(1, 'Please select a specialist preference or "Any Available Specialist".'),
+    .min(1, 'Please choose a department or specialty.'),
+  preferredDoctor: z.string(),
   preferredDate: z
     .string()
     .min(1, 'Please select a preferred date.')
-    .refine((dateStr) => {
-      const today = getTodayIsoDate();
-      return dateStr >= today;
-    }, 'Preferred consultation date cannot be in the past.')
-    .refine((dateStr) => {
-      const parsed = new Date(`${dateStr}T00:00:00`);
-      return parsed.getDay() !== 0;
-    }, 'Sundays are reserved for urgent coordination; please choose Monday to Saturday or call 9403319191.'),
+    .refine((dateStr) => dateStr >= getTodayIsoDate(), {
+      message: 'Preferred consultation date cannot be in the past.',
+    })
+    .refine((dateStr) => dateStr <= getMaxBookingIsoDate(), {
+      message: 'Please select a date within the next 90 days.',
+    })
+    .refine((dateStr) => isValidRequestedDate(dateStr), {
+      message: 'Please enter a valid calendar date.',
+    }),
   preferredTime: z
     .string()
     .min(1, 'Please select a preferred time window.'),
-  message: z
+  reasonForAppointment: z
     .string()
     .trim()
+    .min(3, 'Please briefly mention the reason for your consultation (at least 3 characters).')
     .max(600, 'Please keep your note under 600 characters.'),
   privacyConsent: z
     .boolean()
     .refine(
       (val) => val === true,
-      'Please confirm you understand this is a frontend demonstration form and consent to preview submission.',
+      'Please confirm you understand appointment slots require reception confirmation and consent to consultation coordination.',
     ),
 });
 
@@ -101,7 +117,7 @@ export const contactFormSchema = z.object({
     .boolean()
     .refine(
       (val) => val === true,
-      'Please acknowledge that this inquiry form runs in frontend demonstration mode.',
+      'Please consent to Renatus Cancer Centre contacting you regarding your inquiry.',
     ),
 });
 

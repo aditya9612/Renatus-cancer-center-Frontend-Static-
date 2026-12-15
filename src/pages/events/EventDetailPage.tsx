@@ -9,7 +9,6 @@ import {
   Heart,
   HeartHandshake,
   Images,
-  Info,
   MapPin,
   Phone,
   SearchCheck,
@@ -22,9 +21,7 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Reveal } from '@/components/animations/Reveal';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
-import { DemoBadge } from '@/components/common/DemoBadge';
 import type { LightboxSlide } from '@/components/common/LightboxModal';
 import { LightboxModal } from '@/components/common/LightboxModal';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
@@ -114,6 +111,8 @@ export default function EventDetailPage() {
     title: event ? `${event.title} | Renatus Cancer Centre` : 'Event Not Found',
     description: event?.shortDescription ?? 'Requested event details not found.',
     canonicalPath: event ? `/events/${event.slug}` : '/events',
+    image: event?.image,
+    noindex: !event,
   });
 
   const gallerySlides: LightboxSlide[] = useMemo(() => {
@@ -131,7 +130,6 @@ export default function EventDetailPage() {
         imageAlt: photo.imageAlt,
         width: photo.width,
         height: photo.height,
-        hideBadge: true,
       }));
     }
 
@@ -140,15 +138,13 @@ export default function EventDetailPage() {
         id: `${event.id}-cover`,
         title: event.title,
         category: event.category,
-        description: event.placeholderNotice ?? event.shortDescription,
+        description: event.shortDescription,
         image: event.image,
         webpSrc: event.webpSrc,
         avifSrc: event.avifSrc,
         imageAlt: event.imageAlt,
         width: event.imageWidth,
         height: event.imageHeight,
-        badgeLabel: event.isPlaceholderCover ? 'Illustrative Neutral Placeholder' : undefined,
-        hideBadge: !event.isPlaceholderCover,
       },
     ];
   }, [event]);
@@ -188,7 +184,7 @@ export default function EventDetailPage() {
             </Link>
           </div>
 
-          <Reveal direction="up" distance={14} className="max-w-4xl">
+          <div className="max-w-4xl">
             <div className="mb-4 flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center rounded-full bg-navy px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
                 {event.category}
@@ -212,10 +208,6 @@ export default function EventDetailPage() {
                   <span>{event.speaker.name}</span>
                 </span>
               )}
-
-              {event.isPlaceholderCover && (
-                <DemoBadge label="Event Photos Pending Upload" variant="subtle" />
-              )}
             </div>
 
             <h1 className="font-serif text-3xl font-semibold leading-[1.15] tracking-[-0.02em] text-navy sm:text-4xl lg:text-5xl">
@@ -225,51 +217,42 @@ export default function EventDetailPage() {
             {event.subtitle && (
               <p className="mt-3 text-base font-medium text-teal sm:text-lg">{event.subtitle}</p>
             )}
-          </Reveal>
+          </div>
         </div>
       </section>
 
       {/* Main Cover Photograph */}
       <section className="bg-white pt-8 sm:pt-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Reveal direction="up" distance={16}>
-            <div className="overflow-hidden rounded-2xl border border-border-subtle bg-soft-white editorial-shadow">
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(0)}
-                aria-label={`Expand cover visual for ${event.title}`}
-                className="group relative block w-full cursor-zoom-in text-left focus-visible:outline-none"
-              >
-                <ResponsiveImage
-                  src={event.image}
-                  webpSrc={event.webpSrc}
-                  avifSrc={event.avifSrc}
-                  webpSrcSet={event.webpSrcSet}
-                  avifSrcSet={event.avifSrcSet}
-                  sizes="(min-width: 1200px) 1152px, 95vw"
-                  width={event.imageWidth}
-                  height={event.imageHeight}
-                  naturalAspect
-                  fit="contain"
-                  priority
-                  alt={event.imageAlt}
-                  className="w-full bg-soft-white"
-                  imgClassName="group-hover:scale-[1.015]"
-                />
-                <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-navy/85 px-3.5 py-2 text-xs font-medium text-white shadow-md backdrop-blur-sm transition group-hover:bg-teal">
-                  <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{hasGallery ? 'View in Lightbox' : 'Inspect Visual'}</span>
-                </span>
-              </button>
-
-              {event.isPlaceholderCover && event.placeholderNotice && (
-                <div className="flex items-start gap-2.5 border-t border-border-subtle bg-soft-white/90 px-5 py-3.5 text-xs leading-relaxed text-muted sm:px-6">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                  <p>{event.placeholderNotice}</p>
-                </div>
-              )}
-            </div>
-          </Reveal>
+          <div className="overflow-hidden rounded-2xl border border-border-subtle bg-soft-white editorial-shadow">
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(0)}
+              aria-label={`Expand cover visual for ${event.title}`}
+              className="group relative block w-full cursor-zoom-in text-left focus-visible:outline-none"
+            >
+              <ResponsiveImage
+                src={event.image}
+                webpSrc={event.webpSrc}
+                avifSrc={event.avifSrc}
+                webpSrcSet={event.webpSrcSet}
+                avifSrcSet={event.avifSrcSet}
+                sizes="(min-width: 1200px) 1152px, 95vw"
+                width={event.imageWidth}
+                height={event.imageHeight}
+                naturalAspect
+                fit="contain"
+                priority
+                alt={event.imageAlt}
+                className="w-full bg-soft-white"
+                imgClassName="group-hover:scale-[1.015]"
+              />
+              <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-navy/85 px-3.5 py-2 text-xs font-medium text-white shadow-md backdrop-blur-sm transition group-hover:bg-teal">
+                <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{hasGallery ? 'View in Lightbox' : 'Inspect Visual'}</span>
+              </span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -279,80 +262,50 @@ export default function EventDetailPage() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Main Story */}
             <div className="space-y-8 lg:col-span-7">
-              <Reveal direction="up" distance={14}>
-                <div>
-                  <div className="mb-3 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal">
-                    <span className="h-px w-6 bg-gold" aria-hidden="true" />
-                    <span>Event Overview</span>
-                  </div>
-                  <h2 className="font-serif text-2xl font-semibold text-navy sm:text-3xl">
-                    About This Initiative
-                  </h2>
+              <div>
+                <div className="mb-3 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal">
+                  <span className="h-px w-6 bg-gold" aria-hidden="true" />
+                  <span>Event Overview</span>
+                </div>
+                <h2 className="font-serif text-2xl font-semibold text-navy sm:text-3xl">
+                  About This Initiative
+                </h2>
 
-                  <div className="mt-5 space-y-4">
-                    {event.fullDescription.map((paragraph) => (
-                      <p
-                        key={paragraph}
-                        className="text-base leading-[1.78] text-ink/90 sm:text-[17px]"
-                      >
-                        {paragraph}
+                <div className="mt-5 space-y-4">
+                  {event.fullDescription.map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="text-base leading-[1.78] text-ink/90 sm:text-[17px]"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              {event.clinicalDemonstration && (
+                <div className="rounded-2xl border border-teal/20 bg-soft-white p-6 sm:p-8">
+                  <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-teal">
+                    <Stethoscope className="h-4 w-4 text-teal" aria-hidden="true" />
+                    <span>{event.clinicalDemonstration.eyebrow}</span>
+                  </div>
+
+                  <h3 className="mt-2.5 font-serif text-xl font-semibold text-navy sm:text-2xl">
+                    {event.clinicalDemonstration.title}
+                  </h3>
+
+                  <div className="mt-4 space-y-3.5">
+                    {event.clinicalDemonstration.paragraphs.map((para) => (
+                      <p key={para} className="text-sm leading-[1.75] text-ink/90 sm:text-base">
+                        {para}
                       </p>
                     ))}
                   </div>
                 </div>
-              </Reveal>
-
-              {/* Clinical Demonstration Block (Event 1) */}
-              {event.clinicalDemonstration && (
-                <Reveal direction="up" distance={16} delay={0.05}>
-                  <div className="rounded-2xl border border-teal/20 bg-soft-white p-6 sm:p-8">
-                    <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-teal">
-                      <Stethoscope className="h-4 w-4 text-teal" aria-hidden="true" />
-                      <span>{event.clinicalDemonstration.eyebrow}</span>
-                    </div>
-
-                    <h3 className="mt-2.5 font-serif text-xl font-semibold text-navy sm:text-2xl">
-                      {event.clinicalDemonstration.title}
-                    </h3>
-
-                    <div className="mt-4 space-y-3.5">
-                      {event.clinicalDemonstration.paragraphs.map((para) => (
-                        <p key={para} className="text-sm leading-[1.75] text-ink/90 sm:text-base">
-                          {para}
-                        </p>
-                      ))}
-                    </div>
-
-                    {event.clinicalDemonstration.placeholderImage && (
-                      <div className="mt-6 overflow-hidden rounded-xl border border-border-subtle bg-white">
-                        <ResponsiveImage
-                          src={event.clinicalDemonstration.placeholderImage}
-                          alt={
-                            event.clinicalDemonstration.placeholderAlt ??
-                            'Clinical demonstration placeholder'
-                          }
-                          width={1200}
-                          height={800}
-                          naturalAspect
-                          fit="contain"
-                          disableRevealTransition
-                        />
-                        {event.clinicalDemonstration.placeholderNote && (
-                          <div className="flex items-start gap-2 border-t border-border-subtle bg-white px-4 py-3 text-xs leading-relaxed text-muted">
-                            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal" aria-hidden="true" />
-                            <span>{event.clinicalDemonstration.placeholderNote}</span>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </Reveal>
               )}
 
-              {/* Key Highlights of the Session (Structured Cards) or Checklist Fallback */}
               {event.sessionHighlights && event.sessionHighlights.length > 0 ? (
-                <Reveal direction="up" distance={16} delay={0.08}>
-                  <div className="rounded-2xl border border-teal/20 bg-soft-white/70 p-6 sm:p-8">
+                <div className="rounded-2xl border border-teal/20 bg-soft-white/70 p-6 sm:p-8">
                     <div className="mb-2 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal">
                       <span className="h-px w-6 bg-gold" aria-hidden="true" />
                       <span>
@@ -415,10 +368,8 @@ export default function EventDetailPage() {
                       })}
                     </div>
                   </div>
-                </Reveal>
               ) : (
-                <Reveal direction="up" distance={16} delay={0.08}>
-                  <div className="rounded-2xl border border-border-subtle bg-white p-6 sm:p-8">
+                <div className="rounded-2xl border border-border-subtle bg-white p-6 sm:p-8">
                     <h3 className="font-serif text-xl font-semibold text-navy">
                       Key Programme Highlights
                     </h3>
@@ -437,13 +388,10 @@ export default function EventDetailPage() {
                       ))}
                     </ul>
                   </div>
-                </Reveal>
               )}
 
-              {/* Event Conclusion & Impact Callout */}
               {event.conclusion && (
-                <Reveal direction="up" distance={16} delay={0.1}>
-                  <div className="relative overflow-hidden rounded-2xl border border-navy/15 bg-gradient-to-br from-navy via-navy to-navy-deep p-6 text-white editorial-shadow sm:p-8">
+                <div className="relative overflow-hidden rounded-2xl border border-navy/15 bg-gradient-to-br from-navy via-navy to-navy-deep p-6 text-white editorial-shadow sm:p-8">
                     <div
                       aria-hidden="true"
                       className={cn(
@@ -480,7 +428,6 @@ export default function EventDetailPage() {
                       )}
                     </div>
                   </div>
-                </Reveal>
               )}
             </div>
 
@@ -617,30 +564,28 @@ export default function EventDetailPage() {
           className="section-padding border-t border-border-subtle bg-soft-white"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <Reveal direction="up" distance={14}>
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                <div>
-                  <div className="mb-2.5 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal">
-                    <span className="h-px w-6 bg-gold" aria-hidden="true" />
-                    <span>Event Photography</span>
-                  </div>
-                  <h2
-                    id="event-gallery-heading"
-                    className="font-serif text-2xl font-semibold text-navy sm:text-3xl"
-                  >
-                    {isSurvivorsDay
-                      ? 'Captured Moments from the Celebration'
-                      : isCampEvent
-                        ? 'Captured Moments from the Camp'
-                        : 'Captured Moments from the Session'}
-                  </h2>
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <div className="mb-2.5 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal">
+                  <span className="h-px w-6 bg-gold" aria-hidden="true" />
+                  <span>Event Photography</span>
                 </div>
-
-                <p className="text-xs font-medium text-muted">
-                  Click any photograph to open full-resolution lightbox · Swipe supported on mobile
-                </p>
+                <h2
+                  id="event-gallery-heading"
+                  className="font-serif text-2xl font-semibold text-navy sm:text-3xl"
+                >
+                  {isSurvivorsDay
+                    ? 'Captured Moments from the Celebration'
+                    : isCampEvent
+                      ? 'Captured Moments from the Camp'
+                      : 'Captured Moments from the Session'}
+                </h2>
               </div>
-            </Reveal>
+
+              <p className="text-xs font-medium text-muted">
+                Click any photograph to open full-resolution lightbox · Swipe supported on mobile
+              </p>
+            </div>
 
             <div
               className={
@@ -650,9 +595,8 @@ export default function EventDetailPage() {
               }
             >
               {event.gallery.map((photo, idx) => (
-                <Reveal
+                <div
                   key={photo.id}
-                  delay={idx * 0.06}
                   className={event.gallery?.length === 3 ? '' : 'mb-7 break-inside-avoid'}
                 >
                   <figure className="overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-shadow duration-300 hover:editorial-shadow-hover">
@@ -698,7 +642,7 @@ export default function EventDetailPage() {
                       </p>
                     </figcaption>
                   </figure>
-                </Reveal>
+                </div>
               ))}
             </div>
           </div>

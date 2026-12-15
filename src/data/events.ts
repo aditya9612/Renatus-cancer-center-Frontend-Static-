@@ -99,7 +99,6 @@ export const RENATUS_EVENTS: EventItem[] = [
       "Group photograph from Cancer Survivors' Day 2026 at Renatus Cancer Centre showing cancer survivors, families, and the Renatus healthcare community gathered together beneath purple and silver balloons",
     imageWidth: 1024,
     imageHeight: 576,
-    isPlaceholderCover: false,
     gallery: [
       {
         id: 'csd-2026-community-group',
@@ -186,7 +185,6 @@ export const RENATUS_EVENTS: EventItem[] = [
         height: 612,
       },
     ],
-    isDemoContent: false,
   },
   {
     id: 'evt-cancer-awareness-sanaswadi',
@@ -262,7 +260,6 @@ export const RENATUS_EVENTS: EventItem[] = [
       'Wide conference-room photograph showing Dr. Aishwarya Ghule presenting Why Early Cancer Detection Matters to workers at ArcelorMittal Nippon Steel India Private Limited (CPPL) in Sanaswadi',
     imageWidth: 1024,
     imageHeight: 576,
-    isPlaceholderCover: false,
     gallery: [
       {
         id: 'sanaswadi-wide-conference-session',
@@ -301,7 +298,6 @@ export const RENATUS_EVENTS: EventItem[] = [
         height: 682,
       },
     ],
-    isDemoContent: false,
   },
   {
     id: 'evt-early-cancer-recognition-pune',
@@ -325,11 +321,6 @@ export const RENATUS_EVENTS: EventItem[] = [
         'As part of the program, breast surgery expert demonstrated appropriate breast examination techniques using anatomical models, highlighting key clinical do’s and don’ts and emphasizing accurate and systematic examination methods.',
         'Participants engaged in hands-on practice and were further guided on effective patient communication during clinical examination and consultation.',
       ],
-      placeholderImage: '/images/events/clinical-demo-placeholder.svg',
-      placeholderAlt:
-        'Neutral illustrative placeholder indicating the breast examination clinical demonstration photograph is pending upload',
-      placeholderNote:
-        'Authentic photograph of the hands-on breast examination training with anatomical models will appear here once supplied.',
     },
     highlights: [
       'Early identification of cancer-related symptoms in primary care practice',
@@ -349,7 +340,6 @@ export const RENATUS_EVENTS: EventItem[] = [
       'General practitioners seated in a conference hall in Pune listening to a Renatus consultant presenting at the podium during the Early Cancer Recognition awareness session',
     imageWidth: 1024,
     imageHeight: 682,
-    isPlaceholderCover: false,
     gallery: [
       {
         id: 'gp-session-main-hall',
@@ -424,7 +414,6 @@ export const RENATUS_EVENTS: EventItem[] = [
         height: 1024,
       },
     ],
-    isDemoContent: false,
   },
   {
     id: 'evt-blood-donation-camp-2026',
@@ -488,7 +477,6 @@ export const RENATUS_EVENTS: EventItem[] = [
       'Medical professionals, volunteers, and a voluntary donor gathered inside the Blood Donation Camp room with red blood donation chairs, folding their hands together in gratitude',
     imageWidth: 1024,
     imageHeight: 512,
-    isPlaceholderCover: false,
     gallery: [
       {
         id: 'bdc-2026-unity',
@@ -527,6 +515,5 @@ export const RENATUS_EVENTS: EventItem[] = [
         height: 490,
       },
     ],
-    isDemoContent: false,
   },
 ];

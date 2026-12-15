@@ -1,9 +1,16 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Reveal } from '@/components/animations/Reveal';
 import { DoctorCard } from '@/components/cards/DoctorCard';
+import {
+  DepartmentCareCard,
+  DepartmentReceptionHelpBanner,
+} from '@/components/common/DepartmentCareCard';
 import { PageHero } from '@/components/common/PageHero';
-import { DEMO_DOCTORS, DOCTOR_SPECIALTIES } from '@/data/doctors';
+import {
+  DOCTOR_SPECIALTIES,
+  DOCTOR_SPECIALTY_FILTER_OPTIONS,
+  getDoctorsBySpecialty,
+} from '@/data/doctors';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { AppointmentCtaSection } from '@/pages/home/AppointmentCtaSection';
 import type { DoctorSpecialty } from '@/types';
@@ -13,13 +20,13 @@ export default function ExpertsPage() {
   useDocumentMeta({
     title: 'Our Medical Experts | Renatus Cancer Centre',
     description:
-      'Browse specialist categories at Renatus Cancer Centre: Medical Oncologists, Breast Surgeons, and Nutritionists.',
+      'Browse specialist care across Medical Oncologists, Breast Surgeons, Psychology, Nutritionists, and Physiotherapy at Renatus Cancer Centre in Pune.',
     canonicalPath: '/experts',
   });
 
   const [searchParams, setSearchParams] = useSearchParams();
   const param = searchParams.get('specialty');
-  const selectedSpecialty: 'All' | DoctorSpecialty = DOCTOR_SPECIALTIES.includes(
+  const selectedSpecialty: 'All' | DoctorSpecialty = DOCTOR_SPECIALTY_FILTER_OPTIONS.includes(
     param as 'All' | DoctorSpecialty,
   )
     ? (param as 'All' | DoctorSpecialty)
@@ -33,60 +40,81 @@ export default function ExpertsPage() {
     }
   };
 
-  const filtered = useMemo(() => {
-    if (selectedSpecialty === 'All') return DEMO_DOCTORS;
-    return DEMO_DOCTORS.filter((doc) => doc.specialisation === selectedSpecialty);
-  }, [selectedSpecialty]);
+  const filteredDoctors = useMemo(
+    () => getDoctorsBySpecialty(selectedSpecialty),
+    [selectedSpecialty],
+  );
+
+  const departmentFallbackCards = useMemo(() => {
+    if (selectedSpecialty === 'All') {
+      return DOCTOR_SPECIALTIES.filter((spec) => getDoctorsBySpecialty(spec).length === 0);
+    }
+    return filteredDoctors.length === 0 ? [selectedSpecialty] : [];
+  }, [selectedSpecialty, filteredDoctors.length]);
 
   return (
     <>
       <PageHero
-        eyebrow="Medical Leadership"
+        eyebrow="Medical & Supportive Leadership"
         title="Our Medical Experts"
-        description="Confirmed clinical categories covering Medical Oncologists, Breast Surgeons, and Clinical Nutritionists."
+        description="Explore verified specialists and coordinated consultation departments across Medical Oncologists, Breast Surgeons, Psychology, Nutritionists, and Physiotherapy."
         breadcrumbs={[{ label: 'Our Experts' }]}
       />
 
       <section className="section-padding bg-soft-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 rounded-2xl border border-gold/40 bg-white p-4 text-xs leading-relaxed text-navy">
-            <strong className="font-semibold">Transparency Note:</strong> Verified Renatus Cancer
-            Centre specialist profiles appear alongside illustrative demonstration placeholders
-            (individually marked &ldquo;Demo Profile&rdquo;) for roles awaiting verified physician
-            bios and OPD schedules.
-          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter experts by speciality"
+            >
+              {DOCTOR_SPECIALTY_FILTER_OPTIONS.map((spec) => (
+                <button
+                  key={spec}
+                  type="button"
+                  aria-pressed={selectedSpecialty === spec}
+                  onClick={() => handleSelectSpecialty(spec)}
+                  className={cn(
+                    'rounded-full px-4 py-2 text-xs font-medium transition-all',
+                    selectedSpecialty === spec
+                      ? 'bg-navy text-white shadow-sm'
+                      : 'border border-border-subtle bg-white text-muted hover:border-teal/40 hover:text-navy',
+                  )}
+                >
+                  {spec}
+                </button>
+              ))}
+            </div>
 
-          <div
-            className="flex flex-wrap gap-2"
-            role="tablist"
-            aria-label="Filter experts by speciality"
-          >
-            {DOCTOR_SPECIALTIES.map((spec) => (
-              <button
-                key={spec}
-                type="button"
-                role="tab"
-                aria-selected={selectedSpecialty === spec}
-                onClick={() => handleSelectSpecialty(spec)}
-                className={cn(
-                  'rounded-full px-4 py-2 text-xs font-medium transition-all',
-                  selectedSpecialty === spec
-                    ? 'bg-navy text-white shadow-sm'
-                    : 'border border-border-subtle bg-white text-muted hover:border-teal/40 hover:text-navy',
-                )}
-              >
-                {spec}
-              </button>
-            ))}
+            <p className="text-xs font-medium text-muted" aria-live="polite">
+              Showing {filteredDoctors.length} verified specialist{' '}
+              {filteredDoctors.length === 1 ? 'profile' : 'profiles'}
+              {departmentFallbackCards.length > 0
+                ? ` and ${departmentFallbackCards.length} department consultation ${
+                    departmentFallbackCards.length === 1 ? 'pathway' : 'pathways'
+                  }`
+                : ''}
+            </p>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((doctor, idx) => (
-              <Reveal key={doctor.id} delay={idx * 0.06} className="flex h-full">
+            {filteredDoctors.map((doctor) => (
+              <div key={doctor.id} className="flex h-full">
                 <DoctorCard doctor={doctor} />
-              </Reveal>
+              </div>
+            ))}
+
+            {departmentFallbackCards.map((spec) => (
+              <div key={spec} className="flex h-full">
+                <DepartmentCareCard specialty={spec} />
+              </div>
             ))}
           </div>
+
+          <DepartmentReceptionHelpBanner
+            specialty={selectedSpecialty === 'All' ? undefined : selectedSpecialty}
+          />
         </div>
       </section>
 

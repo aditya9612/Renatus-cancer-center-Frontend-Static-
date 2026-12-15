@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { Reveal } from '@/components/animations/Reveal';
 import { TreatmentCard } from '@/components/cards/TreatmentCard';
 import { PageHero } from '@/components/common/PageHero';
 import { TREATMENTS } from '@/data/treatments';
@@ -19,7 +18,7 @@ export default function TreatmentsPage() {
   useDocumentMeta({
     title: 'Treatments & Specialities | Renatus Cancer Centre',
     description:
-      'Explore confirmed oncology services at Renatus Cancer Centre: Medical Oncology, Breast Cancer Care, Breast Surgery, Cancer Prevention, Nutrition, Mental Health, and Physiotherapy.',
+      'Explore oncology services at Renatus Cancer Centre: Medical Oncology, Breast Cancer Care, Breast Surgery, Cancer Prevention, Nutrition, Mental Health, and Physiotherapy.',
     canonicalPath: '/treatments',
   });
 
@@ -42,29 +41,34 @@ export default function TreatmentsPage() {
 
       <section className="section-padding bg-soft-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap gap-2">
-            {GROUPS.map((group) => (
-              <button
-                key={group}
-                type="button"
-                onClick={() => setSelectedGroup(group)}
-                className={cn(
-                  'rounded-full px-4 py-2 text-xs font-medium transition-all',
-                  selectedGroup === group
-                    ? 'bg-navy text-white shadow-sm'
-                    : 'border border-border-subtle bg-white text-muted hover:border-teal/40 hover:text-navy',
-                )}
-              >
-                {group}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter treatments by group">
+              {GROUPS.map((group) => (
+                <button
+                  key={group}
+                  type="button"
+                  aria-pressed={selectedGroup === group}
+                  onClick={() => setSelectedGroup(group)}
+                  className={cn(
+                    'rounded-full px-4 py-2 text-xs font-medium transition-all',
+                    selectedGroup === group
+                      ? 'bg-navy text-white shadow-sm'
+                      : 'border border-border-subtle bg-white text-muted hover:border-teal/40 hover:text-navy',
+                  )}
+                >
+                  {group}
+                </button>
+              ))}
+            </div>
+
+            <p className="text-xs font-medium text-muted" aria-live="polite">
+              Showing {filtered.length} care {filtered.length === 1 ? 'pathway' : 'pathways'}
+            </p>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((item, idx) => (
-              <Reveal key={item.id} delay={idx * 0.05}>
-                <TreatmentCard treatment={item} />
-              </Reveal>
+            {filtered.map((item) => (
+              <TreatmentCard key={item.id} treatment={item} />
             ))}
           </div>
         </div>

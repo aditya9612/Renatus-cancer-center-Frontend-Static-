@@ -1,111 +1,12 @@
-/* ===================== RESPONSIVE & ACCESSIBILITY MOTION GUARDS ===================== */
-
-@media (max-width: 1024px) {
-  .renatus-3d-deck {
-    --step-x: 8px;
-    --step-y: -7px;
-    --step-z: -12px;
-    padding: 46px 52px 8px 0;
-    max-width: 560px;
-    margin-inline: auto;
-  }
-}
-
-/* Tablet Letterbox Slideshow Tuning (reduced complexity, consistent aspect framing) */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .renatus-service-card {
-    --lb-card-duration: 380ms;
-    --lb-media-duration: 720ms;
-    --lb-heading-delay: 230ms;
-    --lb-desc-delay: 330ms;
-    --lb-meta-delay: 410ms;
-    --lb-text-duration: 400ms;
-    --lb-slide-x: 14px;
-    --lb-scale-from: 1.045;
-  }
-
-  .renatus-service-card[data-col='right'] {
-    --lb-col-stagger: 100ms;
-  }
-
-  .renatus-letterbox-curtain {
-    display: none;
-  }
-}
-
-/* Single-Column & Mobile Letterbox Slideshow Tuning (shorter duration, zero sibling stagger) */
-@media (max-width: 767px) {
-  .renatus-service-card,
-  .renatus-service-card[data-col='right'] {
-    --lb-col-stagger: 0ms;
-  }
-}
+/* Responsive & Accessibility Motion Guards */
 
 @media (max-width: 639px) {
-  .renatus-3d-deck {
-    --step-x: 6px;
-    --step-y: -5px;
-    --step-z: -10px;
-    padding: 34px 40px 6px 0;
-  }
-
   .renatus-assembly-stage {
     min-height: 195px;
   }
-
-  .renatus-service-card,
-  .renatus-service-card[data-col='right'] {
-    --lb-col-stagger: 0ms;
-    --lb-card-duration: 340ms;
-    --lb-media-duration: 580ms;
-    --lb-heading-delay: 190ms;
-    --lb-desc-delay: 265ms;
-    --lb-meta-delay: 330ms;
-    --lb-text-duration: 360ms;
-    --lb-slide-x: 10px;
-    --lb-scale-from: 1.035;
-  }
-
-  .renatus-letterbox-curtain {
-    display: none;
-  }
 }
 
-@media (max-width: 420px) {
-  .renatus-3d-deck {
-    --step-x: 4.5px;
-    --step-y: -4px;
-    --step-z: -8px;
-    padding: 28px 30px 4px 0;
-  }
-}
-
-/* Disable hover-only transforms & spotlights on touch-primary devices */
-@media (hover: none) {
-
-  .renatus-spotlight-card:hover::before,
-  .renatus-glass-stage::before {
-    display: none;
-  }
-
-  .renatus-3d-card.is-front:hover {
-    transform: translate3d(0, 0, 18px) scale(1) rotateY(-2.5deg) rotateX(1.2deg);
-  }
-
-  .renatus-service-card:hover,
-  .renatus-service-card[data-letterbox-phase='complete']:hover {
-    transform: none;
-  }
-
-  .renatus-service-card:hover .renatus-service-image img {
-    transform: none !important;
-    scale: 1 !important;
-  }
-}
-
-/* Strict Reduced-Motion Support */
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -115,82 +16,8 @@
     transition-duration: 0.01ms !important;
   }
 
-  .renatus-assembly-layer,
-  .renatus-assembly-glow {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
-
-  .renatus-floating-kpi,
-  .renatus-floating-kpi-reverse,
-  .renatus-marquee-track,
-  .renatus-hero-3d-floor,
-  .renatus-hero-3d-ring,
-  .renatus-hero-orb,
-  .renatus-aurora-mesh,
-  .renatus-aurora-ribbon,
-  .renatus-liquid-orb,
-  .renatus-glass-sheen,
-  .renatus-info-slide-next,
-  .renatus-info-slide-prev,
-  .renatus-motion-stagger,
-  .renatus-header-enter,
-  .renatus-header-nav-enter {
-    animation: none !important;
-    translate: none !important;
-  }
-
-  .renatus-service-card,
-  .renatus-service-card[data-letterbox-phase],
-  .renatus-service-card[data-letterbox-phase] .renatus-letterbox-motion,
-  .renatus-service-card[data-letterbox-phase] .renatus-letterbox-heading,
-  .renatus-service-card[data-letterbox-phase] .renatus-letterbox-rule,
-  .renatus-service-card[data-letterbox-phase] .renatus-letterbox-desc,
-  .renatus-service-card[data-letterbox-phase] .renatus-letterbox-meta {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
-    animation: none !important;
-  }
-
-  .renatus-letterbox-bar,
-  .renatus-letterbox-curtain {
-    display: none !important;
-  }
-
-  .renatus-3d-card,
   .brand-logo,
-  .renatus-nav-underline::after,
-  .renatus-service-card,
-  .renatus-service-image img,
-  .renatus-editorial-stage {
+  .renatus-nav-underline::after {
     transition: none !important;
-  }
-
-  .renatus-service-card:hover,
-  .renatus-service-card[data-letterbox-phase='complete']:hover,
-  .renatus-service-card:hover .renatus-service-image img {
-    transform: none !important;
-    scale: 1 !important;
-  }
-}
-
-@media print {
-  .renatus-service-card[data-letterbox-phase],
-  .renatus-service-card[data-letterbox-phase] .renatus-letterbox-motion,
-  .renatus-service-card[data-letterbox-phase] .renatus-letterbox-heading,
-  .renatus-service-card[data-letterbox-phase] .renatus-letterbox-rule,
-  .renatus-service-card[data-letterbox-phase] .renatus-letterbox-desc,
-  .renatus-service-card[data-letterbox-phase] .renatus-letterbox-meta {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
-    animation: none !important;
-  }
-
-  .renatus-letterbox-bar,
-  .renatus-letterbox-curtain {
-    display: none !important;
   }
 }

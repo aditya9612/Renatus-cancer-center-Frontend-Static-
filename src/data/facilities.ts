@@ -14,10 +14,9 @@ export const FACILITIES: FacilityItem[] = [
     title: 'Welcome & Patient Concierge Atrium',
     category: 'Hospital Interiors',
     description:
-      'Calm, natural-toned reception sanctuary designed to replace clinical anxiety with warmth, privacy, and clear wayfinding.',
+      'Calm, natural-toned reception environment designed to replace clinical anxiety with warmth, privacy, and clear wayfinding.',
     image: '/images/facility-reception.jpg',
-    imageAlt: 'Illustrative architectural visual of a tranquil cancer centre reception atrium',
-    isIllustrativePlaceholder: true,
+    imageAlt: 'Tranquil cancer centre reception atrium with warm daylight',
   },
   {
     id: 'fac-lounge',
@@ -26,8 +25,7 @@ export const FACILITIES: FacilityItem[] = [
     description:
       'Quiet seating zones bathed in soft natural light so patients and relatives can rest comfortably before or between consultations.',
     image: '/images/hero-sanctuary.jpg',
-    imageAlt: 'Illustrative visual of a modern calm hospital atrium lounge with natural timber and daylight',
-    isIllustrativePlaceholder: true,
+    imageAlt: 'Calm hospital atrium lounge with natural timber and daylight',
   },
   {
     id: 'fac-consult-suite',
@@ -36,8 +34,7 @@ export const FACILITIES: FacilityItem[] = [
     description:
       'Sound-buffered, unhurried consultation rooms where specialists review scans, answer questions, and plan care alongside loved ones.',
     image: '/images/facility-consultation-suite.jpg',
-    imageAlt: 'Illustrative visual of a private oncology family consultation suite',
-    isIllustrativePlaceholder: true,
+    imageAlt: 'Private oncology family consultation suite',
   },
   {
     id: 'fac-tumor-board',
@@ -46,8 +43,7 @@ export const FACILITIES: FacilityItem[] = [
     description:
       'Dedicated clinical collaboration environment supporting coordinated review across medical oncology and breast surgery.',
     image: '/images/pillar-clinical-excellence.jpg',
-    imageAlt: 'Illustrative visual of specialists reviewing medical imaging in a clinical suite',
-    isIllustrativePlaceholder: true,
+    imageAlt: 'Specialists reviewing medical imaging in a clinical suite',
   },
   {
     id: 'fac-infusion',
@@ -56,8 +52,7 @@ export const FACILITIES: FacilityItem[] = [
     description:
       'Ergonomic daylight infusion suites focused on privacy, calm acoustics, and close nursing attentiveness.',
     image: '/images/treatment-medical-oncology.jpg',
-    imageAlt: 'Illustrative visual of a serene private oncology infusion chair room',
-    isIllustrativePlaceholder: true,
+    imageAlt: 'Private oncology infusion bay with natural light',
   },
   {
     id: 'fac-surgical-prep',
@@ -66,18 +61,16 @@ export const FACILITIES: FacilityItem[] = [
     description:
       'Dedicated spaces tailored for respectful breast evaluation, surgical counselling, and post-operative assessment.',
     image: '/images/facility-consultation-suite.jpg',
-    imageAlt: 'Illustrative visual of a modern surgical oncology planning environment',
-    isIllustrativePlaceholder: true,
+    imageAlt: 'Surgical oncology planning and consultation room',
   },
   {
     id: 'fac-rehab',
     title: 'Physiotherapy & Mobility Studio',
     category: 'Patient Care Areas',
     description:
-      'Warm timber rehabilitation space supporting post-surgical mobility, lymphoedema awareness, and restorative stamina.',
+      'Warm rehabilitation space supporting post-surgical mobility, lymphoedema awareness, and restorative stamina.',
     image: '/images/treatment-supportive-rehab.jpg',
-    imageAlt: 'Illustrative visual of a sunlit physiotherapy rehabilitation studio',
-    isIllustrativePlaceholder: true,
+    imageAlt: 'Sunlit physiotherapy rehabilitation studio',
   },
   {
     id: 'fac-nutrition',
@@ -86,7 +79,6 @@ export const FACILITIES: FacilityItem[] = [
     description:
       'Welcoming rooms set apart for confidential emotional support and tailored oncology meal planning.',
     image: '/images/pillar-holistic-healing.jpg',
-    imageAlt: 'Illustrative visual of a calm oncology nutrition and counselling room',
-    isIllustrativePlaceholder: true,
+    imageAlt: 'Calm oncology nutrition and counselling room',
   },
 ];

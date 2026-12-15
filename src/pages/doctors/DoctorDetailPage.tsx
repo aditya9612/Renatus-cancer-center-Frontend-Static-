@@ -9,26 +9,48 @@ import {
   Languages,
   Quote,
 } from 'lucide-react';
+import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Reveal } from '@/components/animations/Reveal';
-import { TiltFrame } from '@/components/animations/TiltFrame';
-import { DemoBadge } from '@/components/common/DemoBadge';
 import { PageHero } from '@/components/common/PageHero';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
-import { DEMO_DOCTORS } from '@/data/doctors';
+import { ENV } from '@/config/environment';
+import { VERIFIED_DOCTORS } from '@/data/doctors';
+import { HOSPITAL_INFO } from '@/data/hospital';
+import { SPECIALTY_DIRECTORY_META } from '@/data/specialties';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import NotFoundPage from '@/pages/legal/NotFoundPage';
 
 export default function DoctorDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const doctor = DEMO_DOCTORS.find((item) => item.slug === slug);
+  const doctor = VERIFIED_DOCTORS.find((item) => item.slug === slug);
+
+  const physicianSchema = useMemo(() => {
+    if (!doctor) return undefined;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Physician',
+      name: doctor.name,
+      description: doctor.bio,
+      medicalSpecialty: doctor.specialisationLabel ?? doctor.specialisation,
+      image: `${ENV.siteUrl}${doctor.image}`,
+      url: `${ENV.siteUrl}/experts/${doctor.slug}`,
+      worksFor: {
+        '@type': 'MedicalClinic',
+        name: HOSPITAL_INFO.name,
+        url: ENV.siteUrl,
+      },
+    };
+  }, [doctor]);
 
   useDocumentMeta({
     title: doctor ? `${doctor.name} | Renatus Cancer Centre` : 'Specialist Not Found',
     description: doctor
-      ? `${doctor.roleTitle} — ${doctor.qualification}. ${doctor.isDemoProfile ? 'Demonstration specialist profile' : 'Medical specialist'} at Renatus Cancer Centre.`
+      ? `${doctor.roleTitle} — ${doctor.qualification}. Medical specialist at Renatus Cancer Centre, Pune.`
       : 'Requested specialist profile was not found.',
     canonicalPath: doctor ? `/experts/${doctor.slug}` : '/experts',
+    image: doctor?.image,
+    noindex: !doctor,
+    structuredData: physicianSchema,
   });
 
   if (!doctor) {
@@ -36,14 +58,7 @@ export default function DoctorDetailPage() {
   }
 
   const departmentQuery =
-    doctor.specialisation === 'Medical Oncologists'
-      ? 'Medical Oncology'
-      : doctor.specialisation === 'Breast Surgeons'
-        ? 'Breast Surgery'
-        : doctor.specialisation === 'Psychology'
-          ? 'Mental Health'
-          : 'Nutrition';
-
+    SPECIALTY_DIRECTORY_META[doctor.specialisation]?.bookingDepartment ?? 'Medical Oncology';
   const displaySpecialisation = doctor.specialisationLabel ?? doctor.specialisation;
 
   return (
@@ -56,11 +71,6 @@ export default function DoctorDetailPage() {
           { label: 'Our Experts', to: '/experts' },
           { label: doctor.name },
         ]}
-        badge={
-          doctor.isDemoProfile ? (
-            <DemoBadge label="Illustrative Demo Profile" variant="navy" />
-          ) : undefined
-        }
       />
 
       <section className="section-padding bg-soft-white">
@@ -70,39 +80,39 @@ export default function DoctorDetailPage() {
               to="/experts"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal hover:text-navy"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back to All Experts</span>
             </Link>
           </div>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <Reveal direction="left" className="lg:col-span-4">
+            <div className="lg:col-span-4">
               <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow">
-                <TiltFrame maxTilt={2.5} scaleOnHover={1.008}>
-                  <ResponsiveImage
-                    src={doctor.image}
-                    alt={doctor.imageAlt}
-                    aspectClassName="aspect-[3/4]"
-                    imgClassName="object-top"
-                  />
-                </TiltFrame>
+                <ResponsiveImage
+                  src={doctor.image}
+                  alt={doctor.imageAlt}
+                  sizes="(min-width: 1024px) 380px, 94vw"
+                  aspectClassName="aspect-[3/4]"
+                  imgClassName="object-top"
+                  priority
+                />
                 <div className="space-y-4 p-6">
                   <div className="flex items-start gap-3 text-xs text-muted">
-                    <BriefcaseMedical className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                    <BriefcaseMedical className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                     <div>
                       <p className="font-semibold text-navy">Specialization</p>
                       <p className="mt-0.5">{displaySpecialisation}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3 border-t border-border-subtle pt-4 text-xs text-muted">
-                    <Award className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                    <Award className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                     <div>
                       <p className="font-semibold text-navy">Professional Designation</p>
                       <p className="mt-0.5">{doctor.roleTitle}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3 border-t border-border-subtle pt-4 text-xs text-muted">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                     <div>
                       <p className="font-semibold text-navy">Consultation Availability</p>
                       <p className="mt-0.5">{doctor.consultationDays}</p>
@@ -110,7 +120,7 @@ export default function DoctorDetailPage() {
                   </div>
                   {doctor.languages.length > 0 && (
                     <div className="flex items-start gap-3 border-t border-border-subtle pt-4 text-xs text-muted">
-                      <Languages className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                      <Languages className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                       <div>
                         <p className="font-semibold text-navy">Consultation Languages</p>
                         <p className="mt-0.5">{doctor.languages.join(', ')}</p>
@@ -122,37 +132,26 @@ export default function DoctorDetailPage() {
                     to={`/book-appointment?department=${encodeURIComponent(
                       departmentQuery,
                     )}&doctor=${encodeURIComponent(doctor.name)}`}
-                    className="btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-navy px-4 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-navy px-4 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
                   >
-                    <CalendarCheck className="h-4 w-4 text-gold" />
-                    <span>
-                      {doctor.isDemoProfile
-                        ? 'Request Consultation (Demo)'
-                        : 'Request Consultation'}
-                    </span>
+                    <CalendarCheck className="h-4 w-4 text-gold" aria-hidden="true" />
+                    <span>Request Consultation</span>
                   </Link>
                 </div>
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={0.08} className="space-y-7 lg:col-span-8">
+            <div className="space-y-7 lg:col-span-8">
               <div className="rounded-2xl border border-border-subtle bg-white p-7 editorial-shadow sm:p-9">
-                {doctor.isDemoProfile && (
-                  <div className="mb-3">
-                    <DemoBadge label="Sample Demonstration Biography" />
-                  </div>
-                )}
                 <h2 className="font-serif text-2xl font-semibold text-navy">
-                  {doctor.isDemoProfile
-                    ? 'Profile & Care Philosophy'
-                    : 'Specialist Profile & Qualifications'}
+                  Specialist Profile &amp; Qualifications
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-muted">{doctor.bio}</p>
 
                 {doctor.qualifications?.length ? (
                   <div className="mt-6 rounded-xl border border-border-subtle bg-soft-white p-5">
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal">
-                      <GraduationCap className="h-4 w-4" />
+                      <GraduationCap className="h-4 w-4" aria-hidden="true" />
                       <span>Qualifications</span>
                     </div>
                     <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -161,7 +160,7 @@ export default function DoctorDetailPage() {
                           key={qual}
                           className="flex items-center gap-2 rounded-lg border border-border-subtle bg-white px-3.5 py-2.5 text-sm font-medium text-navy"
                         >
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-teal" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                           <span>{qual}</span>
                         </li>
                       ))}
@@ -171,7 +170,7 @@ export default function DoctorDetailPage() {
 
                 {doctor.approachQuote && (
                   <div className="mt-6 rounded-xl border-l-4 border-gold bg-soft-white p-5">
-                    <Quote className="h-5 w-5 text-gold" />
+                    <Quote className="h-5 w-5 text-gold" aria-hidden="true" />
                     <p className="mt-2 font-serif text-lg italic leading-relaxed text-navy">
                       “{doctor.approachQuote}”
                     </p>
@@ -189,13 +188,13 @@ export default function DoctorDetailPage() {
                       key={item}
                       className="flex items-start gap-2.5 rounded-xl bg-soft-white p-4 text-sm text-ink"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>

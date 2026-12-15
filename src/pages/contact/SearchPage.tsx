@@ -1,22 +1,53 @@
 import { ArrowRight, Search } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageHero } from '@/components/common/PageHero';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import type { SearchResultItem } from '@/services/searchService';
 import { searchSiteContent } from '@/services/searchService';
 
 export default function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQuery = searchParams.get('q') ?? '';
   const [inputValue, setInputValue] = useState(initialQuery);
+  const [prevUrlQuery, setPrevUrlQuery] = useState(initialQuery);
+  const [searchState, setSearchState] = useState<{
+    query: string;
+    items: SearchResultItem[];
+  }>({ query: '', items: [] });
+
+  if (initialQuery !== prevUrlQuery) {
+    setPrevUrlQuery(initialQuery);
+    setInputValue(initialQuery);
+  }
 
   useDocumentMeta({
     title: initialQuery ? `Search: ${initialQuery} | Renatus Cancer Centre` : 'Search | Renatus Cancer Centre',
     description: 'Search treatments, specialist pathways, blogs, events, and FAQs at Renatus Cancer Centre.',
     canonicalPath: '/search',
+    noindex: true,
   });
 
-  const results = useMemo(() => searchSiteContent(initialQuery), [initialQuery]);
+  useEffect(() => {
+    let active = true;
+    const cleaned = initialQuery.trim();
+    if (!cleaned) return;
+
+    searchSiteContent(cleaned).then((items) => {
+      if (active) {
+        setSearchState({ query: cleaned, items });
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [initialQuery]);
+
+  const trimmedQuery = initialQuery.trim();
+  const isSearching = Boolean(trimmedQuery && searchState.query !== trimmedQuery);
+  const results =
+    trimmedQuery && searchState.query === trimmedQuery ? searchState.items : [];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,7 +60,7 @@ export default function SearchPage() {
       <PageHero
         eyebrow="Site Search"
         title="Search Renatus Cancer Centre"
-        description="Locate treatments, supportive care pathways, sample specialist profiles, articles, events, or Pune contact details."
+        description="Locate treatments, supportive care pathways, specialists, educational articles, events, or Pune contact details."
         breadcrumbs={[{ label: 'Search Results' }]}
       />
 
@@ -37,12 +68,13 @@ export default function SearchPage() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <form onSubmit={handleSubmit} className="flex gap-3">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-teal" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-teal" aria-hidden="true" />
               <input
                 type="search"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Try: Breast Surgery, Medical Oncology, Nutrition, Pune..."
+                aria-label="Search keyword"
                 className="w-full rounded-xl border border-border-subtle bg-white py-3.5 pl-11 pr-4 text-sm text-navy shadow-sm focus:border-teal focus:outline-none"
               />
             </div>
@@ -54,14 +86,16 @@ export default function SearchPage() {
             </button>
           </form>
 
-          <div className="mt-8">
-            {initialQuery.trim() ? (
+          <div className="mt-8" aria-live="polite">
+            {trimmedQuery ? (
               <>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-                  {results.length} result{results.length === 1 ? '' : 's'} for “{initialQuery}”
+                  {isSearching
+                    ? 'Searching...'
+                    : `${results.length} result${results.length === 1 ? '' : 's'} for “${initialQuery}”`}
                 </p>
 
-                {results.length > 0 ? (
+                {!isSearching && results.length > 0 ? (
                   <div className="mt-4 space-y-3">
                     {results.map((item) => (
                       <Link
@@ -70,7 +104,7 @@ export default function SearchPage() {
                         className="flex items-start justify-between gap-4 rounded-2xl border border-border-subtle bg-white p-5 editorial-shadow transition hover:border-teal/40"
                       >
                         <div>
-                          <span className="rounded-full bg-teal/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-teal">
+                          <span className="rounded-full bg-teal/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-teal-dark">
                             {item.category}
                           </span>
                           <h2 className="mt-2 font-serif text-xl font-semibold text-navy">
@@ -78,11 +112,11 @@ export default function SearchPage() {
                           </h2>
                           <p className="mt-1 text-sm text-muted">{item.snippet}</p>
                         </div>
-                        <ArrowRight className="mt-2 h-4 w-4 shrink-0 text-teal" />
+                        <ArrowRight className="mt-2 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                       </Link>
                     ))}
                   </div>
-                ) : (
+                ) : !isSearching ? (
                   <div className="mt-6 rounded-2xl border border-border-subtle bg-white p-10 text-center">
                     <h2 className="font-serif text-2xl font-semibold text-navy">
                       No matching entries found
@@ -91,7 +125,7 @@ export default function SearchPage() {
                       Try broader terms like Oncology, Breast, Nutrition, Physiotherapy, or Contact.
                     </p>
                   </div>
-                )}
+                ) : null}
               </>
             ) : (
               <div className="rounded-2xl border border-border-subtle bg-white p-8 text-center">

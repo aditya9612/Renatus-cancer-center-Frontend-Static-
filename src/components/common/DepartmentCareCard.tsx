@@ -1,0 +1,88 @@
+import { ArrowRight, CalendarCheck, Phone, Stethoscope } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { HOSPITAL_INFO } from '@/data/hospital';
+import { SPECIALTY_DIRECTORY_META } from '@/data/specialties';
+import type { DoctorSpecialty } from '@/types';
+
+interface DepartmentCareCardProps {
+  specialty: DoctorSpecialty;
+}
+
+/**
+ * Displays honest, department-level clinical information and consultation routing
+ * for verified specialties whose individual physician profiles are awaiting hospital release.
+ */
+export function DepartmentCareCard({ specialty }: DepartmentCareCardProps) {
+  const meta = SPECIALTY_DIRECTORY_META[specialty];
+
+  return (
+    <article className="flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-white p-6 editorial-shadow sm:p-7">
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-teal">
+            <Stethoscope className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{meta.departmentName}</span>
+          </span>
+          {meta.badge && (
+            <span className="rounded-full bg-soft-white px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-navy">
+              {meta.badge}
+            </span>
+          )}
+        </div>
+
+        <h3 className="mt-3 font-serif text-xl font-semibold text-navy">{meta.label}</h3>
+        <p className="mt-2.5 text-sm leading-relaxed text-muted">{meta.description}</p>
+
+        <div className="mt-4 rounded-xl border border-border-subtle bg-soft-white p-3.5 text-xs leading-relaxed text-ink">
+          Individual specialist profiles for this department are coordinated through our reception
+          desk. Call{' '}
+          <a href={HOSPITAL_INFO.phoneHref} className="font-semibold text-teal underline">
+            {HOSPITAL_INFO.phoneDisplay}
+          </a>{' '}
+          or request a department consultation online.
+        </div>
+      </div>
+
+      <div className="mt-6 grid grid-cols-2 gap-2.5 border-t border-border-subtle pt-4">
+        <Link
+          to={meta.treatmentRoute}
+          className="inline-flex items-center justify-center gap-1 rounded-lg border border-navy/15 px-3 py-2.5 text-xs font-medium text-navy transition hover:border-navy hover:bg-soft-white"
+        >
+          <span>Care Pathway</span>
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+        <Link
+          to={`/book-appointment?department=${encodeURIComponent(meta.bookingDepartment)}`}
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-navy px-3 py-2.5 text-xs font-medium text-white transition hover:bg-teal"
+        >
+          <CalendarCheck className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+          <span>Book</span>
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+export function DepartmentReceptionHelpBanner({ specialty }: { specialty?: DoctorSpecialty }) {
+  const label = specialty ? SPECIALTY_DIRECTORY_META[specialty].label : 'our medical specialties';
+
+  return (
+    <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-border-subtle bg-white p-6 sm:flex-row sm:items-center">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal">
+          Specialist Coordination
+        </p>
+        <p className="mt-1 text-sm text-ink">
+          Need assistance choosing a specialist or confirming consultation timings for {label}?
+        </p>
+      </div>
+      <a
+        href={HOSPITAL_INFO.phoneHref}
+        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-navy/20 bg-soft-white px-4 py-2.5 text-xs font-semibold text-navy transition hover:border-teal hover:text-teal"
+      >
+        <Phone className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+        <span>Call {HOSPITAL_INFO.phoneDisplay}</span>
+      </a>
+    </div>
+  );
+}

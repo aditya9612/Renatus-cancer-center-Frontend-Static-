@@ -1,6 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
-import { RENATUS_TOKENS } from '@/config/designTokens';
+import { cn } from '@/utils/cn';
 
 export type RevealDirection = 'up' | 'down' | 'left' | 'right' | 'scale';
 
@@ -14,47 +13,10 @@ interface RevealProps {
   className?: string;
 }
 
-export function Reveal({
-  children,
-  direction = 'up',
-  delay = 0,
-  yOffset = 22,
-  distance,
-  duration = 0.58,
-  className,
-}: RevealProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  const offset = distance ?? yOffset;
-
-  const initialState =
-    direction === 'left'
-      ? { opacity: 0, x: -offset, y: 0, scale: 1 }
-      : direction === 'right'
-        ? { opacity: 0, x: offset, y: 0, scale: 1 }
-        : direction === 'down'
-          ? { opacity: 0, x: 0, y: -offset, scale: 1 }
-          : direction === 'scale'
-            ? { opacity: 0, x: 0, y: 0, scale: 0.94 }
-            : { opacity: 0, x: 0, y: offset, scale: 1 };
-
-  return (
-    <motion.div
-      initial={initialState}
-      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{
-        duration,
-        delay,
-        ease: [...RENATUS_TOKENS.motion.easingTuple],
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+/**
+ * Lightweight wrapper preserving layout semantics without shipping runtime
+ * animation bundles in the critical path.
+ */
+export function Reveal({ children, className }: RevealProps) {
+  return <div className={cn(className)}>{children}</div>;
 }

@@ -2,7 +2,6 @@ import type { HospitalServiceItem } from '@/types';
 
 /**
  * Verified clinical and supportive oncology services offered at Renatus Cancer Centre.
- * Preserves the exact verified medical scope and meaning from the existing hospital website.
  */
 export const HOSPITAL_SERVICES: HospitalServiceItem[] = [
   {
@@ -21,6 +20,7 @@ export const HOSPITAL_SERVICES: HospitalServiceItem[] = [
     imageAlt:
       'Private oncology chemotherapy daycare suite with ergonomic recliner, infusion stand, and warm natural daylight',
     bookingDepartment: 'Medical Oncology',
+    treatmentRoute: '/treatments/medical-oncology',
   },
   {
     id: 'immunotherapy',
@@ -38,6 +38,7 @@ export const HOSPITAL_SERVICES: HospitalServiceItem[] = [
     imageAlt:
       'Scientific medical visualisation of immunotherapy helping immune cells recognise and target camouflaged cancer cells',
     bookingDepartment: 'Medical Oncology',
+    treatmentRoute: '/treatments/medical-oncology',
   },
   {
     id: 'targeted-therapy',
@@ -55,6 +56,7 @@ export const HOSPITAL_SERVICES: HospitalServiceItem[] = [
     imageAlt:
       'Precision oncology workspace illustrating targeted gene-mutation therapy and clinical diagnostics',
     bookingDepartment: 'Medical Oncology',
+    treatmentRoute: '/treatments/medical-oncology',
   },
   {
     id: 'procedures',
@@ -72,6 +74,7 @@ export const HOSPITAL_SERVICES: HospitalServiceItem[] = [
     imageAlt:
       'Clean clinical oncology procedure suite prepared for sterile diagnostic and supportive fluid procedures',
     bookingDepartment: 'Medical Oncology',
+    treatmentRoute: '/treatments/medical-oncology',
   },
   {
     id: 'onco-nursing',
@@ -89,6 +92,7 @@ export const HOSPITAL_SERVICES: HospitalServiceItem[] = [
     imageAlt:
       'Compassionate Indian oncology nurse checking an infusion pump beside a patient in a bright daycare room',
     bookingDepartment: 'Medical Oncology',
+    treatmentRoute: '/treatments/medical-oncology',
   },
   {
     id: 'onco-physiotherapy',
@@ -106,6 +110,7 @@ export const HOSPITAL_SERVICES: HospitalServiceItem[] = [
     imageAlt:
       'Sunlit oncology physiotherapy and restorative movement rehabilitation room with timber accents',
     bookingDepartment: 'Physiotherapy',
+    treatmentRoute: '/treatments/nutrition-and-supportive-care#physiotherapy',
   },
   {
     id: 'onco-nutrition',
@@ -123,6 +128,7 @@ export const HOSPITAL_SERVICES: HospitalServiceItem[] = [
     imageAlt:
       'Healthy clinical oncology nutrition bowl with fresh vegetables, whole grains, and herbal tea on a sunlit wooden table',
     bookingDepartment: 'Nutrition',
+    treatmentRoute: '/treatments/nutrition-and-supportive-care#nutrition',
   },
   {
     id: 'onco-psychology',
@@ -140,6 +146,7 @@ export const HOSPITAL_SERVICES: HospitalServiceItem[] = [
     imageAlt:
       'Calm private psycho-oncology counselling room with clinician supporting a patient and family caregiver',
     bookingDepartment: 'Mental Health',
+    treatmentRoute: '/treatments/nutrition-and-supportive-care#mental-health',
   },
   {
     id: 'pathology-diagnostics',
@@ -157,6 +164,7 @@ export const HOSPITAL_SERVICES: HospitalServiceItem[] = [
     imageAlt:
       'Modern oncology pathology and diagnostic laboratory with specimen tubes, microscope, and clinical analyst',
     bookingDepartment: 'Medical Oncology',
+    treatmentRoute: '/treatments/medical-oncology',
   },
   {
     id: 'surgical-oncology',
@@ -173,5 +181,7 @@ export const HOSPITAL_SERVICES: HospitalServiceItem[] = [
     image: '/images/services/service-surgical-oncology.jpg',
     imageAlt:
       'Multidisciplinary surgical oncology team operating under bright lamps in a modern sterile operating theatre',
+    bookingDepartment: 'Breast Surgery',
+    treatmentRoute: '/treatments/breast-surgery',
   },
 ];

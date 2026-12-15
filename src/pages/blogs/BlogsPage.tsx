@@ -1,10 +1,8 @@
 import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Reveal } from '@/components/animations/Reveal';
 import { BlogCard } from '@/components/cards/BlogCard';
-import { DemoBadge } from '@/components/common/DemoBadge';
 import { PageHero } from '@/components/common/PageHero';
-import { BLOG_CATEGORIES, DEMO_BLOGS } from '@/data/blogs';
+import { BLOG_ARTICLES, BLOG_CATEGORIES } from '@/data/blogs';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { AppointmentCtaSection } from '@/pages/home/AppointmentCtaSection';
 import type { BlogArticle } from '@/types';
@@ -14,7 +12,7 @@ export default function BlogsPage() {
   useDocumentMeta({
     title: 'Cancer Awareness Blogs | Renatus Cancer Centre',
     description:
-      'Editorial patient guides and sample cancer awareness articles on breast health, clinical nutrition, emotional wellbeing, and recovery.',
+      'Editorial patient guides and cancer awareness articles on breast health, clinical nutrition, emotional wellbeing, and recovery.',
     canonicalPath: '/blogs',
   });
 
@@ -23,7 +21,7 @@ export default function BlogsPage() {
 
   const filteredBlogs = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
-    return DEMO_BLOGS.filter((article) => {
+    return BLOG_ARTICLES.filter((article) => {
       const matchesCat = category === 'All' || article.category === category;
       const matchesSearch =
         !q ||
@@ -33,7 +31,7 @@ export default function BlogsPage() {
     });
   }, [category, searchTerm]);
 
-  const featured = DEMO_BLOGS.find((b) => b.featured);
+  const featured = BLOG_ARTICLES.find((b) => b.featured);
 
   return (
     <>
@@ -42,25 +40,23 @@ export default function BlogsPage() {
         title="Cancer Awareness Journal & Care Insights"
         description="Thoughtful articles designed to answer practical questions about breast screening, nutrition, mental health, and post-surgical rehabilitation."
         breadcrumbs={[{ label: 'Blogs' }]}
-        badge={<DemoBadge label="Sample Demonstration Articles" variant="navy" />}
       />
 
       <section className="section-padding bg-soft-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {featured && category === 'All' && !searchTerm && (
-            <Reveal className="mb-12">
+            <div className="mb-12">
               <BlogCard article={featured} featured />
-            </Reveal>
+            </div>
           )}
 
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter blogs by topic">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter blogs by topic">
               {BLOG_CATEGORIES.map((cat) => (
                 <button
                   key={cat}
                   type="button"
-                  role="tab"
-                  aria-selected={category === cat}
+                  aria-pressed={category === cat}
                   onClick={() => setCategory(cat)}
                   className={cn(
                     'rounded-full px-4 py-2 text-xs font-medium transition-all',
@@ -75,7 +71,7 @@ export default function BlogsPage() {
             </div>
 
             <div className="relative w-full sm:w-72">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
               <input
                 type="search"
                 value={searchTerm}
@@ -89,10 +85,8 @@ export default function BlogsPage() {
 
           {filteredBlogs.length > 0 ? (
             <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-              {filteredBlogs.map((article, idx) => (
-                <Reveal key={article.id} delay={idx * 0.05}>
-                  <BlogCard article={article} />
-                </Reveal>
+              {filteredBlogs.map((article) => (
+                <BlogCard key={article.id} article={article} />
               ))}
             </div>
           ) : (

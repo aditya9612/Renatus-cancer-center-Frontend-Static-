@@ -17,12 +17,6 @@ export default defineConfig({
           if (id.includes('node_modules/react') || id.includes('node_modules/react-router')) {
             return 'vendor';
           }
-          if (id.includes('node_modules/framer-motion')) {
-            return 'motion';
-          }
-          if (id.includes('node_modules/swiper')) {
-            return 'swiper';
-          }
           if (
             id.includes('node_modules/react-hook-form') ||
             id.includes('node_modules/@hookform') ||

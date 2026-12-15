@@ -13,7 +13,18 @@ export type DoctorSpecialty =
   | 'Medical Oncologists'
   | 'Breast Surgeons'
   | 'Psychology'
-  | 'Nutritionists';
+  | 'Nutritionists'
+  | 'Physiotherapy';
+
+export interface SpecialtyMetadata {
+  id: DoctorSpecialty;
+  label: string;
+  departmentName: string;
+  description: string;
+  treatmentRoute: string;
+  bookingDepartment: string;
+  badge?: string;
+}
 
 export interface NavSubItem {
   label: string;
@@ -41,7 +52,6 @@ export interface TreatmentItem {
   careTeamRoles: string[];
   image: string;
   imageAlt: string;
-  isIllustrativeMedia: boolean;
 }
 
 export interface HospitalServiceItem {
@@ -54,6 +64,7 @@ export interface HospitalServiceItem {
   image: string;
   imageAlt: string;
   bookingDepartment?: string;
+  treatmentRoute?: string;
 }
 
 export interface DoctorProfile {
@@ -73,7 +84,16 @@ export interface DoctorProfile {
   approachQuote?: string;
   image: string;
   imageAlt: string;
-  isDemoProfile: boolean;
+  isVerified: true;
+}
+
+export interface PendingDoctorVerificationRecord {
+  id: string;
+  name: string;
+  specialisation: DoctorSpecialty;
+  verifiedEventRole?: string;
+  sourceReference: string;
+  verificationStatus: 'pending-credentials-and-portrait';
 }
 
 export interface FacilityItem {
@@ -83,22 +103,6 @@ export interface FacilityItem {
   description: string;
   image: string;
   imageAlt: string;
-  isIllustrativePlaceholder: true;
-}
-
-export interface PatientStoryItem {
-  id: string;
-  title: string;
-  patientFirstName: string;
-  careContext: string;
-  storyType: 'Patient Story' | 'Video Testimonial' | 'Family Experience';
-  quote: string;
-  narrative: string;
-  videoDuration?: string;
-  videoTranscript?: string[];
-  image: string;
-  imageAlt: string;
-  isDemoContent: true;
 }
 
 export type TestimonialConsentStatus = 'approved' | 'pending' | 'withdrawn';
@@ -110,12 +114,10 @@ export interface PatientTestimonialMedia {
   alt: string;
   /**
    * 'portrait' is used exclusively when explicit written patient portrait consent is archived;
-   * 'story' renders atmospheric clinical/sanctuary story photography without claiming to depict the patient.
+   * 'story' renders calm clinical/sanctuary photography without claiming to depict the patient.
    */
   kind: 'portrait' | 'story';
-  /** Optional Tailwind object-position class for editorial framing, e.g. 'object-[50%_25%]'. */
   focalPointClass?: string;
-  /** Optional consented video testimonial asset and/or accessible transcript. */
   video?: {
     src?: string;
     durationLabel?: string;
@@ -125,37 +127,21 @@ export interface PatientTestimonialMedia {
 
 export interface PatientTestimonialItem {
   id: string;
-  /** Small editorial category label shown above the headline (defaults to 'PATIENT STORY'). */
   storyLabel?: string;
-  /** Large emotional editorial pull-heading faithful to the patient's verified words. */
   headline: string;
-  /** Verbatim patient or family feedback. */
   quote: string;
-  /** Approved display name (hidden automatically when isAnonymous is true). */
   patientName?: string;
-  /** Relationship or attribution subtitle (e.g. 'Patient' or 'Family Caregiver'). */
   authorRole?: string;
-  /** Display label used when isAnonymous is true (defaults to 'Anonymous Patient'). */
   anonymousLabel?: string;
-  /** Marks whether this testimonial uses privacy-protected anonymous display. */
   isAnonymous: boolean;
-  /** Optional treatment category (rendered ONLY when hasTreatmentCategoryConsent is true). */
   treatmentCategory?: string;
-  /** Must be explicitly true before displaying treatmentCategory publicly. */
   hasTreatmentCategoryConsent: boolean;
-  /** Optional verified story label (rendered ONLY when isVerifiedStory is true). */
   isVerifiedStory?: boolean;
   verifiedLabel?: string;
-  /** Story photograph or patient-approved portrait. */
   media: PatientTestimonialMedia;
-  /** Consent governance managed outside public UI presentation. */
   consentStatus: TestimonialConsentStatus;
-  /** Publication governance managed outside public UI presentation. */
   publicationStatus: TestimonialPublicationStatus;
-  /** Must be explicitly true before rendering a personal portrait ('portrait'). */
   hasPhotoConsent: boolean;
-  /** Marks non-production layout preview data used strictly in development fallback. */
-  isDevelopmentSample?: boolean;
 }
 
 export interface BlogArticle {
@@ -173,7 +159,6 @@ export interface BlogArticle {
   image: string;
   imageAlt: string;
   featured?: boolean;
-  isDemoContent: true;
 }
 
 export interface EventGalleryPhoto {
@@ -195,9 +180,6 @@ export interface EventClinicalDemonstration {
   eyebrow: string;
   title: string;
   paragraphs: string[];
-  placeholderImage?: string;
-  placeholderAlt?: string;
-  placeholderNote?: string;
 }
 
 export interface EventSpeakerInfo {
@@ -254,7 +236,6 @@ export interface EventItem {
   subtitle?: string;
   category: 'Medical Education' | 'Community Initiative';
   status: 'Completed' | 'Past Highlight';
-  /** Displayed strictly when an event date is explicitly verified. */
   verifiedDate?: string;
   organisedBy?: string;
   speaker?: EventSpeakerInfo;
@@ -276,10 +257,7 @@ export interface EventItem {
   imageAlt: string;
   imageWidth: number;
   imageHeight: number;
-  isPlaceholderCover?: boolean;
-  placeholderNotice?: string;
   gallery?: EventGalleryPhoto[];
-  isDemoContent: boolean;
 }
 
 export interface FaqItem {
@@ -287,38 +265,4 @@ export interface FaqItem {
   category: 'Appointments' | 'Hospital Services' | 'Specialists' | 'Consultation Procedures';
   question: string;
   answer: string;
-}
-
-export interface AppointmentRequestPayload {
-  patientName: string;
-  mobileNumber: string;
-  email: string;
-  preferredDepartment: string;
-  preferredDoctor: string;
-  preferredDate: string;
-  preferredTime: string;
-  message: string;
-  privacyConsent: boolean;
-}
-
-export interface AppointmentSubmissionResult {
-  referenceId: string;
-  submittedAt: string;
-  isDemoSubmission: true;
-  payload: AppointmentRequestPayload;
-}
-
-export interface ContactInquiryPayload {
-  fullName: string;
-  phone: string;
-  email: string;
-  subject: string;
-  message: string;
-  consent: boolean;
-}
-
-export interface ContactSubmissionResult {
-  referenceId: string;
-  submittedAt: string;
-  isDemoSubmission: true;
 }

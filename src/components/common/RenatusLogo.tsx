@@ -4,19 +4,12 @@ import { cn } from '@/utils/cn';
 export type RenatusLogoSurface = 'light' | 'dark-header' | 'footer-dark';
 
 interface RenatusLogoProps {
-  /** Surface context for background-appropriate contrast. */
   surface?: RenatusLogoSurface;
-  /** Backwards-compatible alias for light/dark text contexts. */
   variant?: 'dark-text' | 'light-text';
   compact?: boolean;
   className?: string;
 }
 
-/**
- * Official Renatus Cancer Centre hospital brand lockup.
- * Preserves the exact original multi-ribbon star and cupped-hands emblem
- * at its native 1:1 proportions with zero distortion or AI alteration.
- */
 export function RenatusLogo({
   surface,
   variant = 'dark-text',
@@ -35,23 +28,27 @@ export function RenatusLogo({
       className={cn(
         'brand-logo group gap-2 rounded-xl focus-visible:outline-teal sm:gap-2.5',
         isDarkHeader &&
-        'brand-logo--dark-header bg-white/95 px-2 py-[3px] shadow-sm ring-1 ring-white/50 backdrop-blur-sm hover:bg-white sm:px-2.5',
+          'brand-logo--dark-header bg-white/95 px-2 py-[3px] shadow-sm ring-1 ring-white/50 hover:bg-white sm:px-2.5',
         isFooterDark &&
-        'brand-logo--footer gap-3 bg-white px-3.5 py-2 shadow-sm ring-1 ring-white/15 hover:bg-soft-white',
+          'brand-logo--footer gap-3 bg-white px-3.5 py-2 shadow-sm ring-1 ring-white/15 hover:bg-soft-white',
         className,
       )}
       aria-label="Renatus Cancer Centre — Home"
     >
       <span className="brand-logo-mark transition-transform duration-300 ease-out group-hover:scale-[1.03]">
-        <img
-          src="/logo/renatus-logo.png"
-          alt="Renatus Cancer Centre"
-          width={512}
-          height={512}
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-        />
+        <picture className="block h-full w-full">
+          <source srcSet="/logo/renatus-logo.avif" type="image/avif" />
+          <source srcSet="/logo/renatus-logo.webp" type="image/webp" />
+          <img
+            src="/logo/renatus-logo.png"
+            alt="Renatus Cancer Centre"
+            width={256}
+            height={256}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
+        </picture>
       </span>
 
       {isFooterDark && (

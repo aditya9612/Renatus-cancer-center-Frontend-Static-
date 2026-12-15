@@ -1,13 +1,11 @@
 import { ArrowRight, CalendarCheck, CheckCircle2, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Reveal } from '@/components/animations/Reveal';
-import { TiltFrame } from '@/components/animations/TiltFrame';
 import { DoctorCard } from '@/components/cards/DoctorCard';
-import { DemoBadge } from '@/components/common/DemoBadge';
+import { DepartmentCareCard } from '@/components/common/DepartmentCareCard';
 import { PageHero } from '@/components/common/PageHero';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
 import { SectionHeading } from '@/components/common/SectionHeading';
-import { DEMO_DOCTORS } from '@/data/doctors';
+import { VERIFIED_DOCTORS } from '@/data/doctors';
 import { TREATMENT_BY_ID, TREATMENTS } from '@/data/treatments';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { AppointmentCtaSection } from '@/pages/home/AppointmentCtaSection';
@@ -23,20 +21,27 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
     title: `${treatment.title} | Renatus Cancer Centre`,
     description: treatment.overview,
     canonicalPath: treatment.route,
+    image: treatment.image,
   });
 
-  const relatedDoctors = DEMO_DOCTORS.filter((doc) => {
+  const relatedDoctors = VERIFIED_DOCTORS.filter((doc) => {
     if (treatmentId === 'breast-surgery') {
-      return (
-        doc.specialisation === 'Breast Surgeons' ||
-        doc.specialisation === 'Medical Oncologists'
-      );
+      return doc.specialisation === 'Breast Surgeons';
     }
     if (treatmentId === 'breast-cancer') {
-      return true;
+      return (
+        doc.specialisation === 'Breast Surgeons' ||
+        doc.specialisation === 'Medical Oncologists' ||
+        doc.specialisation === 'Psychology'
+      );
     }
-    return doc.specialisation === 'Medical Oncologists' || doc.specialisation === 'Nutritionists';
-  }).slice(0, 3);
+    return doc.specialisation === 'Medical Oncologists';
+  });
+
+  const relatedDepartmentFallback =
+    treatmentId === 'breast-surgery' || treatmentId === 'breast-cancer'
+      ? (['Breast Surgeons'] as const)
+      : ([] as const);
 
   const otherTreatments = TREATMENTS.filter((item) => item.id !== treatment.id).slice(0, 3);
 
@@ -50,26 +55,25 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
           { label: 'Treatments', to: '/treatments' },
           { label: treatment.title },
         ]}
-        badge={<DemoBadge label="Illustrative Editorial Media" variant="navy" />}
       />
 
       <section className="section-padding bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            <Reveal direction="left" className="lg:col-span-6">
-              <TiltFrame maxTilt={3}>
-                <div className="overflow-hidden rounded-2xl editorial-shadow">
-                  <ResponsiveImage
-                    src={treatment.image}
-                    alt={treatment.imageAlt}
-                    aspectClassName="aspect-[4/3]"
-                  />
-                </div>
-              </TiltFrame>
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl editorial-shadow">
+                <ResponsiveImage
+                  src={treatment.image}
+                  alt={treatment.imageAlt}
+                  sizes="(min-width: 1024px) 580px, 95vw"
+                  aspectClassName="aspect-[4/3]"
+                  priority
+                />
+              </div>
 
               <div className="mt-6 rounded-2xl border border-border-subtle bg-soft-white p-6">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal">
-                  <Users className="h-4 w-4" />
+                  <Users className="h-4 w-4" aria-hidden="true" />
                   <span>Coordinated Care Roles</span>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -83,9 +87,9 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
                   ))}
                 </div>
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={0.08} className="space-y-8 lg:col-span-6">
+            <div className="space-y-8 lg:col-span-6">
               <div>
                 <SectionHeading
                   eyebrow="Clinical Overview"
@@ -99,7 +103,7 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
                 <ul className="mt-4 space-y-3">
                   {treatment.keyFocusAreas.map((point) => (
                     <li key={point} className="flex items-start gap-3 text-sm text-ink">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -108,12 +112,12 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
 
               <div className="rounded-2xl border border-border-subtle bg-white p-6 sm:p-7">
                 <h3 className="font-serif text-xl font-semibold text-navy">
-                  What Patients & Families Can Expect
+                  What Patients &amp; Families Can Expect
                 </h3>
                 <ul className="mt-4 space-y-2.5">
                   {treatment.patientExpectations.map((exp) => (
                     <li key={exp} className="flex items-start gap-2.5 text-sm text-muted">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
                       <span>{exp}</span>
                     </li>
                   ))}
@@ -123,9 +127,9 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
               <div className="flex flex-wrap gap-3">
                 <Link
                   to={`/book-appointment?department=${encodeURIComponent(treatment.title)}`}
-                  className="btn-shimmer inline-flex items-center gap-2 rounded-lg bg-navy px-6 py-3.5 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
+                  className="inline-flex items-center gap-2 rounded-lg bg-navy px-6 py-3.5 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
                 >
-                  <CalendarCheck className="h-4 w-4 text-gold" />
+                  <CalendarCheck className="h-4 w-4 text-gold" aria-hidden="true" />
                   <span>Book {treatment.title} Consultation</span>
                 </Link>
                 <Link
@@ -135,37 +139,32 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
                   <span>Explore Supportive Care</span>
                 </Link>
               </div>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Related Specialists */}
       <section className="section-padding bg-soft-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              {relatedDoctors.some((doc) => doc.isDemoProfile) && (
-                <div className="mb-3">
-                  <DemoBadge label="Includes Demo Profiles" />
-                </div>
-              )}
-              <h2 className="font-serif text-3xl font-semibold text-navy">
-                Related Specialist Pathways
-              </h2>
-            </div>
+            <h2 className="font-serif text-3xl font-semibold text-navy">
+              Related Specialist Pathways
+            </h2>
             <Link
               to="/experts"
               className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal hover:text-navy"
             >
               <span>View All Experts</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {relatedDoctors.map((doc) => (
               <DoctorCard key={doc.id} doctor={doc} />
+            ))}
+            {relatedDepartmentFallback.map((spec) => (
+              <DepartmentCareCard key={spec} specialty={spec} />
             ))}
           </div>
 
@@ -186,7 +185,7 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
                   <h4 className="mt-1 font-serif text-lg font-semibold text-navy group-hover:text-teal">
                     {other.title}
                   </h4>
-                  <p className="mt-1 text-xs text-muted line-clamp-2">{other.shortDescription}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-muted">{other.shortDescription}</p>
                 </Link>
               ))}
             </div>

@@ -1,142 +1,164 @@
-import { Play, Quote } from 'lucide-react';
+import { Check, Phone, Quote } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Reveal } from '@/components/animations/Reveal';
-import { SpotlightCard } from '@/components/animations/SpotlightCard';
-import { DemoBadge } from '@/components/common/DemoBadge';
+import { TestimonialVideoModal } from '@/components/cards/TestimonialCard';
 import { PageHero } from '@/components/common/PageHero';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
-import { VideoPreviewModal } from '@/components/common/VideoPreviewModal';
-import { DEMO_STORIES, STORY_TYPES } from '@/data/stories';
+import { HOSPITAL_INFO } from '@/data/hospital';
+import { getPublishedTestimonials } from '@/data/testimonials';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { AppointmentCtaSection } from '@/pages/home/AppointmentCtaSection';
-import type { PatientStoryItem } from '@/types';
+import type { PatientTestimonialItem } from '@/types';
 import { cn } from '@/utils/cn';
+
+type StoryFilter = 'All' | 'PATIENT STORY' | 'FAMILY EXPERIENCE';
+
+const FILTER_LABELS: StoryFilter[] = ['All', 'PATIENT STORY', 'FAMILY EXPERIENCE'];
 
 export default function PatientStoriesPage() {
   useDocumentMeta({
     title: 'Patient Stories | Renatus Cancer Centre',
     description:
-      'Sample demonstration patient stories, video testimonials, and caregiver experiences highlighting compassionate oncology care.',
+      'Verified experiences shared by patients and families cared for at Renatus Cancer Centre in Pune.',
     canonicalPath: '/patient-stories',
   });
 
-  const [selectedType, setSelectedType] =
-    useState<'All' | PatientStoryItem['storyType']>('All');
-  const [activeVideo, setActiveVideo] = useState<PatientStoryItem | null>(null);
+  const testimonials = useMemo(() => getPublishedTestimonials(), []);
+  const [selectedLabel, setSelectedLabel] = useState<StoryFilter>('All');
+  const [activeVideo, setActiveVideo] = useState<PatientTestimonialItem | null>(null);
 
   const filtered = useMemo(() => {
-    if (selectedType === 'All') return DEMO_STORIES;
-    return DEMO_STORIES.filter((s) => s.storyType === selectedType);
-  }, [selectedType]);
+    if (selectedLabel === 'All') return testimonials;
+    return testimonials.filter((item) => (item.storyLabel ?? 'PATIENT STORY') === selectedLabel);
+  }, [testimonials, selectedLabel]);
 
   return (
     <>
       <PageHero
         eyebrow="Voices & Experiences"
         title="Patient Stories & Family Perspectives"
-        description="Illustrative sample narratives and interactive video-testimonial layout previews demonstrating patient-centred storytelling."
+        description="Genuine reflections shared with consent by patients and caregivers who walked through care at Renatus Cancer Centre in Pune."
         breadcrumbs={[{ label: 'Patient Stories' }]}
-        badge={<DemoBadge label="Sample Demonstration Content Only" variant="navy" />}
       />
 
       <section className="section-padding bg-soft-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 rounded-2xl border border-gold/40 bg-white p-4 text-xs leading-relaxed text-navy">
-            <strong className="font-semibold">Demonstration Notice:</strong> Stories shown on this
-            page are illustrative sample placeholders only and do not depict real named hospital
-            patients until verified testimonials are provided.
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter patient stories">
+              {FILTER_LABELS.map((label) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={selectedLabel === label}
+                  onClick={() => setSelectedLabel(label)}
+                  className={cn(
+                    'rounded-full px-4 py-2 text-xs font-medium transition-all',
+                    selectedLabel === label
+                      ? 'bg-navy text-white shadow-sm'
+                      : 'border border-border-subtle bg-white text-muted hover:border-teal/40 hover:text-navy',
+                  )}
+                >
+                  {label === 'All'
+                    ? 'All Stories'
+                    : label === 'PATIENT STORY'
+                      ? 'Patient Stories'
+                      : 'Family Experiences'}
+                </button>
+              ))}
+            </div>
+
+            <p className="text-xs font-medium text-muted" aria-live="polite">
+              Showing {filtered.length} verified {filtered.length === 1 ? 'story' : 'stories'}
+            </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {STORY_TYPES.map((type) => (
-              <button
-                key={type}
-                type="button"
-                onClick={() => setSelectedType(type)}
-                className={cn(
-                  'rounded-full px-4 py-2 text-xs font-medium transition-all',
-                  selectedType === type
-                    ? 'bg-navy text-white shadow-sm'
-                    : 'border border-border-subtle bg-white text-muted hover:border-teal/40 hover:text-navy',
-                )}
-              >
-                {type}
-              </button>
-            ))}
-          </div>
+          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
+            {filtered.map((story) => {
+              const displayName = story.isAnonymous
+                ? story.anonymousLabel ?? 'Anonymous Patient'
+                : story.patientName ?? 'Patient';
+              const consentedCategory =
+                story.hasTreatmentCategoryConsent && story.treatmentCategory
+                  ? story.treatmentCategory
+                  : null;
 
-          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-3">
-            {filtered.map((story, idx) => {
-              const isVideo = story.storyType === 'Video Testimonial';
               return (
-                <Reveal key={story.id} delay={idx * 0.06}>
-                  <SpotlightCard
-                    spotlightColor="rgba(198, 165, 107, 0.14)"
-                    enableTilt
-                    maxTilt={2.5}
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow hover:editorial-shadow-hover"
-                  >
-                    <article className="flex h-full flex-col">
-                      <div className="relative">
-                        <ResponsiveImage
-                          src={story.image}
-                          alt={story.imageAlt}
-                          aspectClassName="aspect-[16/10]"
-                        />
-                        <span className="absolute left-3 top-3 rounded-full bg-navy/85 px-3 py-1 text-[11px] font-medium text-white">
-                          {story.storyType}
-                        </span>
-                        {isVideo && (
-                          <button
-                            type="button"
-                            onClick={() => setActiveVideo(story)}
-                            aria-label={`Play demo testimonial: ${story.title}`}
-                            className="absolute inset-0 flex items-center justify-center bg-navy/30 transition hover:bg-navy/45"
-                          >
-                            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-navy shadow-lg transition group-hover:scale-105">
-                              <Play className="ml-0.5 h-5 w-5 fill-navy" />
-                            </span>
-                          </button>
+                <article
+                  key={story.id}
+                  className="flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow"
+                >
+                  <div className="relative">
+                    <ResponsiveImage
+                      src={story.media.src}
+                      alt={story.media.alt}
+                      sizes="(min-width: 1024px) 580px, 95vw"
+                      aspectClassName="aspect-[16/10]"
+                      imgClassName={story.media.focalPointClass ?? 'object-center'}
+                    />
+                    <span className="absolute left-3 top-3 rounded-full bg-navy/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+                      {story.storyLabel ?? 'PATIENT STORY'}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-3 text-xs">
+                        {consentedCategory && (
+                          <span className="rounded-full bg-teal/10 px-3 py-1 font-medium text-teal-dark">
+                            {consentedCategory}
+                          </span>
+                        )}
+                        {story.isVerifiedStory && (
+                          <span className="inline-flex items-center gap-1 font-medium text-navy/80">
+                            <Check className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                            <span>{story.verifiedLabel ?? 'Verified Feedback'}</span>
+                          </span>
                         )}
                       </div>
 
-                      <div className="flex flex-1 flex-col justify-between p-6">
-                        <div>
-                          <h2 className="font-serif text-xl font-semibold text-navy">
-                            {story.title}
-                          </h2>
-                          <Quote className="mt-4 h-5 w-5 text-gold" />
-                          <blockquote className="mt-2 font-serif text-base italic leading-relaxed text-ink">
-                            “{story.quote}”
-                          </blockquote>
-                          <p className="mt-3 text-xs leading-relaxed text-muted">{story.narrative}</p>
-                        </div>
+                      <h2 className="mt-3 font-serif text-2xl font-semibold text-navy">
+                        {story.headline}
+                      </h2>
 
-                        <div className="mt-5 border-t border-border-subtle pt-4">
-                          <p className="text-sm font-semibold text-navy">{story.patientFirstName}</p>
-                          <p className="text-xs text-muted">{story.careContext}</p>
-                          {isVideo && (
-                            <button
-                              type="button"
-                              onClick={() => setActiveVideo(story)}
-                              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal hover:text-navy"
-                            >
-                              <Play className="h-3.5 w-3.5" />
-                              <span>Open Video Transcript Preview</span>
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    </article>
-                  </SpotlightCard>
-                </Reveal>
+                      <Quote className="mt-4 h-5 w-5 text-gold" aria-hidden="true" />
+                      <blockquote className="mt-2 font-serif text-base italic leading-relaxed text-ink sm:text-lg">
+                        “{story.quote}”
+                      </blockquote>
+                    </div>
+
+                    <div className="mt-6 border-t border-border-subtle pt-4">
+                      <p className="font-serif text-base font-semibold text-navy">{displayName}</p>
+                      {story.authorRole && (
+                        <p className="mt-0.5 text-xs text-muted">{story.authorRole}</p>
+                      )}
+                    </div>
+                  </div>
+                </article>
               );
             })}
+          </div>
+
+          <div className="mt-12 flex flex-col justify-between gap-4 rounded-2xl border border-border-subtle bg-white p-6 sm:flex-row sm:items-center">
+            <div>
+              <h3 className="font-serif text-lg font-semibold text-navy">
+                Share Your Care Experience
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-muted sm:text-sm">
+                Patient and caregiver stories are published strictly with verified consent. To share
+                feedback with our Pune team, please reach out to reception.
+              </p>
+            </div>
+            <a
+              href={HOSPITAL_INFO.phoneHref}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-navy/20 bg-soft-white px-4 py-2.5 text-xs font-semibold text-navy transition hover:border-teal hover:text-teal"
+            >
+              <Phone className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+              <span>Call {HOSPITAL_INFO.phoneDisplay}</span>
+            </a>
           </div>
         </div>
       </section>
 
-      <VideoPreviewModal story={activeVideo} onClose={() => setActiveVideo(null)} />
+      <TestimonialVideoModal item={activeVideo} onClose={() => setActiveVideo(null)} />
       <AppointmentCtaSection />
     </>
   );

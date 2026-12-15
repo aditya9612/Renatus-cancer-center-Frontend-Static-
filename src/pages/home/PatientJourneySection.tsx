@@ -1,112 +1,84 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ClipboardList, Phone, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PulseDot } from '@/components/animations/PulseDot';
-import { Reveal } from '@/components/animations/Reveal';
-import { SpotlightCard } from '@/components/animations/SpotlightCard';
 import { SectionHeading } from '@/components/common/SectionHeading';
-import { PATIENT_JOURNEY_STEPS } from '@/data/hospital';
+import { FINANCIAL_GUIDANCE, HOSPITAL_INFO, PATIENT_JOURNEY_STEPS } from '@/data/hospital';
 import { cn } from '@/utils/cn';
 
 export function PatientJourneySection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
   const activeStep = PATIENT_JOURNEY_STEPS[activeIndex];
-  const progressPercent = ((activeIndex + 1) / PATIENT_JOURNEY_STEPS.length) * 100;
 
   return (
-    <section className="section-padding bg-soft-white">
+    <section aria-labelledby="patient-journey-heading" className="section-padding bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Patient Journey"
-            title="Guided Step by Step, Never Left Guessing"
-            description="From your initial consultation through recovery and long-term follow-up, each milestone follows a calm, transparent pathway."
-            align="center"
-          />
-        </Reveal>
+        <SectionHeading
+          headingId="patient-journey-heading"
+          eyebrow="Patient Journey & Preparation"
+          title="Guided Step by Step, Never Left Guessing"
+          description="From your initial consultation through evaluation, treatment planning, and recovery, each stage follows a calm, transparent pathway."
+          align="center"
+        />
 
-        {/* Animated Progress Track */}
-        <div className="mt-14">
-          <div className="hidden lg:block">
-            <div className="relative mb-6 h-1.5 w-full overflow-hidden rounded-full bg-white">
-              <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-navy via-teal to-gold"
-                initial={false}
-                animate={{ width: `${progressPercent}%` }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </div>
-
-            <div className="grid grid-cols-5 gap-4">
-              {PATIENT_JOURNEY_STEPS.map((item, idx) => {
-                const isActive = idx === activeIndex;
-                const isPast = idx < activeIndex;
-                return (
-                  <Reveal key={item.step} delay={idx * 0.05}>
-                    <SpotlightCard
-                      spotlightColor={isActive ? 'rgba(22, 124, 128, 0.16)' : 'rgba(198, 165, 107, 0.12)'}
-                      className={cn(
-                        'h-full rounded-2xl border transition-all',
-                        isActive
-                          ? 'border-teal bg-white shadow-md'
-                          : 'border-border-subtle bg-white/70 hover:border-teal/35 hover:bg-white',
-                      )}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setActiveIndex(idx)}
-                        className="flex h-full w-full flex-col justify-between p-5 text-left"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between">
-                            <span
-                              className={cn(
-                                'font-serif text-lg font-semibold',
-                                isActive ? 'text-teal' : isPast ? 'text-navy' : 'text-muted',
-                              )}
-                            >
-                              {item.step}
-                            </span>
-                            {isActive ? (
-                              <PulseDot sizeClassName="h-2.5 w-2.5" colorClassName="bg-teal text-teal" />
-                            ) : (
-                              <span
-                                className={cn(
-                                  'h-2.5 w-2.5 rounded-full transition-colors',
-                                  isPast ? 'bg-gold' : 'bg-border-subtle',
-                                )}
-                              />
-                            )}
-                          </div>
-                          <h3 className="mt-3 font-serif text-lg font-semibold text-navy">
-                            {item.title}
-                          </h3>
-                          <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.summary}</p>
-                        </div>
-                      </button>
-                    </SpotlightCard>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Mobile & Tablet Vertical Timeline */}
-          <div className="space-y-4 lg:hidden">
+        <div className="mt-12">
+          <div className="hidden lg:grid lg:grid-cols-5 lg:gap-4" role="group" aria-label="Patient journey steps">
             {PATIENT_JOURNEY_STEPS.map((item, idx) => {
               const isActive = idx === activeIndex;
               return (
                 <button
                   key={item.step}
                   type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveIndex(idx)}
+                  className={cn(
+                    'flex h-full flex-col justify-between rounded-2xl border p-5 text-left transition-all',
+                    isActive
+                      ? 'border-teal bg-soft-white shadow-sm'
+                      : 'border-border-subtle bg-white hover:border-teal/40',
+                  )}
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={cn(
+                          'font-serif text-lg font-semibold',
+                          isActive ? 'text-teal' : 'text-navy',
+                        )}
+                      >
+                        {item.step}
+                      </span>
+                      <span
+                        className={cn(
+                          'h-2.5 w-2.5 rounded-full',
+                          isActive ? 'bg-teal' : 'bg-border-subtle',
+                        )}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="mt-3 font-serif text-lg font-semibold text-navy">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.summary}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="space-y-3 lg:hidden" role="group" aria-label="Patient journey steps">
+            {PATIENT_JOURNEY_STEPS.map((item, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={item.step}
+                  type="button"
+                  aria-expanded={isActive}
                   onClick={() => setActiveIndex(idx)}
                   className={cn(
                     'flex w-full items-start gap-4 rounded-2xl border p-5 text-left transition',
                     isActive
-                      ? 'border-teal bg-white shadow-sm'
-                      : 'border-border-subtle bg-white/70',
+                      ? 'border-teal bg-soft-white shadow-sm'
+                      : 'border-border-subtle bg-white',
                   )}
                 >
                   <span
@@ -130,33 +102,53 @@ export function PatientJourneySection() {
           </div>
 
           {/* Selected Step Detail Panel (Desktop) */}
-          <div className="mt-8 hidden rounded-2xl border border-border-subtle bg-white p-8 editorial-shadow lg:flex lg:items-center lg:justify-between lg:gap-10">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeStep.step}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className="max-w-3xl"
-              >
-                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-teal">
-                  <PulseDot sizeClassName="h-1.5 w-1.5" colorClassName="bg-teal text-teal" />
-                  <span>
-                    Stage {activeStep.step} · {activeStep.title}
-                  </span>
-                </span>
-                <p className="mt-2.5 text-base leading-relaxed text-navy">{activeStep.detail}</p>
-              </motion.div>
-            </AnimatePresence>
+          <div className="mt-6 hidden rounded-2xl border border-border-subtle bg-soft-white p-7 lg:flex lg:items-center lg:justify-between lg:gap-10">
+            <div className="max-w-3xl" aria-live="polite">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-teal">
+                Stage {activeStep.step} · {activeStep.title}
+              </span>
+              <p className="mt-2 text-base leading-relaxed text-navy">{activeStep.detail}</p>
+            </div>
 
             <Link
               to="/book-appointment"
-              className="btn-shimmer inline-flex shrink-0 items-center gap-2 rounded-lg bg-navy px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-navy px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
             >
-              <span>Start With a Consultation</span>
-              <ArrowRight className="h-4 w-4 text-gold" />
+              <span>Request Consultation</span>
+              <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
             </Link>
+          </div>
+
+          {/* Practical Visit Preparation & Billing Transparency Cards */}
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="rounded-2xl border border-border-subtle bg-soft-white p-6">
+              <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal">
+                <ClipboardList className="h-4 w-4" aria-hidden="true" />
+                <span>What to Bring for Your First Visit</span>
+              </div>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink">
+                Carry prior blood reports, imaging films/CDs (ultrasound, mammography, CT, PET, or
+                MRI), biopsy/pathology summaries, and your current medication list so specialists
+                can evaluate everything thoroughly.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-border-subtle bg-soft-white p-6">
+              <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                <span>{FINANCIAL_GUIDANCE.title}</span>
+              </div>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink">
+                {FINANCIAL_GUIDANCE.summary}
+              </p>
+              <a
+                href={HOSPITAL_INFO.phoneHref}
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-navy underline hover:text-teal"
+              >
+                <Phone className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                <span>Call Reception: {HOSPITAL_INFO.phoneDisplay}</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

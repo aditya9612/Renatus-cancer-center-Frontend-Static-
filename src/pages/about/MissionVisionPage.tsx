@@ -1,7 +1,5 @@
 import { Compass, Eye, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Reveal } from '@/components/animations/Reveal';
-import { SpotlightCard } from '@/components/animations/SpotlightCard';
 import { PageHero } from '@/components/common/PageHero';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
 import { ABOUT_CONTENT } from '@/data/hospital';
@@ -31,63 +29,50 @@ export default function MissionVisionPage() {
       <section className="section-padding bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <Reveal direction="left">
-              <SpotlightCard
-                spotlightColor="rgba(22, 124, 128, 0.12)"
-                enableTilt
-                maxTilt={2.5}
-                className="h-full rounded-2xl border border-border-subtle bg-soft-white p-8 sm:p-10"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-gold">
-                  <Compass className="h-6 w-6" />
-                </div>
-                <span className="mt-5 block text-xs font-semibold uppercase tracking-[0.18em] text-teal">
-                  Our Mission
-                </span>
-                <h2 className="mt-2 font-serif text-3xl font-semibold text-navy">
-                  Compassion Backed by Clinical Clarity
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-muted">
-                  {ABOUT_CONTENT.mission}
-                </p>
-              </SpotlightCard>
-            </Reveal>
+            <div className="h-full rounded-2xl border border-border-subtle bg-soft-white p-8 sm:p-10">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-gold">
+                <Compass className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <span className="mt-5 block text-xs font-semibold uppercase tracking-[0.18em] text-teal">
+                Our Mission
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-semibold text-navy">
+                Compassion Backed by Clinical Clarity
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-muted">
+                {ABOUT_CONTENT.mission}
+              </p>
+            </div>
 
-            <Reveal direction="right" delay={0.08}>
-              <SpotlightCard
-                spotlightColor="rgba(198, 165, 107, 0.18)"
-                enableTilt
-                maxTilt={2.5}
-                className="h-full rounded-2xl border border-border-subtle bg-navy p-8 text-white sm:p-10"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal text-white">
-                  <Eye className="h-6 w-6" />
-                </div>
-                <span className="mt-5 block text-xs font-semibold uppercase tracking-[0.18em] text-gold">
-                  Our Vision
-                </span>
-                <h2 className="mt-2 font-serif text-3xl font-semibold text-white">
-                  A Trusted Sanctuary for Cancer Care in Pune
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-white/80">
-                  {ABOUT_CONTENT.vision}
-                </p>
-              </SpotlightCard>
-            </Reveal>
+            <div className="h-full rounded-2xl border border-border-subtle bg-navy p-8 text-white sm:p-10">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal text-white">
+                <Eye className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <span className="mt-5 block text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+                Our Vision
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-semibold text-white">
+                A Trusted Sanctuary for Cancer Care in Pune
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-white/85">
+                {ABOUT_CONTENT.vision}
+              </p>
+            </div>
           </div>
 
-          <Reveal delay={0.1} className="mt-14 grid grid-cols-1 items-center gap-10 rounded-2xl border border-border-subtle bg-soft-white p-8 lg:grid-cols-12 lg:p-10">
+          <div className="mt-14 grid grid-cols-1 items-center gap-10 rounded-2xl border border-border-subtle bg-soft-white p-8 lg:grid-cols-12 lg:p-10">
             <div className="lg:col-span-6">
               <ResponsiveImage
                 src="/images/hero-consultation.jpg"
-                alt="Doctor guiding a patient and family through care options (illustrative visual)"
+                alt="Doctor guiding a patient and family through care options"
+                sizes="(min-width: 1024px) 560px, 95vw"
                 aspectClassName="aspect-[16/10]"
                 className="rounded-xl"
               />
             </div>
             <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal">
-                <Sparkles className="h-4 w-4 text-gold" />
+                <Sparkles className="h-4 w-4 text-gold" aria-hidden="true" />
                 <span>Our Approach</span>
               </span>
               <h3 className="mt-2 font-serif text-2xl font-semibold text-navy sm:text-3xl">
@@ -111,7 +96,7 @@ export default function MissionVisionPage() {
                 </Link>
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 

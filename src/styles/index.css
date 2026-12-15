@@ -12,7 +12,7 @@
   --color-soft-white: #F5F8FA;
   --color-gold: #C6A56B;
   --color-ink: #273444;
-  --color-muted: #667085;
+  --color-muted: #525D70;
   --color-border-subtle: #E2E8F0;
 
   --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
@@ -46,8 +46,8 @@
 
 @layer utilities {
   .section-padding {
-    padding-top: clamp(3.5rem, 6.5vw, 5.75rem);
-    padding-bottom: clamp(3.5rem, 6.5vw, 5.75rem);
+    padding-top: clamp(3.5rem, 6vw, 5.25rem);
+    padding-bottom: clamp(3.5rem, 6vw, 5.25rem);
   }
 
   .editorial-shadow {
@@ -59,35 +59,7 @@
   }
 }
 
-/* Subtle Swiper customization matching editorial navy/teal/gold aesthetic */
-.swiper-pagination-bullet {
-  background: rgba(255, 255, 255, 0.45) !important;
-  opacity: 1 !important;
-  transition: width 240ms ease, background-color 240ms ease;
-}
-
-.swiper-pagination-bullet-active {
-  background: #C6A56B !important;
-  width: 24px !important;
-  border-radius: 9999px !important;
-}
-
-.hero-swiper .swiper-wrapper,
-.hero-swiper .swiper-slide {
-  height: 100% !important;
-}
-
-.experts-swiper .swiper-wrapper {
-  align-items: stretch;
-  height: auto;
-}
-
-.experts-swiper .swiper-slide {
-  display: flex;
-  height: auto;
-}
-
-/* ===================== OFFICIAL RENATUS BRAND LOGO & HEADER MOTION ===================== */
+/* Official Renatus Brand Logo */
 .brand-logo {
   display: inline-flex;
   align-items: center;
@@ -160,7 +132,6 @@
   }
 }
 
-/* Footer brand card can scale comfortably with generous room */
 .brand-logo--footer {
   height: 74px;
   max-width: 290px;
@@ -173,15 +144,7 @@
   }
 }
 
-/* Subtle header entrance & NexaCare-inspired nav link underline motion */
-.renatus-header-enter {
-  animation: renatusHeaderSlideDown 420ms var(--animation-easing) both;
-}
-
-.renatus-header-nav-enter {
-  animation: renatusHeaderNavFade 460ms var(--animation-easing) 80ms both;
-}
-
+/* Nav link underline hover indicator */
 .renatus-nav-underline {
   position: relative;
 }

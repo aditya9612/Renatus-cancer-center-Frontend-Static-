@@ -1,11 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
-import {
-  ArrowRight,
-  ChevronDown,
-  Globe,
-  Menu,
-  Search,
-} from 'lucide-react';
+import { ArrowRight, ChevronDown, Globe, Menu, Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { RenatusLogo } from '@/components/common/RenatusLogo';
@@ -38,6 +31,9 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
   const [prevPathKey, setPrevPathKey] = useState(`${location.pathname}${location.search}`);
   const headerRef = useRef<HTMLElement | null>(null);
   const closeTimeoutRef = useRef<number | null>(null);
+  const treatmentsBtnRef = useRef<HTMLButtonElement | null>(null);
+  const expertsBtnRef = useRef<HTMLButtonElement | null>(null);
+  const langBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const currentPathKey = `${location.pathname}${location.search}`;
   if (currentPathKey !== prevPathKey) {
@@ -49,8 +45,17 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setOpenMegaMenu(null);
-        setLangMenuOpen(false);
+        if (openMegaMenu === 'treatments') {
+          setOpenMegaMenu(null);
+          treatmentsBtnRef.current?.focus();
+        } else if (openMegaMenu === 'experts') {
+          setOpenMegaMenu(null);
+          expertsBtnRef.current?.focus();
+        }
+        if (langMenuOpen) {
+          setLangMenuOpen(false);
+          langBtnRef.current?.focus();
+        }
       }
     };
 
@@ -67,7 +72,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
       window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, []);
+  }, [openMegaMenu, langMenuOpen]);
 
   const scheduleCloseMegaMenu = () => {
     closeTimeoutRef.current = window.setTimeout(() => {
@@ -93,19 +98,18 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
     <header
       ref={headerRef}
       className={cn(
-        'renatus-header-enter fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300',
+        'fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300',
         useTransparentHeader
-          ? 'bg-gradient-to-b from-navy/75 via-navy/45 to-transparent text-white'
+          ? 'bg-gradient-to-b from-navy/80 via-navy/50 to-transparent text-white'
           : 'border-b border-border-subtle/80 bg-white/95 text-navy shadow-sm backdrop-blur-md',
       )}
     >
       <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6 lg:h-[84px] lg:gap-4 lg:px-8 xl:h-[88px]">
         <RenatusLogo surface={useTransparentHeader ? 'dark-header' : 'light'} />
 
-        {/* Desktop Single-Row Navigation */}
         <nav
           aria-label="Main navigation"
-          className="renatus-header-nav-enter hidden xl:flex xl:items-center xl:gap-3.5 2xl:gap-5"
+          className="hidden xl:flex xl:items-center xl:gap-3.5 2xl:gap-5"
         >
           {PRIMARY_NAV_ITEMS.map((item) => {
             const label = t(item.labelKey, item.fallbackLabel);
@@ -130,6 +134,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
                   onMouseLeave={scheduleCloseMegaMenu}
                 >
                   <button
+                    ref={menuKey === 'treatments' ? treatmentsBtnRef : expertsBtnRef}
                     type="button"
                     aria-expanded={isExpanded}
                     aria-controls={`mega-menu-${menuKey}`}
@@ -185,14 +190,14 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
           })}
         </nav>
 
-        {/* Right Controls */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-          {/* Language Selector UI */}
           <div className="relative hidden sm:block">
             <button
+              ref={langBtnRef}
               type="button"
               onClick={() => setLangMenuOpen((prev) => !prev)}
               aria-expanded={langMenuOpen}
+              aria-haspopup="menu"
               aria-label="Select interface language"
               className={cn(
                 'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors',
@@ -205,43 +210,37 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
               <span>{LANGUAGE_PACKS[language].shortLabel}</span>
             </button>
 
-            <AnimatePresence>
-              {langMenuOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 6 }}
-                  transition={{ duration: 0.16 }}
-                  className="absolute right-0 mt-2 w-40 rounded-xl border border-border-subtle bg-white p-1.5 text-navy shadow-xl"
-                  role="menu"
-                >
-                  {(Object.keys(LANGUAGE_PACKS) as LanguageCode[]).map((code) => {
-                    const pack = LANGUAGE_PACKS[code];
-                    return (
-                      <button
-                        key={code}
-                        type="button"
-                        role="menuitemradio"
-                        aria-checked={language === code}
-                        onClick={() => {
-                          setLanguage(code);
-                          setLangMenuOpen(false);
-                        }}
-                        className={cn(
-                          'flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors',
-                          language === code
-                            ? 'bg-teal/10 text-teal'
-                            : 'text-ink hover:bg-soft-white',
-                        )}
-                      >
-                        <span>{pack.nativeName}</span>
-                        <span className="text-[10px] uppercase text-muted">{pack.shortLabel}</span>
-                      </button>
-                    );
-                  })}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {langMenuOpen && (
+              <div
+                className="absolute right-0 mt-2 w-40 rounded-xl border border-border-subtle bg-white p-1.5 text-navy shadow-xl"
+                role="menu"
+              >
+                {(Object.keys(LANGUAGE_PACKS) as LanguageCode[]).map((code) => {
+                  const pack = LANGUAGE_PACKS[code];
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={language === code}
+                      onClick={() => {
+                        setLanguage(code);
+                        setLangMenuOpen(false);
+                      }}
+                      className={cn(
+                        'flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors',
+                        language === code
+                          ? 'bg-teal/10 text-teal-dark'
+                          : 'text-ink hover:bg-soft-white',
+                      )}
+                    >
+                      <span>{pack.nativeName}</span>
+                      <span className="text-[10px] uppercase text-muted">{pack.shortLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           <button
@@ -255,13 +254,13 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
                 : 'border-border-subtle bg-soft-white text-navy hover:border-teal/40 hover:text-teal',
             )}
           >
-            <Search className="h-4 w-4" />
+            <Search className="h-4 w-4" aria-hidden="true" />
           </button>
 
           <Link
             to="/book-appointment"
             className={cn(
-              'btn-shimmer hidden whitespace-nowrap rounded-lg px-4 py-2.5 text-[13px] font-medium transition-all sm:inline-flex',
+              'hidden whitespace-nowrap rounded-lg px-4 py-2.5 text-[13px] font-medium transition-all sm:inline-flex',
               useTransparentHeader
                 ? 'bg-teal text-white shadow-sm hover:bg-teal-dark'
                 : 'bg-navy text-white shadow-sm hover:bg-navy-deep',
@@ -281,83 +280,77 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
                 : 'border-border-subtle bg-soft-white text-navy hover:border-teal/40',
             )}
           >
-            <Menu className="h-5 w-5" />
+            <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      {/* Desktop Mega Menu Panel */}
-      <AnimatePresence>
-        {openMegaMenu && (
-          <motion.div
-            id={`mega-menu-${openMegaMenu}`}
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            onMouseEnter={cancelCloseMegaMenu}
-            onMouseLeave={scheduleCloseMegaMenu}
-            className="hidden border-t border-border-subtle bg-white text-navy shadow-xl xl:block"
-          >
-            <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-8 px-8 py-8">
-              <div className="col-span-4 flex flex-col justify-between rounded-xl bg-soft-white p-6">
-                <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
-                    {openMegaMenu === 'treatments'
-                      ? 'Verified Oncology & Care Pathways'
-                      : 'Confirmed Specialist Categories'}
-                  </span>
-                  <h3 className="mt-2 font-serif text-2xl font-semibold text-navy">
-                    {openMegaMenu === 'treatments'
-                      ? 'Comprehensive Care Under One Roof'
-                      : 'Collaborative Oncology Specialists'}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                    {openMegaMenu === 'treatments'
-                      ? 'Explore confirmed medical oncology, breast care, breast surgery, prevention, and supportive therapies.'
-                      : 'Filter by verified medical specialty or view our demonstration clinical directory.'}
-                  </p>
-                </div>
-
-                <Link
-                  to={openMegaMenu === 'treatments' ? '/treatments' : '/experts'}
-                  className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-teal transition hover:text-navy"
-                >
-                  <span>
-                    {openMegaMenu === 'treatments' ? 'View All Treatments' : 'Explore Our Experts'}
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+      {openMegaMenu && (
+        <div
+          id={`mega-menu-${openMegaMenu}`}
+          onMouseEnter={cancelCloseMegaMenu}
+          onMouseLeave={scheduleCloseMegaMenu}
+          className="hidden border-t border-border-subtle bg-white text-navy shadow-xl xl:block"
+        >
+          <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-8 px-8 py-8">
+            <div className="col-span-4 flex flex-col justify-between rounded-xl bg-soft-white p-6">
+              <div>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
+                  {openMegaMenu === 'treatments'
+                    ? 'Oncology & Care Pathways'
+                    : 'Clinical & Supportive Specialties'}
+                </span>
+                <h3 className="mt-2 font-serif text-2xl font-semibold text-navy">
+                  {openMegaMenu === 'treatments'
+                    ? 'Comprehensive Care Under One Roof'
+                    : 'Collaborative Care Specialties'}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                  {openMegaMenu === 'treatments'
+                    ? 'Explore medical oncology, breast care, breast surgery, prevention, and supportive therapies.'
+                    : 'Browse our five clinical and supportive specialties or request a department consultation.'}
+                </p>
               </div>
 
-              <div className="col-span-8 grid grid-cols-2 gap-3">
-                {activeMegaItems.map((sub) => (
-                  <Link
-                    key={sub.label}
-                    to={sub.to}
-                    onClick={() => setOpenMegaMenu(null)}
-                    className="group flex flex-col justify-between rounded-xl border border-transparent p-4 transition-all hover:border-teal/20 hover:bg-soft-white"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-serif text-base font-semibold text-navy transition-colors group-hover:text-teal">
-                          {sub.label}
-                        </span>
-                        {sub.badge && (
-                          <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-navy">
-                            {sub.badge}
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-muted">{sub.description}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+              <Link
+                to={openMegaMenu === 'treatments' ? '/treatments' : '/experts'}
+                onClick={() => setOpenMegaMenu(null)}
+                className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-teal transition hover:text-navy"
+              >
+                <span>
+                  {openMegaMenu === 'treatments' ? 'View All Treatments' : 'Explore Our Experts'}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            <div className="col-span-8 grid grid-cols-2 gap-3">
+              {activeMegaItems.map((sub) => (
+                <Link
+                  key={sub.label}
+                  to={sub.to}
+                  onClick={() => setOpenMegaMenu(null)}
+                  className="group flex flex-col justify-between rounded-xl border border-transparent p-4 transition-all hover:border-teal/20 hover:bg-soft-white"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-serif text-base font-semibold text-navy transition-colors group-hover:text-teal">
+                        {sub.label}
+                      </span>
+                      {sub.badge && (
+                        <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-navy">
+                          {sub.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-muted">{sub.description}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

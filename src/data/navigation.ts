@@ -1,3 +1,4 @@
+import { DOCTOR_SPECIALTIES, SPECIALTY_DIRECTORY_META } from '@/data/specialties';
 import type { NavItem, NavSubItem } from '@/types';
 
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
@@ -25,9 +26,6 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { labelKey: 'nav.contact', fallbackLabel: 'Contact', to: '/contact' },
 ];
 
-/**
- * Only show treatment categories confirmed by the hospital.
- */
 export const TREATMENTS_MEGA_MENU: NavSubItem[] = [
   {
     label: 'Medical Oncology',
@@ -36,7 +34,7 @@ export const TREATMENTS_MEGA_MENU: NavSubItem[] = [
     badge: 'Core Specialty',
   },
   {
-    label: 'Breast Cancer',
+    label: 'Breast Cancer Care',
     description: 'Comprehensive diagnostic evaluation and personalised breast oncology pathways.',
     to: '/treatments/breast-cancer',
     badge: 'Dedicated Care',
@@ -70,30 +68,22 @@ export const TREATMENTS_MEGA_MENU: NavSubItem[] = [
 ];
 
 /**
- * Only show verified specialist categories confirmed by the hospital.
+ * Generated directly from the single source of truth (`DOCTOR_SPECIALTIES`)
+ * so Header, Footer, ExpertsPage, and AppointmentForm stay synchronized.
  */
 export const EXPERTS_MEGA_MENU: NavSubItem[] = [
+  ...DOCTOR_SPECIALTIES.map((specialty) => {
+    const meta = SPECIALTY_DIRECTORY_META[specialty];
+    return {
+      label: meta.label,
+      description: meta.description,
+      to: `/experts?specialty=${encodeURIComponent(specialty)}`,
+      badge: meta.badge,
+    };
+  }),
   {
-    label: 'Medical Oncologists',
-    description: 'Consultants guiding systemic oncology therapies and personalised treatment plans.',
-    to: '/experts?specialty=Medical+Oncologists',
-    badge: 'Verified Category',
-  },
-  {
-    label: 'Breast Surgeons',
-    description: 'Specialists dedicated to breast evaluation and surgical oncology care.',
-    to: '/experts?specialty=Breast+Surgeons',
-    badge: 'Verified Category',
-  },
-  {
-    label: 'Nutritionists',
-    description: 'Clinical oncology dietitians supporting stamina, immunity, and healing.',
-    to: '/experts?specialty=Nutritionists',
-    badge: 'Verified Category',
-  },
-  {
-    label: 'All Specialists & Care Team',
-    description: 'Browse our medical directory and request an appointment by department.',
+    label: 'All Specialists & Care Departments',
+    description: 'Browse verified specialists and book consultations by clinical department.',
     to: '/experts',
   },
 ];
@@ -115,9 +105,10 @@ export const FOOTER_LINKS = {
   ],
   experts: [
     { label: 'Our Medical Experts', to: '/experts' },
-    { label: 'Medical Oncologists', to: '/experts?specialty=Medical+Oncologists' },
-    { label: 'Breast Surgeons', to: '/experts?specialty=Breast+Surgeons' },
-    { label: 'Nutritionists', to: '/experts?specialty=Nutritionists' },
+    ...DOCTOR_SPECIALTIES.map((specialty) => ({
+      label: specialty,
+      to: `/experts?specialty=${encodeURIComponent(specialty)}`,
+    })),
   ],
   resources: [
     { label: 'Cancer Awareness Blogs', to: '/blogs' },

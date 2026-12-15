@@ -1,10 +1,3 @@
-import { DEMO_BLOGS } from '@/data/blogs';
-import { DEMO_DOCTORS } from '@/data/doctors';
-import { RENATUS_EVENTS } from '@/data/events';
-import { FAQS } from '@/data/faq';
-import { HOSPITAL_SERVICES } from '@/data/services';
-import { TREATMENTS } from '@/data/treatments';
-
 export interface SearchResultItem {
   id: string;
   title: string;
@@ -12,10 +5,9 @@ export interface SearchResultItem {
     | 'Treatment'
     | 'Clinical Service'
     | 'Specialist'
-    | 'Specialist (Demo)'
-    | 'Blog (Demo)'
+    | 'Specialty Department'
+    | 'Article'
     | 'Event'
-    | 'Event (Demo)'
     | 'FAQ'
     | 'Page';
   snippet: string;
@@ -41,7 +33,7 @@ const STATIC_PAGES: SearchResultItem[] = [
     id: 'page-facilities',
     title: 'Hospital Facilities',
     category: 'Page',
-    snippet: 'Explore consultation suites, private infusion bays, and rehabilitation areas (illustrative visuals).',
+    snippet: 'Explore consultation suites, private infusion bays, and rehabilitation areas.',
     to: '/facilities',
   },
   {
@@ -55,14 +47,14 @@ const STATIC_PAGES: SearchResultItem[] = [
     id: 'page-stories',
     title: 'Patient Stories & Experiences',
     category: 'Page',
-    snippet: 'Read sample patient and family perspectives highlighting supportive care.',
+    snippet: 'Read verified patient and family experiences at Renatus Cancer Centre.',
     to: '/patient-stories',
   },
   {
     id: 'page-book',
     title: 'Book an Appointment',
     category: 'Page',
-    snippet: 'Interactive frontend appointment request demonstration form and direct reception contact.',
+    snippet: 'Request an outpatient consultation and reach reception directly on 9403319191.',
     to: '/book-appointment',
   },
   {
@@ -74,62 +66,93 @@ const STATIC_PAGES: SearchResultItem[] = [
   },
 ];
 
-export function searchSiteContent(rawQuery: string): SearchResultItem[] {
-  const query = rawQuery.trim().toLowerCase();
-  if (!query) return [];
+let cachedIndexPromise: Promise<SearchResultItem[]> | null = null;
 
-  const results: SearchResultItem[] = [];
+async function buildSearchIndex(): Promise<SearchResultItem[]> {
+  const [
+    { TREATMENTS },
+    { HOSPITAL_SERVICES },
+    { VERIFIED_DOCTORS },
+    { DOCTOR_SPECIALTIES, SPECIALTY_DIRECTORY_META },
+    { BLOG_ARTICLES },
+    { RENATUS_EVENTS },
+    { FAQS },
+  ] = await Promise.all([
+    import('@/data/treatments'),
+    import('@/data/services'),
+    import('@/data/doctors'),
+    import('@/data/specialties'),
+    import('@/data/blogs'),
+    import('@/data/events'),
+    import('@/data/faq'),
+  ]);
+
+  const entries: Array<{ item: SearchResultItem; searchBlob: string }> = [];
 
   for (const treatment of TREATMENTS) {
-    const haystack = `${treatment.title} ${treatment.shortDescription} ${treatment.overview} ${treatment.keyFocusAreas.join(' ')}`.toLowerCase();
-    if (haystack.includes(query)) {
-      results.push({
+    entries.push({
+      item: {
         id: `treat-${treatment.id}`,
         title: treatment.title,
         category: 'Treatment',
         snippet: treatment.shortDescription,
         to: treatment.route,
-      });
-    }
+      },
+      searchBlob: `${treatment.title} ${treatment.shortDescription} ${treatment.overview} ${treatment.keyFocusAreas.join(' ')}`.toLowerCase(),
+    });
   }
 
   for (const service of HOSPITAL_SERVICES) {
-    const haystack = `${service.title} ${service.disciplineTag} ${service.description} ${service.highlights.join(' ')}`.toLowerCase();
-    if (haystack.includes(query)) {
-      results.push({
+    entries.push({
+      item: {
         id: `service-${service.id}`,
         title: service.title,
         category: 'Clinical Service',
         snippet: service.description,
         to: `/#service-${service.id}`,
-      });
-    }
+      },
+      searchBlob: `${service.title} ${service.disciplineTag} ${service.description} ${service.highlights.join(' ')}`.toLowerCase(),
+    });
   }
 
-  for (const doc of DEMO_DOCTORS) {
-    const haystack = `${doc.name} ${doc.specialisation} ${doc.specialisationLabel ?? ''} ${doc.roleTitle} ${doc.experienceLabel} ${doc.qualification} ${doc.qualifications?.join(' ') ?? ''} ${doc.clinicalFocus.join(' ')}`.toLowerCase();
-    if (haystack.includes(query)) {
-      results.push({
+  for (const doc of VERIFIED_DOCTORS) {
+    entries.push({
+      item: {
         id: `doc-${doc.id}`,
         title: doc.name,
-        category: doc.isDemoProfile ? 'Specialist (Demo)' : 'Specialist',
+        category: 'Specialist',
         snippet: `${doc.roleTitle} · ${doc.qualification}`,
         to: `/experts/${doc.slug}`,
-      });
-    }
+      },
+      searchBlob: `${doc.name} ${doc.specialisation} ${doc.specialisationLabel ?? ''} ${doc.roleTitle} ${doc.qualification} ${doc.qualifications?.join(' ') ?? ''} ${doc.clinicalFocus.join(' ')}`.toLowerCase(),
+    });
   }
 
-  for (const blog of DEMO_BLOGS) {
-    const haystack = `${blog.title} ${blog.category} ${blog.excerpt}`.toLowerCase();
-    if (haystack.includes(query)) {
-      results.push({
+  for (const specialty of DOCTOR_SPECIALTIES) {
+    const meta = SPECIALTY_DIRECTORY_META[specialty];
+    entries.push({
+      item: {
+        id: `spec-${specialty}`,
+        title: meta.label,
+        category: 'Specialty Department',
+        snippet: meta.description,
+        to: `/experts?specialty=${encodeURIComponent(specialty)}`,
+      },
+      searchBlob: `${meta.label} ${meta.departmentName} ${meta.description}`.toLowerCase(),
+    });
+  }
+
+  for (const blog of BLOG_ARTICLES) {
+    entries.push({
+      item: {
         id: `blog-${blog.id}`,
         title: blog.title,
-        category: 'Blog (Demo)',
+        category: 'Article',
         snippet: blog.excerpt,
         to: `/blogs/${blog.slug}`,
-      });
-    }
+      },
+      searchBlob: `${blog.title} ${blog.category} ${blog.excerpt}`.toLowerCase(),
+    });
   }
 
   for (const evt of RENATUS_EVENTS) {
@@ -138,37 +161,51 @@ export function searchSiteContent(rawQuery: string): SearchResultItem[] {
     const editorialText = evt.editorialStory
       ? `${evt.editorialStory.heroEyebrow} ${evt.editorialStory.heroSubtitle} ${evt.editorialStory.heroSupportingText} ${evt.editorialStory.motto} ${evt.editorialStory.closingHeadline} ${evt.editorialStory.themes.map((t) => `${t.title} ${t.description}`).join(' ')}`
       : '';
-    const haystack = `${evt.title} ${evt.subtitle ?? ''} ${evt.verifiedDate ?? ''} ${evt.category} ${evt.shortDescription} ${evt.location} ${evt.organisedBy ?? ''} ${evt.speaker?.name ?? ''} ${evt.speaker?.designation ?? ''} ${evt.associatedOrganisation ?? ''} ${evt.partners?.join(' ') ?? ''} ${highlightText} ${editorialText}`.toLowerCase();
-    if (haystack.includes(query)) {
-      results.push({
+    entries.push({
+      item: {
         id: `evt-${evt.id}`,
         title: evt.title,
-        category: evt.isDemoContent ? 'Event (Demo)' : 'Event',
+        category: 'Event',
         snippet: evt.shortDescription,
         to: `/events/${evt.slug}`,
-      });
-    }
+      },
+      searchBlob: `${evt.title} ${evt.subtitle ?? ''} ${evt.verifiedDate ?? ''} ${evt.category} ${evt.shortDescription} ${evt.location} ${evt.organisedBy ?? ''} ${evt.speaker?.name ?? ''} ${evt.speaker?.designation ?? ''} ${evt.associatedOrganisation ?? ''} ${evt.partners?.join(' ') ?? ''} ${highlightText} ${editorialText}`.toLowerCase(),
+    });
   }
 
   for (const faq of FAQS) {
-    const haystack = `${faq.question} ${faq.answer} ${faq.category}`.toLowerCase();
-    if (haystack.includes(query)) {
-      results.push({
+    entries.push({
+      item: {
         id: `faq-${faq.id}`,
         title: faq.question,
         category: 'FAQ',
         snippet: faq.answer,
         to: '/faq',
-      });
-    }
+      },
+      searchBlob: `${faq.question} ${faq.answer} ${faq.category}`.toLowerCase(),
+    });
   }
 
   for (const page of STATIC_PAGES) {
-    const haystack = `${page.title} ${page.snippet}`.toLowerCase();
-    if (haystack.includes(query)) {
-      results.push(page);
-    }
+    entries.push({
+      item: page,
+      searchBlob: `${page.title} ${page.snippet}`.toLowerCase(),
+    });
   }
 
-  return results;
+  return entries.map((e) => ({ ...e.item, _blob: e.searchBlob })) as SearchResultItem[];
+}
+
+export async function searchSiteContent(rawQuery: string): Promise<SearchResultItem[]> {
+  const query = rawQuery.trim().toLowerCase();
+  if (!query) return [];
+
+  if (!cachedIndexPromise) {
+    cachedIndexPromise = buildSearchIndex();
+  }
+
+  const index = (await cachedIndexPromise) as Array<SearchResultItem & { _blob?: string }>;
+  return index
+    .filter((entry) => (entry._blob ?? `${entry.title} ${entry.snippet}`.toLowerCase()).includes(query))
+    .map(({ _blob: _unused, ...item }) => item);
 }
