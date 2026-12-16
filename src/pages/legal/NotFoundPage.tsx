@@ -27,21 +27,21 @@ export default function NotFoundPage() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
+            className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-navy px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-teal"
           >
             <ArrowLeft className="h-4 w-4 text-gold" aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
           <Link
             to="/search"
-            className="inline-flex items-center gap-2 rounded-lg border border-navy/20 bg-soft-white px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-navy transition hover:border-teal"
+            className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border-subtle bg-soft-white px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-navy hover:border-teal"
           >
-            <Search className="h-4 w-4 text-teal" aria-hidden="true" />
+            <Search className="h-4 w-4 text-teal-dark" aria-hidden="true" />
             <span>Search Site</span>
           </Link>
           <Link
             to="/book-appointment"
-            className="inline-flex items-center gap-2 rounded-lg border border-teal/30 bg-teal/5 px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-teal-dark transition hover:bg-teal hover:text-white"
+            className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-teal/30 bg-teal/5 px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-teal-dark hover:bg-teal hover:text-white"
           >
             <CalendarCheck className="h-4 w-4" aria-hidden="true" />
             <span>Book Appointment</span>

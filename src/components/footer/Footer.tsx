@@ -1,4 +1,12 @@
-import { AlertTriangle, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  CalendarCheck,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { RenatusLogo } from '@/components/common/RenatusLogo';
 import { HOSPITAL_INFO } from '@/data/hospital';
@@ -8,13 +16,51 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-white">
-      <div className="mx-auto max-w-7xl px-4 pb-24 pt-16 sm:px-6 sm:pb-10 lg:px-8 lg:pt-20">
+    <footer className="relative bg-navy-deep text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent"
+      />
+
+      <div className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 sm:pb-10 lg:px-8 lg:pt-16">
+        {/* Institutional Appointment & Direct Care Invitation Strip */}
+        <div className="mb-12 flex flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-navy/80 p-6 sm:p-8 lg:flex-row lg:items-center">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
+              <span className="h-px w-6 bg-gold/75" aria-hidden="true" />
+              <span>Renatus Cancer Centre · Pune</span>
+            </span>
+            <h2 className="mt-2 font-serif text-2xl font-semibold text-white sm:text-[28px]">
+              Guidance for New Consultations &amp; Second Opinions
+            </h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-white/78">
+              Speak directly with our reception desk or submit an outpatient consultation request online.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              to="/book-appointment"
+              className="btn-press inline-flex items-center gap-2 rounded-lg bg-teal px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white shadow-sm hover:bg-teal-dark"
+            >
+              <CalendarCheck className="h-4 w-4 text-gold" aria-hidden="true" />
+              <span>Book Appointment</span>
+            </Link>
+            <a
+              href={HOSPITAL_INFO.phoneHref}
+              className="btn-press inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-5 py-3 text-xs font-medium text-white hover:border-gold/55 hover:bg-white/12"
+            >
+              <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+              <span>{HOSPITAL_INFO.phoneDisplay}</span>
+            </a>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand & Verified Contact Column */}
           <div className="space-y-5 lg:col-span-4">
             <RenatusLogo surface="footer-dark" />
-            <p className="max-w-sm text-sm leading-relaxed text-white/80">
+            <p className="max-w-sm text-sm leading-relaxed text-white/78">
               Bringing together medical oncology expertise, dedicated breast care, cancer prevention,
               and compassionate supportive care in Pune.
             </p>
@@ -48,7 +94,7 @@ export function Footer() {
 
           {/* About Column */}
           <div className="lg:col-span-2">
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
               About
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
@@ -64,7 +110,7 @@ export function Footer() {
 
           {/* Treatments Column */}
           <div className="lg:col-span-2">
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
               Treatments
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
@@ -80,7 +126,7 @@ export function Footer() {
 
           {/* Experts & Resources Column */}
           <div className="lg:col-span-2">
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
               Specialties &amp; Resources
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
@@ -103,13 +149,17 @@ export function Footer() {
 
           {/* Connect & Urgent Guidance Column */}
           <div className="lg:col-span-2">
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
               Connect
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
               <li>
-                <Link to="/book-appointment" className="transition-colors hover:text-white">
-                  Book Appointment
+                <Link
+                  to="/book-appointment"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                >
+                  <span>Book Appointment</span>
+                  <ArrowRight className="h-3 w-3 text-gold" aria-hidden="true" />
                 </Link>
               </li>
               <li>
@@ -130,7 +180,7 @@ export function Footer() {
               </li>
             </ul>
 
-            <div className="mt-6 rounded-xl border border-white/15 bg-white/5 p-3.5 text-xs leading-relaxed text-white/80">
+            <div className="mt-6 rounded-xl border border-white/15 bg-white/[0.04] p-3.5 text-xs leading-relaxed text-white/80">
               <p className="flex items-center gap-1.5 font-semibold text-gold">
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Emergencies</span>
@@ -144,12 +194,12 @@ export function Footer() {
         </div>
 
         {/* Legal & Bottom Bar */}
-        <div className="flex flex-col items-start justify-between gap-4 pt-8 text-xs text-white/70 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 pt-8 text-xs text-white/70 sm:flex-row sm:items-center sm:pr-68 lg:pr-76">
           <p>
             © {CURRENT_YEAR} {HOSPITAL_INFO.name}, Pune. All rights reserved. Medical content on
             this site is informational and does not replace direct physician evaluation.
           </p>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5 shrink-0">
             {FOOTER_LINKS.legal.map((item) => (
               <Link key={item.to} to={item.to} className="transition hover:text-white">
                 {item.label}

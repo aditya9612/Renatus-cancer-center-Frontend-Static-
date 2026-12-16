@@ -40,8 +40,8 @@ const DEFAULT_SANCTUARY_LAYERS: HeroAssemblyLayer[] = [
 ];
 
 /**
- * Static, interactive sanctuary photo showcase for the hero column.
- * Avoids recurring animation replay loops while preserving lightbox inspection.
+ * Architectural sanctuary photo showcase for the hero right column.
+ * Uses subtle hover micro-depth and zero continuous animation loops.
  */
 export function HeroVisualAssembly({
   onOpenLightbox,
@@ -56,7 +56,7 @@ export function HeroVisualAssembly({
 
   return (
     <div
-      className="renatus-assembly-stage group"
+      className="renatus-assembly-stage renatus-hero-visual-enter group"
       onClick={() => onOpenLightbox(0)}
       role="button"
       tabIndex={0}
@@ -65,21 +65,35 @@ export function HeroVisualAssembly({
     >
       <div className="renatus-assembly-inner">
         {layers.map((layer, index) => (
-          <div key={layer.id} className={`renatus-assembly-layer renatus-assembly-layer--static ${layer.slotClassName}`}>
+          <div key={layer.id} className={`renatus-assembly-layer ${layer.slotClassName}`}>
             <ResponsiveImage
               src={layer.src}
               alt={layer.alt}
               priority={index === 0}
               sizes="(min-width: 1024px) 460px, 90vw"
               className="h-full w-full"
-              imgClassName="h-full w-full object-cover"
+              imgClassName={
+                index === 2
+                  ? 'h-full w-full object-cover object-[50%_20%]'
+                  : 'h-full w-full object-cover'
+              }
               disableRevealTransition
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/65 via-transparent to-transparent"
+              className={
+                index === 1
+                  ? 'pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-deep/75 via-transparent to-navy-deep/35'
+                  : 'pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/10 to-transparent'
+              }
             />
-            <span className="pointer-events-none absolute bottom-2 left-2 max-w-[calc(100%-16px)] truncate rounded-full border border-white/25 bg-navy/80 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.1em] text-white sm:left-2.5">
+            <span
+              className={
+                index === 1
+                  ? 'pointer-events-none absolute left-2.5 top-2.5 max-w-[calc(100%-20px)] rounded-md border border-white/20 bg-navy-deep/80 px-2 py-0.5 text-[9.5px] font-medium uppercase tracking-[0.1em] text-white/95 backdrop-blur-xs'
+                  : 'pointer-events-none absolute bottom-2.5 left-2.5 max-w-[calc(100%-16px)] rounded-md border border-white/20 bg-navy-deep/80 px-2 py-0.5 text-[9.5px] font-medium uppercase tracking-[0.1em] text-white/95 backdrop-blur-xs'
+              }
+            >
               {layer.label}
             </span>
           </div>
@@ -87,7 +101,7 @@ export function HeroVisualAssembly({
 
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-2.5 right-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-navy/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white shadow-lg transition group-hover:bg-teal"
+          className="pointer-events-none absolute bottom-2.5 right-3 z-10 inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-navy-deep/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white shadow-lg transition-colors duration-200 group-hover:border-gold/60 group-hover:bg-teal"
         >
           <Expand className="h-3 w-3 text-gold" aria-hidden="true" />
           <span>Inspect Spaces</span>

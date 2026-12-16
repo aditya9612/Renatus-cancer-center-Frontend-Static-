@@ -77,7 +77,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
   const scheduleCloseMegaMenu = () => {
     closeTimeoutRef.current = window.setTimeout(() => {
       setOpenMegaMenu(null);
-    }, 140);
+    }, 150);
   };
 
   const cancelCloseMegaMenu = () => {
@@ -98,10 +98,10 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
     <header
       ref={headerRef}
       className={cn(
-        'fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300',
+        'fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
         useTransparentHeader
-          ? 'bg-gradient-to-b from-navy/80 via-navy/50 to-transparent text-white'
-          : 'border-b border-border-subtle/80 bg-white/95 text-navy shadow-sm backdrop-blur-md',
+          ? 'bg-gradient-to-b from-navy-deep/85 via-navy/55 to-transparent text-white'
+          : 'border-b border-border-subtle/90 bg-white/95 text-navy shadow-[0_6px_24px_-12px_rgba(16,43,70,0.12)] backdrop-blur-md',
       )}
     >
       <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6 lg:h-[84px] lg:gap-4 lg:px-8 xl:h-[88px]">
@@ -109,7 +109,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
 
         <nav
           aria-label="Main navigation"
-          className="hidden xl:flex xl:items-center xl:gap-3.5 2xl:gap-5"
+          className="hidden xl:flex xl:items-center xl:gap-4 2xl:gap-6"
         >
           {PRIMARY_NAV_ITEMS.map((item) => {
             const label = t(item.labelKey, item.fallbackLabel);
@@ -143,13 +143,13 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
                       setOpenMegaMenu((prev) => (prev === menuKey ? null : menuKey))
                     }
                     className={cn(
-                      'renatus-nav-underline inline-flex items-center gap-1 whitespace-nowrap py-2 text-[13px] font-medium transition-colors',
+                      'renatus-nav-underline inline-flex items-center gap-1 whitespace-nowrap py-2 text-[13.5px] font-medium tracking-[0.005em] transition-colors',
                       useTransparentHeader
                         ? isRouteActive || isExpanded
                           ? 'text-gold'
-                          : 'text-white/90 hover:text-white'
+                          : 'text-white/92 hover:text-white'
                         : isRouteActive || isExpanded
-                          ? 'text-teal'
+                          ? 'text-teal-dark'
                           : 'text-ink/85 hover:text-navy',
                     )}
                   >
@@ -173,13 +173,13 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   cn(
-                    'renatus-nav-underline relative whitespace-nowrap py-2 text-[13px] font-medium transition-colors',
+                    'renatus-nav-underline relative whitespace-nowrap py-2 text-[13.5px] font-medium tracking-[0.005em] transition-colors',
                     useTransparentHeader
                       ? isActive
                         ? 'text-gold'
-                        : 'text-white/90 hover:text-white'
+                        : 'text-white/92 hover:text-white'
                       : isActive
-                        ? 'text-teal'
+                        ? 'text-teal-dark'
                         : 'text-ink/85 hover:text-navy',
                   )
                 }
@@ -200,19 +200,22 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
               aria-haspopup="menu"
               aria-label="Select interface language"
               className={cn(
-                'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors',
+                'btn-press inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium',
                 useTransparentHeader
                   ? 'border-white/25 bg-white/10 text-white hover:bg-white/20'
-                  : 'border-border-subtle bg-soft-white text-navy hover:border-teal/40',
+                  : 'border-border-subtle bg-soft-white text-navy hover:border-teal/40 hover:bg-soft-neutral/60',
               )}
             >
-              <Globe className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+              <Globe
+                className={cn('h-3.5 w-3.5', useTransparentHeader ? 'text-gold' : 'text-teal-dark')}
+                aria-hidden="true"
+              />
               <span>{LANGUAGE_PACKS[language].shortLabel}</span>
             </button>
 
             {langMenuOpen && (
               <div
-                className="absolute right-0 mt-2 w-40 rounded-xl border border-border-subtle bg-white p-1.5 text-navy shadow-xl"
+                className="renatus-dropdown-enter absolute right-0 mt-2 w-44 rounded-xl border border-border-subtle bg-white p-1.5 text-navy shadow-xl"
                 role="menu"
               >
                 {(Object.keys(LANGUAGE_PACKS) as LanguageCode[]).map((code) => {
@@ -248,10 +251,10 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
             onClick={onOpenSearch}
             aria-label="Search Renatus Cancer Centre"
             className={cn(
-              'flex h-9 w-9 items-center justify-center rounded-lg border transition-colors',
+              'btn-press flex h-9 w-9 items-center justify-center rounded-lg border',
               useTransparentHeader
                 ? 'border-white/25 bg-white/10 text-white hover:bg-white/20'
-                : 'border-border-subtle bg-soft-white text-navy hover:border-teal/40 hover:text-teal',
+                : 'border-border-subtle bg-soft-white text-navy hover:border-teal/40 hover:bg-soft-neutral/60 hover:text-teal-dark',
             )}
           >
             <Search className="h-4 w-4" aria-hidden="true" />
@@ -260,10 +263,10 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
           <Link
             to="/book-appointment"
             className={cn(
-              'hidden whitespace-nowrap rounded-lg px-4 py-2.5 text-[13px] font-medium transition-all sm:inline-flex',
+              'btn-press hidden whitespace-nowrap rounded-lg px-4 py-2.5 text-[13px] font-medium shadow-sm sm:inline-flex',
               useTransparentHeader
-                ? 'bg-teal text-white shadow-sm hover:bg-teal-dark'
-                : 'bg-navy text-white shadow-sm hover:bg-navy-deep',
+                ? 'bg-teal text-white hover:bg-teal-dark'
+                : 'bg-navy text-white hover:bg-navy-deep',
             )}
           >
             {t('cta.book', 'Book Appointment')}
@@ -274,7 +277,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
             onClick={onOpenMobileMenu}
             aria-label="Open navigation menu"
             className={cn(
-              'flex h-10 w-10 items-center justify-center rounded-lg border transition xl:hidden',
+              'btn-press flex h-10 w-10 items-center justify-center rounded-lg border xl:hidden',
               useTransparentHeader
                 ? 'border-white/25 bg-white/10 text-white hover:bg-white/20'
                 : 'border-border-subtle bg-soft-white text-navy hover:border-teal/40',
@@ -288,19 +291,23 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
       {openMegaMenu && (
         <div
           id={`mega-menu-${openMegaMenu}`}
+          key={openMegaMenu}
           onMouseEnter={cancelCloseMegaMenu}
           onMouseLeave={scheduleCloseMegaMenu}
-          className="hidden border-t border-border-subtle bg-white text-navy shadow-xl xl:block"
+          className="renatus-dropdown-enter hidden border-t border-border-subtle bg-white text-navy shadow-[0_24px_48px_-16px_rgba(16,43,70,0.16)] xl:block"
         >
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-8 px-8 py-8">
-            <div className="col-span-4 flex flex-col justify-between rounded-xl bg-soft-white p-6">
+            <div className="col-span-4 flex flex-col justify-between rounded-xl border border-border-subtle bg-soft-neutral/65 p-6">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
-                  {openMegaMenu === 'treatments'
-                    ? 'Oncology & Care Pathways'
-                    : 'Clinical & Supportive Specialties'}
-                </span>
-                <h3 className="mt-2 font-serif text-2xl font-semibold text-navy">
+                <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
+                  <span className="h-px w-5 bg-gold" aria-hidden="true" />
+                  <span>
+                    {openMegaMenu === 'treatments'
+                      ? 'Oncology & Care Pathways'
+                      : 'Clinical & Supportive Specialties'}
+                  </span>
+                </div>
+                <h3 className="mt-3 font-serif text-2xl font-semibold leading-snug text-navy">
                   {openMegaMenu === 'treatments'
                     ? 'Comprehensive Care Under One Roof'
                     : 'Collaborative Care Specialties'}
@@ -315,12 +322,15 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
               <Link
                 to={openMegaMenu === 'treatments' ? '/treatments' : '/experts'}
                 onClick={() => setOpenMegaMenu(null)}
-                className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-teal transition hover:text-navy"
+                className="group mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal-dark transition hover:text-navy"
               >
                 <span>
                   {openMegaMenu === 'treatments' ? 'View All Treatments' : 'Explore Our Experts'}
                 </span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
 
@@ -330,20 +340,20 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
                   key={sub.label}
                   to={sub.to}
                   onClick={() => setOpenMegaMenu(null)}
-                  className="group flex flex-col justify-between rounded-xl border border-transparent p-4 transition-all hover:border-teal/20 hover:bg-soft-white"
+                  className="group flex flex-col justify-between rounded-xl border border-transparent p-4 transition-all duration-200 hover:border-border-subtle hover:bg-soft-white"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-serif text-base font-semibold text-navy transition-colors group-hover:text-teal">
+                      <span className="font-serif text-base font-semibold text-navy transition-colors group-hover:text-teal-dark">
                         {sub.label}
                       </span>
                       {sub.badge && (
-                        <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-navy">
+                        <span className="rounded-md border border-border-subtle bg-soft-neutral px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-navy">
                           {sub.badge}
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-muted">{sub.description}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted">{sub.description}</p>
                   </div>
                 </Link>
               ))}

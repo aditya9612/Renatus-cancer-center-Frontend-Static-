@@ -1,5 +1,6 @@
 import { ChevronDown, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { Reveal } from '@/components/animations/Reveal';
 import { EmergencyNotice } from '@/components/common/EmergencyNotice';
 import { PageHero } from '@/components/common/PageHero';
 import { FAQ_CATEGORIES, FAQS } from '@/data/faq';
@@ -43,9 +44,11 @@ export default function FaqPage() {
 
       <section className="section-padding bg-soft-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <EmergencyNotice className="mb-8" />
+          <Reveal direction="up">
+            <EmergencyNotice className="mb-8" />
+          </Reveal>
 
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 border-b border-border-subtle pb-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter FAQs by category">
               {FAQ_CATEGORIES.map((cat) => (
                 <button
@@ -54,10 +57,10 @@ export default function FaqPage() {
                   aria-pressed={category === cat}
                   onClick={() => setCategory(cat)}
                   className={cn(
-                    'rounded-full px-3.5 py-2 text-xs font-medium transition',
+                    'btn-press min-h-[38px] rounded-lg px-3.5 py-2 text-xs font-medium',
                     category === cat
-                      ? 'bg-navy text-white'
-                      : 'border border-border-subtle bg-white text-muted hover:border-teal/40 hover:text-navy',
+                      ? 'bg-navy text-white shadow-sm'
+                      : 'border border-border-subtle bg-white text-muted hover:border-teal/45 hover:text-navy',
                   )}
                 >
                   {cat}
@@ -73,56 +76,80 @@ export default function FaqPage() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search questions..."
                 aria-label="Search FAQs"
-                className="w-full rounded-xl border border-border-subtle bg-white py-2.5 pl-9 pr-3 text-xs text-navy focus:border-teal focus:outline-none"
+                className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-white py-2.5 pl-9 pr-3 text-xs text-navy transition focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/15"
               />
             </div>
           </div>
 
-          <div className="mt-8 space-y-3">
-            {filteredFaqs.map((faq) => {
-              const isOpen = openId === faq.id;
-              return (
-                <div
-                  key={faq.id}
-                  className={cn(
-                    'overflow-hidden rounded-2xl border bg-white transition',
-                    isOpen ? 'border-teal/40 shadow-sm' : 'border-border-subtle',
-                  )}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-page-panel-${faq.id}`}
-                    onClick={() => setOpenId((prev) => (prev === faq.id ? null : faq.id))}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+          {filteredFaqs.length > 0 ? (
+            <div key={`${category}-${query}`} className="renatus-filter-enter mt-8 space-y-3">
+              {filteredFaqs.map((faq) => {
+                const isOpen = openId === faq.id;
+                return (
+                  <div
+                    key={faq.id}
+                    className={cn(
+                      'overflow-hidden rounded-2xl border bg-white transition-all duration-250',
+                      isOpen
+                        ? 'border-teal/45 border-l-4 border-l-teal editorial-shadow'
+                        : 'border-border-subtle hover:border-teal/30',
+                    )}
                   >
-                    <div>
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-teal">
-                        {faq.category}
-                      </span>
-                      <h2 className="mt-1 font-serif text-lg font-semibold text-navy">
-                        {faq.question}
-                      </h2>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-page-panel-${faq.id}`}
+                      onClick={() => setOpenId((prev) => (prev === faq.id ? null : faq.id))}
+                      className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                    >
+                      <div>
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
+                          {faq.category}
+                        </span>
+                        <h2 className="mt-1 font-serif text-lg font-semibold leading-snug text-navy">
+                          {faq.question}
+                        </h2>
+                      </div>
+                      <ChevronDown
+                        className={cn(
+                          'h-5 w-5 shrink-0 text-navy transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                          isOpen && 'rotate-180 text-teal-dark',
+                        )}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <div
+                      id={`faq-page-panel-${faq.id}`}
+                      className="renatus-accordion-panel"
+                      data-open={isOpen ? 'true' : 'false'}
+                      aria-hidden={!isOpen}
+                    >
+                      <div className="renatus-accordion-inner">
+                        <p className="border-t border-border-subtle/75 px-6 pb-5 pt-4 text-sm leading-[1.72] text-muted">
+                          {faq.answer}
+                        </p>
+                      </div>
                     </div>
-                    <ChevronDown
-                      className={cn(
-                        'h-5 w-5 shrink-0 text-navy transition-transform',
-                        isOpen && 'rotate-180 text-teal',
-                      )}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  {isOpen && (
-                    <div id={`faq-page-panel-${faq.id}`}>
-                      <p className="border-t border-border-subtle/70 px-6 py-4 text-sm leading-relaxed text-muted">
-                        {faq.answer}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="mt-8 rounded-2xl border border-border-subtle bg-white p-10 text-center editorial-shadow">
+              <p className="font-serif text-xl text-navy">No matching questions found.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setCategory('All');
+                  setQuery('');
+                }}
+                className="btn-press mt-4 rounded-lg bg-navy px-4 py-2.5 text-xs font-medium text-white hover:bg-teal"
+              >
+                Reset Filters
+              </button>
+            </div>
+          )}
         </div>
       </section>
 

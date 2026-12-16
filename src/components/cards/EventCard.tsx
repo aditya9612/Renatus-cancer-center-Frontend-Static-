@@ -5,14 +5,99 @@ import type { EventItem } from '@/types';
 
 interface EventCardProps {
   event: EventItem;
+  featured?: boolean;
 }
 
-export function EventCard({ event }: EventCardProps) {
+export function EventCard({ event, featured = false }: EventCardProps) {
   const photoCount = event.gallery?.length ?? 0;
 
+  if (featured) {
+    return (
+      <article className="group grid overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 hover:border-teal/40 hover:editorial-shadow-hover lg:grid-cols-12">
+        <Link to={`/events/${event.slug}`} className="relative block overflow-hidden bg-soft-neutral lg:col-span-6">
+          <ResponsiveImage
+            src={event.image}
+            webpSrc={event.webpSrc}
+            avifSrc={event.avifSrc}
+            webpSrcSet={event.webpSrcSet}
+            avifSrcSet={event.avifSrcSet}
+            sizes="(min-width: 1024px) 620px, 95vw"
+            width={event.imageWidth}
+            height={event.imageHeight}
+            alt={event.imageAlt}
+            aspectClassName="aspect-[16/10] lg:h-full lg:aspect-auto"
+            imgClassName="object-[50%_28%]"
+          />
+        </Link>
+
+        <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-6">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center rounded-md border border-border-subtle bg-soft-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-dark">
+                {event.category}
+              </span>
+              {photoCount > 0 && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
+                  <Images className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
+                  <span>
+                    {photoCount} Event {photoCount === 1 ? 'Photo' : 'Photos'}
+                  </span>
+                </span>
+              )}
+            </div>
+
+            {event.subtitle && (
+              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep">
+                {event.subtitle}
+              </p>
+            )}
+
+            <h3 className="mt-2 font-serif text-2xl font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark sm:text-3xl">
+              <Link to={`/events/${event.slug}`}>{event.title}</Link>
+            </h3>
+
+            <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-muted">
+              {event.verifiedDate && (
+                <p className="inline-flex items-center gap-1.5 text-navy/85">
+                  <Calendar className="h-3.5 w-3.5 shrink-0 text-teal-dark" aria-hidden="true" />
+                  <span>{event.verifiedDate}</span>
+                </p>
+              )}
+              <p className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-dark" aria-hidden="true" />
+                <span>{event.location}</span>
+              </p>
+            </div>
+
+            <p className="mt-4 text-sm leading-[1.72] text-ink/90 sm:text-base">
+              {event.shortDescription}
+            </p>
+          </div>
+
+          <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-5">
+            <Link
+              to={`/events/${event.slug}`}
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-navy transition-colors group-hover:text-teal-dark"
+            >
+              <span>View Event Details</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+
+            {photoCount > 0 && (
+              <span className="text-[11px] font-medium text-muted">Gallery Included</span>
+            )}
+          </div>
+        </div>
+      </article>
+    );
+  }
+
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 hover:border-teal/35 hover:editorial-shadow-hover">
-      <div className="relative overflow-hidden bg-soft-white">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 hover:border-teal/40 hover:editorial-shadow-hover">
+      <div className="relative overflow-hidden bg-soft-neutral">
         <Link to={`/events/${event.slug}`} className="block">
           <ResponsiveImage
             src={event.image}
@@ -28,51 +113,46 @@ export function EventCard({ event }: EventCardProps) {
             imgClassName="object-[50%_28%]"
           />
         </Link>
-
-        <div className="pointer-events-none absolute left-4 top-4 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-full bg-navy/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-            {event.category}
-          </span>
-        </div>
-
-        {photoCount > 0 && (
-          <div className="pointer-events-none absolute bottom-3.5 right-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-navy/85 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
-              <Images className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-              <span>
-                {photoCount} Event {photoCount === 1 ? 'Photo' : 'Photos'}
-              </span>
-            </span>
-          </div>
-        )}
       </div>
 
       <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
         <div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center rounded-md border border-border-subtle bg-soft-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-teal-dark">
+              {event.category}
+            </span>
+            {photoCount > 0 && (
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted">
+                <Images className="h-3 w-3 text-gold-deep" aria-hidden="true" />
+                <span>{photoCount} Photos</span>
+              </span>
+            )}
+          </div>
+
           {event.subtitle && (
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal">
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep">
               {event.subtitle}
             </p>
           )}
 
-          <h3 className="mt-2 font-serif text-xl font-semibold leading-snug text-navy transition-colors group-hover:text-teal sm:text-2xl">
+          <h3 className="mt-1.5 font-serif text-xl font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark sm:text-2xl">
             <Link to={`/events/${event.slug}`}>{event.title}</Link>
           </h3>
 
-          <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-muted">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-muted">
             {event.verifiedDate && (
               <p className="inline-flex items-center gap-1.5 text-navy/85">
-                <Calendar className="h-3.5 w-3.5 shrink-0 text-teal" aria-hidden="true" />
+                <Calendar className="h-3.5 w-3.5 shrink-0 text-teal-dark" aria-hidden="true" />
                 <span>{event.verifiedDate}</span>
               </p>
             )}
             <p className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-teal" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-dark" aria-hidden="true" />
               <span>{event.location}</span>
             </p>
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-[15px]">
+          <p className="mt-3.5 line-clamp-3 text-sm leading-relaxed text-muted sm:text-[15px]">
             {event.shortDescription}
           </p>
         </div>
@@ -80,7 +160,7 @@ export function EventCard({ event }: EventCardProps) {
         <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
           <Link
             to={`/events/${event.slug}`}
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-navy transition-colors group-hover:text-teal"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-navy transition-colors group-hover:text-teal-dark"
           >
             <span>View Event Details</span>
             <ArrowRight

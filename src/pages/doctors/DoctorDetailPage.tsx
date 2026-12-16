@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { Reveal } from '@/components/animations/Reveal';
 import { PageHero } from '@/components/common/PageHero';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
 import { ENV } from '@/config/environment';
@@ -78,7 +79,7 @@ export default function DoctorDetailPage() {
           <div className="mb-6">
             <Link
               to="/experts"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal hover:text-navy"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal-dark hover:text-navy"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back to All Experts</span>
@@ -86,33 +87,33 @@ export default function DoctorDetailPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
+            <Reveal direction="up" className="lg:col-span-4">
               <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow">
                 <ResponsiveImage
                   src={doctor.image}
                   alt={doctor.imageAlt}
                   sizes="(min-width: 1024px) 380px, 94vw"
-                  aspectClassName="aspect-[3/4]"
-                  imgClassName="object-top"
+                  aspectClassName="aspect-[4/5]"
+                  imgClassName="object-[50%_12%]"
                   priority
                 />
                 <div className="space-y-4 p-6">
                   <div className="flex items-start gap-3 text-xs text-muted">
-                    <BriefcaseMedical className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                    <BriefcaseMedical className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
                     <div>
                       <p className="font-semibold text-navy">Specialization</p>
                       <p className="mt-0.5">{displaySpecialisation}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3 border-t border-border-subtle pt-4 text-xs text-muted">
-                    <Award className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                    <Award className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
                     <div>
                       <p className="font-semibold text-navy">Professional Designation</p>
                       <p className="mt-0.5">{doctor.roleTitle}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3 border-t border-border-subtle pt-4 text-xs text-muted">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
                     <div>
                       <p className="font-semibold text-navy">Consultation Availability</p>
                       <p className="mt-0.5">{doctor.consultationDays}</p>
@@ -120,7 +121,7 @@ export default function DoctorDetailPage() {
                   </div>
                   {doctor.languages.length > 0 && (
                     <div className="flex items-start gap-3 border-t border-border-subtle pt-4 text-xs text-muted">
-                      <Languages className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                      <Languages className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
                       <div>
                         <p className="font-semibold text-navy">Consultation Languages</p>
                         <p className="mt-0.5">{doctor.languages.join(', ')}</p>
@@ -132,25 +133,25 @@ export default function DoctorDetailPage() {
                     to={`/book-appointment?department=${encodeURIComponent(
                       departmentQuery,
                     )}&doctor=${encodeURIComponent(doctor.name)}`}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-navy px-4 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
+                    className="btn-press inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-navy px-4 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-teal"
                   >
                     <CalendarCheck className="h-4 w-4 text-gold" aria-hidden="true" />
                     <span>Request Consultation</span>
                   </Link>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="space-y-7 lg:col-span-8">
+            <Reveal direction="up" delay={80} className="space-y-7 lg:col-span-8">
               <div className="rounded-2xl border border-border-subtle bg-white p-7 editorial-shadow sm:p-9">
                 <h2 className="font-serif text-2xl font-semibold text-navy">
                   Specialist Profile &amp; Qualifications
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-muted">{doctor.bio}</p>
+                <p className="mt-3 text-base leading-[1.74] text-muted">{doctor.bio}</p>
 
                 {doctor.qualifications?.length ? (
                   <div className="mt-6 rounded-xl border border-border-subtle bg-soft-white p-5">
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal">
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal-dark">
                       <GraduationCap className="h-4 w-4" aria-hidden="true" />
                       <span>Qualifications</span>
                     </div>
@@ -160,7 +161,7 @@ export default function DoctorDetailPage() {
                           key={qual}
                           className="flex items-center gap-2 rounded-lg border border-border-subtle bg-white px-3.5 py-2.5 text-sm font-medium text-navy"
                         >
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
                           <span>{qual}</span>
                         </li>
                       ))}
@@ -170,7 +171,7 @@ export default function DoctorDetailPage() {
 
                 {doctor.approachQuote && (
                   <div className="mt-6 rounded-xl border-l-4 border-gold bg-soft-white p-5">
-                    <Quote className="h-5 w-5 text-gold" aria-hidden="true" />
+                    <Quote className="h-5 w-5 text-gold-deep" aria-hidden="true" />
                     <p className="mt-2 font-serif text-lg italic leading-relaxed text-navy">
                       “{doctor.approachQuote}”
                     </p>
@@ -186,15 +187,15 @@ export default function DoctorDetailPage() {
                   {doctor.clinicalFocus.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 rounded-xl bg-soft-white p-4 text-sm text-ink"
+                      className="flex items-start gap-2.5 rounded-xl border border-border-subtle/70 bg-soft-white p-4 text-sm text-ink"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

@@ -24,9 +24,8 @@ interface ResponsiveImageProps {
 }
 
 /**
- * Supports progressive AVIF/WebP sources and responsive srcSets automatically
- * via IMAGE_MANIFEST (or explicit props), explicit dimensions to prevent CLS,
- * lazy loading for below-the-fold assets, and graceful fallback visuals.
+ * Progressive AVIF/WebP image renderer using IMAGE_MANIFEST dimensions and
+ * responsive srcSets to prevent CLS, with gentle GPU-accelerated load reveal.
  */
 export function ResponsiveImage({
   src,
@@ -89,7 +88,7 @@ export function ResponsiveImage({
           className,
         )}
       >
-        <ImageOff className="h-5 w-5 text-teal/70" aria-hidden="true" />
+        <ImageOff className="h-5 w-5 text-teal-dark" aria-hidden="true" />
         <span className="max-w-xs leading-relaxed">{alt}</span>
       </div>
     );
@@ -98,7 +97,7 @@ export function ResponsiveImage({
   return (
     <div
       style={aspectStyle}
-      className={cn('relative overflow-hidden bg-navy/5', aspectClassName, className)}
+      className={cn('relative overflow-hidden bg-soft-neutral', aspectClassName, className)}
     >
       <picture className="block h-full w-full">
         {resolvedAvif && <source srcSet={resolvedAvif} sizes={sizes} type="image/avif" />}
@@ -121,13 +120,13 @@ export function ResponsiveImage({
             onLoadComplete?.();
           }}
           className={cn(
-            'h-full w-full',
+            'h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
             fit === 'contain' ? 'object-contain' : 'object-cover',
             disableRevealTransition
-              ? 'transition-transform duration-500 ease-out group-hover:scale-[1.03]'
+              ? 'group-hover:scale-[1.03]'
               : cn(
-                  'transition-all duration-500 ease-out group-hover:scale-[1.03]',
-                  loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.01]',
+                  'transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]',
+                  loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.015]',
                 ),
             imgClassName,
           )}

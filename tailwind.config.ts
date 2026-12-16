@@ -8,12 +8,17 @@ import type { Config } from 'tailwindcss';
 export const designTokens = {
   colors: {
     navy: '#102B46',
+    navyDeep: '#0B1F33',
     teal: '#167C80',
-    softWhite: '#F5F8FA',
+    tealDark: '#116265',
+    pearlWhite: '#F5F8FA',
+    softNeutral: '#E9EFF2',
     pureWhite: '#FFFFFF',
     gold: '#C6A56B',
-    darkText: '#273444',
-    secondaryText: '#667085',
+    goldDeep: '#7D5F2B',
+    primaryText: '#172B3A',
+    secondaryText: '#4F6070',
+    borderSubtle: '#D9E2E8',
   },
   fontFamily: {
     serif: ['Playfair Display', 'Georgia', 'serif'],
@@ -21,8 +26,14 @@ export const designTokens = {
   },
   radii: {
     button: '8px',
-    card: '14px',
+    card: '12px',
     editorial: '16px',
+  },
+  motion: {
+    microMs: 180,
+    standardMs: 340,
+    revealMs: 620,
+    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
   },
 } as const;
 
@@ -32,10 +43,14 @@ const config: Config = {
     extend: {
       colors: {
         navy: designTokens.colors.navy,
+        'navy-deep': designTokens.colors.navyDeep,
         teal: designTokens.colors.teal,
-        'soft-white': designTokens.colors.softWhite,
+        'teal-dark': designTokens.colors.tealDark,
+        'soft-white': designTokens.colors.pearlWhite,
+        'soft-neutral': designTokens.colors.softNeutral,
         gold: designTokens.colors.gold,
-        ink: designTokens.colors.darkText,
+        'gold-deep': designTokens.colors.goldDeep,
+        ink: designTokens.colors.primaryText,
         muted: designTokens.colors.secondaryText,
       },
       fontFamily: {

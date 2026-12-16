@@ -68,19 +68,19 @@ export default function SearchPage() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <form onSubmit={handleSubmit} className="flex gap-3">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-teal" aria-hidden="true" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-teal-dark" aria-hidden="true" />
               <input
                 type="search"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Try: Breast Surgery, Medical Oncology, Nutrition, Pune..."
                 aria-label="Search keyword"
-                className="w-full rounded-xl border border-border-subtle bg-white py-3.5 pl-11 pr-4 text-sm text-navy shadow-sm focus:border-teal focus:outline-none"
+                className="min-h-[46px] w-full rounded-xl border border-border-subtle bg-white py-3.5 pl-11 pr-4 text-sm text-navy shadow-sm transition focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/15"
               />
             </div>
             <button
               type="submit"
-              className="rounded-xl bg-navy px-6 py-3.5 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
+              className="btn-press min-h-[46px] rounded-xl bg-navy px-6 py-3.5 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-teal"
             >
               Search
             </button>

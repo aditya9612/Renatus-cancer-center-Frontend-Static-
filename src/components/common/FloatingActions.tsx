@@ -27,17 +27,17 @@ export function FloatingActions() {
           <div
             ref={dialogRef}
             tabIndex={-1}
-            className="w-72 rounded-2xl border border-border-subtle bg-white p-4 shadow-xl outline-none"
+            className="renatus-dropdown-enter w-76 rounded-2xl border border-border-subtle bg-white p-5 shadow-2xl outline-none"
             role="dialog"
             aria-modal="false"
             aria-label="WhatsApp contact options"
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
                   Patient Helpdesk
                 </p>
-                <p className="font-serif text-base font-semibold text-navy">
+                <p className="mt-0.5 font-serif text-lg font-semibold text-navy">
                   Renatus Care Desk
                 </p>
               </div>
@@ -45,33 +45,33 @@ export function FloatingActions() {
                 type="button"
                 onClick={closeWa}
                 aria-label="Close WhatsApp helper"
-                className="rounded-lg p-1 text-muted transition hover:bg-soft-white hover:text-navy"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-soft-neutral hover:text-navy"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-muted">
+            <p className="mt-2.5 text-xs leading-relaxed text-muted">
               Connect via verified reception phone{' '}
               <strong className="font-semibold text-navy">{HOSPITAL_INFO.phoneDisplay}</strong>{' '}
               for non-emergency consultation guidance. For medical emergencies, call 108 / 112.
             </p>
-            <div className="mt-3 flex flex-col gap-2">
+            <div className="mt-4 flex flex-col gap-2">
               <a
                 href={`${HOSPITAL_INFO.whatsappHref}?text=${encodeURIComponent(
                   'Hello Renatus Cancer Centre, I would like information regarding a consultation.',
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#167C80] px-3.5 py-2.5 text-xs font-medium text-white transition hover:bg-teal-dark"
+                className="btn-press inline-flex items-center justify-center gap-2 rounded-lg bg-teal px-3.5 py-2.5 text-xs font-medium text-white hover:bg-teal-dark"
               >
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Open WhatsApp (+91 {HOSPITAL_INFO.phoneDisplay})</span>
               </a>
               <a
                 href={HOSPITAL_INFO.phoneHref}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-navy/15 px-3.5 py-2 text-xs font-medium text-navy transition hover:bg-soft-white"
+                className="btn-press inline-flex items-center justify-center gap-2 rounded-lg border border-border-subtle bg-soft-white px-3.5 py-2.5 text-xs font-medium text-navy hover:border-teal/40 hover:bg-soft-neutral"
               >
-                <Phone className="h-3.5 w-3.5 text-teal" />
+                <Phone className="h-3.5 w-3.5 text-teal-dark" aria-hidden="true" />
                 <span>Call {HOSPITAL_INFO.phoneDisplay}</span>
               </a>
             </div>
@@ -84,9 +84,9 @@ export function FloatingActions() {
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-md transition hover:-translate-y-0.5 hover:border-teal hover:text-teal"
+              className="btn-press renatus-dropdown-enter flex h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-white text-navy shadow-md hover:-translate-y-0.5 hover:border-teal hover:text-teal-dark"
             >
-              <ArrowUp className="h-4 w-4" />
+              <ArrowUp className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
 
@@ -95,17 +95,17 @@ export function FloatingActions() {
             onClick={() => setWaOpen((prev) => !prev)}
             aria-expanded={waOpen}
             aria-label="WhatsApp inquiry helper"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#167C80] text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-teal-dark"
+            className="btn-press flex h-11 w-11 items-center justify-center rounded-full bg-teal text-white shadow-lg hover:-translate-y-0.5 hover:bg-teal-dark"
           >
-            <MessageCircle className="h-5 w-5" />
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
           </button>
 
           {!isBookingPage && (
             <Link
               to="/book-appointment"
-              className="hidden items-center gap-2 rounded-lg bg-navy px-4 py-3 text-xs font-medium text-white shadow-lg ring-1 ring-gold/30 transition hover:-translate-y-0.5 hover:bg-navy-deep sm:inline-flex"
+              className="btn-press hidden items-center gap-2 rounded-lg bg-navy px-4 py-3 text-xs font-medium text-white shadow-lg ring-1 ring-gold/30 hover:-translate-y-0.5 hover:bg-navy-deep sm:inline-flex"
             >
-              <CalendarCheck className="h-4 w-4 text-gold" />
+              <CalendarCheck className="h-4 w-4 text-gold" aria-hidden="true" />
               <span>Book Appointment</span>
             </Link>
           )}
@@ -118,16 +118,16 @@ export function FloatingActions() {
           <div className="flex items-center gap-2.5">
             <a
               href={HOSPITAL_INFO.phoneHref}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-navy/15 bg-soft-white py-2.5 text-xs font-medium text-navy"
+              className="btn-press inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-border-subtle bg-soft-white py-2.5 text-xs font-medium text-navy"
             >
-              <Phone className="h-3.5 w-3.5 text-teal" />
+              <Phone className="h-3.5 w-3.5 text-teal-dark" aria-hidden="true" />
               <span>Call {HOSPITAL_INFO.phoneDisplay}</span>
             </a>
             <Link
               to="/book-appointment"
-              className="inline-flex flex-[1.4] items-center justify-center gap-1.5 rounded-lg bg-navy py-2.5 text-xs font-medium text-white"
+              className="btn-press inline-flex min-h-[44px] flex-[1.4] items-center justify-center gap-1.5 rounded-lg bg-navy py-2.5 text-xs font-medium text-white"
             >
-              <CalendarCheck className="h-3.5 w-3.5 text-gold" />
+              <CalendarCheck className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
               <span>Book Appointment</span>
             </Link>
           </div>

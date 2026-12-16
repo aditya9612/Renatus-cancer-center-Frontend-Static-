@@ -1,5 +1,6 @@
 import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { Reveal } from '@/components/animations/Reveal';
 import { BlogCard } from '@/components/cards/BlogCard';
 import { PageHero } from '@/components/common/PageHero';
 import { BLOG_ARTICLES, BLOG_CATEGORIES } from '@/data/blogs';
@@ -45,12 +46,12 @@ export default function BlogsPage() {
       <section className="section-padding bg-soft-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {featured && category === 'All' && !searchTerm && (
-            <div className="mb-12">
+            <Reveal direction="up" className="mb-12">
               <BlogCard article={featured} featured />
-            </div>
+            </Reveal>
           )}
 
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-6 sm:flex-row sm:items-center">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter blogs by topic">
               {BLOG_CATEGORIES.map((cat) => (
                 <button
@@ -59,10 +60,10 @@ export default function BlogsPage() {
                   aria-pressed={category === cat}
                   onClick={() => setCategory(cat)}
                   className={cn(
-                    'rounded-full px-4 py-2 text-xs font-medium transition-all',
+                    'btn-press min-h-[38px] rounded-lg px-4 py-2 text-xs font-medium',
                     category === cat
                       ? 'bg-navy text-white shadow-sm'
-                      : 'border border-border-subtle bg-white text-muted hover:border-teal/40 hover:text-navy',
+                      : 'border border-border-subtle bg-white text-muted hover:border-teal/45 hover:text-navy',
                   )}
                 >
                   {cat}
@@ -78,19 +79,29 @@ export default function BlogsPage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Filter articles..."
                 aria-label="Filter articles by keyword"
-                className="w-full rounded-xl border border-border-subtle bg-white py-2.5 pl-10 pr-4 text-xs text-navy focus:border-teal focus:outline-none"
+                className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-white py-2.5 pl-10 pr-4 text-xs text-navy transition focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/15"
               />
             </div>
           </div>
 
           {filteredBlogs.length > 0 ? (
-            <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+            <div
+              key={`${category}-${searchTerm}`}
+              className={cn(
+                'renatus-filter-enter mt-10 grid grid-cols-1 gap-7',
+                filteredBlogs.length === 1
+                  ? 'max-w-md'
+                  : filteredBlogs.length === 2
+                    ? 'md:grid-cols-2'
+                    : 'md:grid-cols-2 lg:grid-cols-3',
+              )}
+            >
               {filteredBlogs.map((article) => (
                 <BlogCard key={article.id} article={article} />
               ))}
             </div>
           ) : (
-            <div className="mt-12 rounded-2xl border border-border-subtle bg-white p-10 text-center">
+            <div className="mt-12 rounded-2xl border border-border-subtle bg-white p-10 text-center editorial-shadow">
               <p className="font-serif text-xl text-navy">No matching articles found.</p>
               <button
                 type="button"
@@ -98,7 +109,7 @@ export default function BlogsPage() {
                   setCategory('All');
                   setSearchTerm('');
                 }}
-                className="mt-4 rounded-lg bg-navy px-4 py-2 text-xs font-medium text-white"
+                className="btn-press mt-4 rounded-lg bg-navy px-4 py-2.5 text-xs font-medium text-white hover:bg-teal"
               >
                 Reset Filters
               </button>

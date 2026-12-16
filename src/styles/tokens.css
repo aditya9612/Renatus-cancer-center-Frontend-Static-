@@ -6,16 +6,25 @@
   --brand-secondary-dark: #116265;
   --brand-accent: #C6A56B;
   --brand-accent-light: #DFC796;
+  --brand-accent-deep: #7D5F2B;
 
   /* Surfaces & Typography */
   --background-main: #F5F8FA;
+  --background-neutral: #E9EFF2;
   --background-soft: #FFFFFF;
-  --text-primary: #102B46;
-  --text-body: #273444;
-  --text-secondary: #525D70;
-  --border-hairline: #E2E8F0;
+  --text-primary: #172B3A;
+  --text-heading: #102B46;
+  --text-secondary: #4F6070;
+  --border-hairline: #D9E2E8;
+  --border-subtle: #E2E9EE;
 
-  /* Motion & Layout Tokens */
-  --animation-duration: 300ms;
+  /* Motion Choreography & Timing Tokens */
+  --motion-micro: 180ms;
+  --motion-standard: 340ms;
+  --motion-reveal: 600ms;
+  --motion-image-reveal: 650ms;
+  --animation-duration: 340ms;
   --animation-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swift: cubic-bezier(0.2, 0, 0, 1);
 }

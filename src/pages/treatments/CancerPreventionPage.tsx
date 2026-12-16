@@ -1,5 +1,6 @@
 import { CalendarCheck, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Reveal } from '@/components/animations/Reveal';
 import { PageHero } from '@/components/common/PageHero';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
 import { SectionHeading } from '@/components/common/SectionHeading';
@@ -30,8 +31,8 @@ export default function CancerPreventionPage() {
       <section className="section-padding bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl editorial-shadow">
+            <Reveal direction="curtain" className="lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl border border-border-subtle editorial-shadow">
                 <ResponsiveImage
                   src={prevention.image}
                   alt={prevention.imageAlt}
@@ -40,19 +41,19 @@ export default function CancerPreventionPage() {
                   priority
                 />
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-6">
+            <Reveal direction="up" delay={80} className="lg:col-span-6">
               <SectionHeading
                 eyebrow="Proactive Care"
                 title="Informed Steps Without Needless Fear"
                 description="Preventive conversations help you understand personal risk factors, age-appropriate screening schedules, and realistic everyday habits that safeguard long-term wellbeing."
               />
 
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-6 space-y-3 border-t border-border-subtle pt-6">
                 {prevention.keyFocusAreas.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm text-ink">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-teal-dark" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -61,30 +62,32 @@ export default function CancerPreventionPage() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   to="/book-appointment?department=Cancer%20Prevention"
-                  className="inline-flex items-center gap-2 rounded-lg bg-navy px-6 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
+                  className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-navy px-6 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-teal"
                 >
                   <CalendarCheck className="h-4 w-4 text-gold" aria-hidden="true" />
                   <span>Book Screening Consultation</span>
                 </Link>
                 <Link
                   to="/blogs"
-                  className="inline-flex items-center gap-2 rounded-lg border border-navy/20 bg-soft-white px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-navy transition hover:border-teal"
+                  className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border-subtle bg-soft-white px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-navy hover:border-teal"
                 >
                   <span>Read Awareness Articles</span>
                 </Link>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="section-padding bg-soft-white">
+      <section className="section-padding bg-soft-neutral/55">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Three Pillars of Prevention"
-            title="Practical Awareness for Individuals & Families"
-            align="center"
-          />
+          <Reveal direction="up">
+            <SectionHeading
+              eyebrow="Three Pillars of Prevention"
+              title="Practical Awareness for Individuals & Families"
+              align="center"
+            />
+          </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
             {[
@@ -100,15 +103,16 @@ export default function CancerPreventionPage() {
                 title: 'Early Symptom Evaluation',
                 body: 'Encouraging prompt outpatient review of persistent lumps, unexplained changes, or family risk questions rather than delaying out of anxiety.',
               },
-            ].map((card) => (
-              <div
-                key={card.title}
-                className="h-full rounded-2xl border border-border-subtle bg-white p-7 editorial-shadow"
-              >
-                <ShieldCheck className="h-7 w-7 text-teal" aria-hidden="true" />
-                <h3 className="mt-4 font-serif text-xl font-semibold text-navy">{card.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted">{card.body}</p>
-              </div>
+            ].map((card, idx) => (
+              <Reveal key={card.title} direction="up" delay={idx * 70}>
+                <div className="h-full rounded-2xl border border-border-subtle bg-white p-7 editorial-shadow transition-all duration-300 hover:border-teal/35 hover:editorial-shadow-hover">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-teal/20 bg-soft-white text-teal-dark">
+                    <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-5 font-serif text-xl font-semibold text-navy">{card.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{card.body}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>

@@ -63,7 +63,7 @@ test.describe('Renatus Cancer Centre — Full Frontend E2E, Responsive & Accessi
     expect(errors).toEqual([]);
   });
 
-  test('homepage has 9 sections, MedicalClinic JSON-LD, no demo notices, and no fake social links', async ({ page }) => {
+  test('homepage has 9 sections, MedicalClinic JSON-LD, interactive timeline/FAQ, and no demo notices', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     const sections = page.locator('main section');
     await expect(sections).toHaveCount(9);
@@ -75,6 +75,20 @@ test.describe('Renatus Cancer Centre — Full Frontend E2E, Responsive & Accessi
     const jsonLd = await page.locator('script[data-renatus-jsonld="true"]').textContent();
     expect(jsonLd).toContain('MedicalClinic');
     expect(jsonLd).toContain('94033 19191');
+
+    // Interactive Patient Journey stage switch
+    const stageThreeBtn = page.getByRole('button', { name: /03\s*Treatment Planning/i }).first();
+    await stageThreeBtn.scrollIntoViewIfNeeded();
+    await stageThreeBtn.click();
+    await expect(page.getByText(/Stage 03 · Treatment Planning/i)).toBeVisible();
+
+    // Interactive FAQ accordion
+    const secondFaq = page.getByRole('button', {
+      name: /What documents and medical reports should I bring/i,
+    });
+    await secondFaq.scrollIntoViewIfNeeded();
+    await secondFaq.click();
+    await expect(secondFaq).toHaveAttribute('aria-expanded', 'true');
   });
 
   test('5 specialties, doctor filtering, Patient Stories sync, and language switcher work', async ({ page }) => {
@@ -140,11 +154,11 @@ test.describe('Renatus Cancer Centre — Full Frontend E2E, Responsive & Accessi
     await expect(page.getByText(/Please Confirm Directly With Reception/i)).toBeVisible();
   });
 
-  test('responsive viewports (320, 375, 768, 1024, 1440) have zero horizontal overflow', async ({ page }) => {
-    const widths = [320, 375, 768, 1024, 1440];
+  test('responsive viewports (320, 375, 768, 1024, 1280, 1440, 1920) have zero horizontal overflow', async ({ page }) => {
+    const widths = [320, 375, 768, 1024, 1280, 1440, 1920];
     for (const width of widths) {
-      await page.setViewportSize({ width, height: 800 });
-      for (const route of ['/', '/experts', '/book-appointment', '/events/cancer-survivors-day-2026']) {
+      await page.setViewportSize({ width, height: 860 });
+      for (const route of ['/', '/experts', '/treatments', '/book-appointment', '/events/cancer-survivors-day-2026']) {
         await page.goto(route, { waitUntil: 'networkidle' });
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth > window.innerWidth,
@@ -154,9 +168,30 @@ test.describe('Renatus Cancer Centre — Full Frontend E2E, Responsive & Accessi
     }
   });
 
+  test('prefers-reduced-motion keeps reveal elements immediately visible', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const hiddenReveals = await page.evaluate(() => {
+      const nodes = Array.from(document.querySelectorAll('.renatus-reveal'));
+      return nodes.filter((el) => getComputedStyle(el).opacity === '0').length;
+    });
+    expect(hiddenReveals).toBe(0);
+  });
+
   test('accessibility audit passes with zero critical or serious WCAG 2A/2AA violations', async ({ page }) => {
     for (const route of ['/', '/about', '/treatments', '/experts', '/book-appointment', '/contact', '/patient-stories', '/blogs', '/events', '/faq']) {
       await page.goto(route, { waitUntil: 'networkidle' });
+      // Ensure scroll-revealed headings/cards are visible across the page before axe checks
+      await page.evaluate(async () => {
+        const step = Math.max(400, window.innerHeight * 0.8);
+        for (let y = 0; y <= document.body.scrollHeight; y += step) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 40));
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForTimeout(700);
+
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa'])
         .exclude('iframe')

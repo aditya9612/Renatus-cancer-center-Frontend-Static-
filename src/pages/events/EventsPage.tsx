@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Reveal } from '@/components/animations/Reveal';
 import { EventCard } from '@/components/cards/EventCard';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { EVENT_CATEGORIES, EVENTS_PAGE_COPY, RENATUS_EVENTS } from '@/data/events';
@@ -22,6 +23,10 @@ export default function EventsPage() {
     return RENATUS_EVENTS.filter((event) => event.category === categoryFilter);
   }, [categoryFilter]);
 
+  const useFeaturedLead = filteredEvents.length === 4 || filteredEvents.length === 1;
+  const leadEvent = useFeaturedLead ? filteredEvents[0] : null;
+  const gridEvents = useFeaturedLead ? filteredEvents.slice(1) : filteredEvents;
+
   return (
     <>
       <section className="relative overflow-hidden border-b border-border-subtle bg-gradient-to-b from-white via-[#F9FBFD] to-soft-white pb-14 pt-28 sm:pb-18 sm:pt-32 lg:pb-20 lg:pt-36">
@@ -29,16 +34,16 @@ export default function EventsPage() {
           <Breadcrumbs items={[{ label: 'Events & Activities' }]} className="mb-6" />
 
           <div className="max-w-3xl">
-            <div className="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-teal">
+            <div className="renatus-hero-enter mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-teal-dark">
               <span className="h-px w-8 bg-gold" aria-hidden="true" />
               <span>{EVENTS_PAGE_COPY.eyebrow}</span>
             </div>
 
-            <h1 className="font-serif text-4xl font-semibold leading-[1.12] tracking-[-0.02em] text-navy sm:text-5xl lg:text-[54px]">
+            <h1 className="renatus-hero-enter-delay-1 font-serif text-4xl font-semibold leading-[1.12] tracking-[-0.02em] text-navy sm:text-5xl lg:text-[54px]">
               {EVENTS_PAGE_COPY.heading}
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg lg:text-[19px]">
+            <p className="renatus-hero-enter-delay-2 mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg lg:text-[19px]">
               {EVENTS_PAGE_COPY.subtitle}
             </p>
           </div>
@@ -66,19 +71,19 @@ export default function EventsPage() {
                     aria-pressed={categoryFilter === category}
                     onClick={() => setCategoryFilter(category)}
                     className={cn(
-                      'inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-all',
+                      'btn-press inline-flex min-h-[38px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium',
                       categoryFilter === category
                         ? 'bg-navy text-white shadow-sm'
-                        : 'border border-border-subtle bg-white text-muted hover:border-teal/40 hover:text-navy',
+                        : 'border border-border-subtle bg-white text-muted hover:border-teal/45 hover:text-navy',
                     )}
                   >
                     <span>{category}</span>
                     <span
                       className={cn(
-                        'rounded-full px-1.5 py-0.5 text-[10px] tabular-nums',
+                        'rounded-md px-1.5 py-0.5 text-[10px] tabular-nums',
                         categoryFilter === category
                           ? 'bg-white/15 text-white'
-                          : 'bg-soft-white text-muted',
+                          : 'bg-soft-neutral text-muted',
                       )}
                     >
                       {count}
@@ -94,19 +99,29 @@ export default function EventsPage() {
             </p>
           </div>
 
-          <div
-            className={cn(
-              'mt-10 grid grid-cols-1 gap-8',
-              filteredEvents.length >= 3
-                ? 'md:grid-cols-2 lg:grid-cols-3'
-                : 'lg:grid-cols-2 lg:gap-10',
+          <div key={categoryFilter} className="renatus-filter-enter mt-10 space-y-8">
+            {leadEvent && (
+              <Reveal direction="up">
+                <EventCard event={leadEvent} featured />
+              </Reveal>
             )}
-          >
-            {filteredEvents.map((event) => (
-              <div key={event.id} className="h-full">
-                <EventCard event={event} />
+
+            {gridEvents.length > 0 && (
+              <div
+                className={cn(
+                  'grid grid-cols-1 gap-8',
+                  gridEvents.length >= 3
+                    ? 'md:grid-cols-2 lg:grid-cols-3'
+                    : 'lg:grid-cols-2 lg:gap-10',
+                )}
+              >
+                {gridEvents.map((event, idx) => (
+                  <Reveal key={event.id} direction="up" delay={idx * 65} className="h-full">
+                    <EventCard event={event} />
+                  </Reveal>
+                ))}
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>

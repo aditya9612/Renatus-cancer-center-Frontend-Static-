@@ -21,7 +21,7 @@ export function EditorialTestimonialVisual({
   const manifest = IMAGE_MANIFEST[item.media.src];
 
   return (
-    <div className="absolute inset-0 h-full w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
+    <div className="renatus-story-swap absolute inset-0 h-full w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
       {!imageError ? (
         <picture className="block h-full w-full">
           {manifest?.avifSrcSet && (
@@ -48,7 +48,7 @@ export function EditorialTestimonialVisual({
             draggable={false}
             onError={() => setImageError(true)}
             className={cn(
-              'h-full w-full select-none object-cover transition-opacity duration-300',
+              'h-full w-full select-none object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]',
               item.media.focalPointClass ??
                 (item.media.kind === 'portrait' ? 'object-top' : 'object-center'),
             )}
@@ -79,7 +79,7 @@ export function EditorialTestimonialVisual({
         <button
           type="button"
           onClick={() => onOpenVideo(item)}
-          className="absolute bottom-5 left-5 inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-[#0A1D31]/80 px-4 py-2.5 text-xs font-medium tracking-wide text-white transition hover:border-gold/65 hover:bg-[#102B46]"
+          className="btn-press absolute bottom-5 left-5 inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-[#0A1D31]/85 px-4 py-2.5 text-xs font-medium tracking-wide text-white hover:border-gold/65 hover:bg-navy"
         >
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold text-navy-deep">
             <Play className="ml-0.5 h-3 w-3 fill-current" aria-hidden="true" />
@@ -117,10 +117,10 @@ export function EditorialTestimonialNarrative({
   return (
     <article
       aria-label={`Patient story ${index + 1} of ${total}: ${displayName}`}
-      className="flex flex-col justify-center"
+      className="renatus-story-swap flex flex-col justify-center"
     >
       <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
-        <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
+        <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
           <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
           <span>{item.storyLabel ?? 'PATIENT STORY'}</span>
         </span>
@@ -130,7 +130,7 @@ export function EditorialTestimonialNarrative({
             <span className="text-white/25" aria-hidden="true">
               /
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#7DD0D3]">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#83D2D5]">
               <span className="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
               <span>{consentedCategory}</span>
             </span>
@@ -142,8 +142,8 @@ export function EditorialTestimonialNarrative({
             <span className="text-white/25" aria-hidden="true">
               /
             </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium tracking-wide text-white/75">
-              <Check className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium tracking-wide text-white/80">
+              <Check className="h-3.5 w-3.5 text-[#7DD0D3]" aria-hidden="true" />
               <span>{item.verifiedLabel ?? 'Verified Feedback'}</span>
             </span>
           </>
@@ -156,22 +156,22 @@ export function EditorialTestimonialNarrative({
 
       <div
         aria-hidden="true"
-        className="my-5 h-[1.5px] w-16 rounded-full bg-gradient-to-r from-gold via-[#E3C78F] to-teal/70 sm:my-6"
+        className="my-5 h-px w-20 bg-gradient-to-r from-gold via-[#E3C78F] to-transparent sm:my-6"
       />
 
       <div className="relative">
         <span
           aria-hidden="true"
-          className="pointer-events-none block select-none font-serif text-4xl leading-[0.65] text-gold/45"
+          className="pointer-events-none block select-none font-serif text-3xl leading-[0.75] text-gold/60"
         >
           “
         </span>
-        <blockquote className="mt-2 font-serif text-[17px] font-normal leading-[1.74] text-white/90 sm:text-[18.5px] lg:text-[19.5px]">
+        <blockquote className="mt-2 font-serif text-[17px] font-normal leading-[1.76] text-white/92 sm:text-[18.5px] lg:text-[19.5px]">
           {item.quote}
         </blockquote>
       </div>
 
-      <footer className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+      <footer className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-5">
         <div>
           <p className="font-serif text-lg font-semibold tracking-wide text-white sm:text-xl">
             {displayName}
@@ -187,7 +187,7 @@ export function EditorialTestimonialNarrative({
           <button
             type="button"
             onClick={() => onOpenVideo(item)}
-            className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/[0.04] px-4 py-2 text-xs font-medium text-gold transition hover:border-gold hover:bg-gold/10 hover:text-white"
+            className="btn-press inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/[0.04] px-4 py-2 text-xs font-medium text-gold hover:border-gold hover:bg-gold/10 hover:text-white"
           >
             <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
             <span>Video Testimonial</span>
@@ -228,14 +228,14 @@ export function TestimonialVideoModal({ item, onClose }: TestimonialVideoModalPr
       aria-label={`Patient story video: ${
         item.isAnonymous ? item.anonymousLabel ?? 'Anonymous Patient' : item.patientName ?? 'Patient'
       }`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#06121F]/90 p-4"
+      className="renatus-backdrop-enter fixed inset-0 z-50 flex items-center justify-center bg-[#06121F]/90 p-4"
       onClick={onClose}
     >
       <div
         ref={dialogRef}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-white/15 bg-[#0D243C] text-white shadow-2xl outline-none"
+        className="renatus-modal-enter relative w-full max-w-3xl overflow-hidden rounded-3xl border border-white/15 bg-[#0D243C] text-white shadow-2xl outline-none"
       >
         <button
           ref={closeButtonRef}

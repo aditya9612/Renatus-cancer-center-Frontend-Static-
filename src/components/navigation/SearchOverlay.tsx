@@ -76,16 +76,16 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
       aria-modal="true"
       aria-label="Search Renatus Cancer Centre"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-start justify-center bg-navy/75 px-4 pt-16 backdrop-blur-sm sm:pt-24"
+      className="renatus-backdrop-enter fixed inset-0 z-50 flex items-start justify-center bg-navy-deep/75 px-4 pt-16 backdrop-blur-xs sm:pt-24"
     >
       <div
         ref={dialogRef}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl outline-none"
+        className="renatus-modal-enter w-full max-w-2xl overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-2xl outline-none"
       >
         <form onSubmit={handleSubmit} className="flex items-center border-b border-border-subtle px-5 py-4">
-          <Search className="h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+          <Search className="h-5 w-5 shrink-0 text-teal-dark" aria-hidden="true" />
           <input
             ref={inputRef}
             type="search"
@@ -108,7 +108,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
             type="button"
             onClick={onClose}
             aria-label="Close search overlay"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-soft-white hover:text-navy"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-soft-white hover:text-navy"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -117,7 +117,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
         <div className="max-h-[65vh] overflow-y-auto p-5">
           {!trimmedQuery ? (
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
                 Quick Topics
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -126,7 +126,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                     key={term}
                     type="button"
                     onClick={() => setQuery(term)}
-                    className="rounded-full border border-border-subtle bg-soft-white px-3.5 py-1.5 text-xs font-medium text-navy transition hover:border-teal hover:text-teal"
+                    className="btn-press rounded-lg border border-border-subtle bg-soft-white px-3.5 py-2 text-xs font-medium text-navy hover:border-teal/50 hover:bg-soft-neutral hover:text-teal-dark"
                   >
                     {term}
                   </button>
@@ -135,7 +135,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
             </div>
           ) : results.length > 0 ? (
             <div className="space-y-2">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
                 Instant Results
               </p>
               {results.map((res) => (
@@ -143,25 +143,28 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                   key={res.id}
                   to={res.to}
                   onClick={onClose}
-                  className="flex items-start justify-between gap-4 rounded-xl border border-transparent p-3 transition hover:border-teal/20 hover:bg-soft-white"
+                  className="group flex items-start justify-between gap-4 rounded-xl border border-transparent p-3 transition hover:border-border-subtle hover:bg-soft-white"
                 >
                   <div>
-                    <span className="inline-block rounded-full bg-teal/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-teal-dark">
+                    <span className="inline-block rounded-md bg-teal/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-teal-dark">
                       {res.category}
                     </span>
-                    <h4 className="mt-1 font-serif text-base font-semibold text-navy">
+                    <h4 className="mt-1 font-serif text-base font-semibold text-navy group-hover:text-teal-dark">
                       {res.title}
                     </h4>
                     <p className="mt-0.5 line-clamp-1 text-xs text-muted">{res.snippet}</p>
                   </div>
-                  <ArrowRight className="mt-2 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                  <ArrowRight
+                    className="mt-2 h-4 w-4 shrink-0 text-teal-dark transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </Link>
               ))}
               <div className="pt-2">
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal hover:text-navy"
+                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal-dark hover:text-navy"
                 >
                   <span>View all results for “{query}”</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

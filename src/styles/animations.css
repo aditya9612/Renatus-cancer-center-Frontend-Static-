@@ -1,4 +1,5 @@
-/* Subtle, non-distracting motion transitions for interactive UI elements */
+/* Renatus Cancer Centre — Editorial Motion System (Compositor-Only, Reduced-Motion Safe) */
+
 @keyframes renatusFadeIn {
   from {
     opacity: 0;
@@ -6,4 +7,205 @@
   to {
     opacity: 1;
   }
+}
+
+@keyframes renatusFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes renatusHeroVisualReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes renatusDropdownIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes renatusDrawerIn {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes renatusModalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes renatusRouteIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes renatusFilterSwitch {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes renatusStorySwap {
+  from {
+    opacity: 0;
+    transform: translate3d(10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Entrance utilities */
+.renatus-hero-enter {
+  animation: renatusFadeUp var(--motion-reveal) var(--ease-editorial) both;
+}
+
+.renatus-hero-enter-delay-1 {
+  animation: renatusFadeUp var(--motion-reveal) var(--ease-editorial) 90ms both;
+}
+
+.renatus-hero-enter-delay-2 {
+  animation: renatusFadeUp var(--motion-reveal) var(--ease-editorial) 180ms both;
+}
+
+.renatus-hero-enter-delay-3 {
+  animation: renatusFadeUp var(--motion-reveal) var(--ease-editorial) 260ms both;
+}
+
+.renatus-hero-visual-enter {
+  animation: renatusHeroVisualReveal 680ms var(--ease-editorial) 120ms both;
+}
+
+.renatus-dropdown-enter {
+  animation: renatusDropdownIn 240ms var(--ease-editorial) both;
+}
+
+.renatus-drawer-enter {
+  animation: renatusDrawerIn 300ms var(--ease-editorial) both;
+}
+
+.renatus-modal-enter {
+  animation: renatusModalIn 280ms var(--ease-editorial) both;
+}
+
+.renatus-backdrop-enter {
+  animation: renatusFadeIn 240ms ease-out both;
+}
+
+.renatus-route-enter {
+  animation: renatusRouteIn 280ms var(--ease-editorial) both;
+}
+
+.renatus-filter-enter {
+  animation: renatusFilterSwitch 260ms var(--ease-editorial) both;
+}
+
+.renatus-story-swap {
+  animation: renatusStorySwap 360ms var(--ease-editorial) both;
+}
+
+/* Scroll-triggered Reveal primitives */
+.renatus-reveal {
+  opacity: 0;
+  transition:
+    opacity var(--motion-reveal) var(--ease-editorial),
+    transform var(--motion-reveal) var(--ease-editorial),
+    clip-path var(--motion-image-reveal) var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.renatus-reveal[data-direction='up'] {
+  transform: translate3d(0, 18px, 0);
+}
+
+.renatus-reveal[data-direction='down'] {
+  transform: translate3d(0, -16px, 0);
+}
+
+.renatus-reveal[data-direction='left'] {
+  transform: translate3d(18px, 0, 0);
+}
+
+.renatus-reveal[data-direction='right'] {
+  transform: translate3d(-18px, 0, 0);
+}
+
+.renatus-reveal[data-direction='scale'] {
+  transform: scale(0.975);
+}
+
+.renatus-reveal[data-direction='curtain'] {
+  opacity: 0.92;
+  transform: scale(1.03);
+  clip-path: inset(0 0 8% 0);
+}
+
+.renatus-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0);
+  will-change: auto;
+}
+
+/* Smooth CSS Grid Accordion (Zero JS height measurements) */
+.renatus-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 320ms var(--ease-editorial),
+    opacity 260ms ease;
+}
+
+.renatus-accordion-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.renatus-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
 }

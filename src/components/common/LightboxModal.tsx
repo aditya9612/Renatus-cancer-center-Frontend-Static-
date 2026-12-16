@@ -149,14 +149,14 @@ export function LightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label={current.title}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy-deep/90 p-3 sm:p-6 lg:p-8"
+      className="renatus-backdrop-enter fixed inset-0 z-50 flex items-center justify-center bg-navy-deep/90 p-3 sm:p-6 lg:p-8"
       onClick={onClose}
     >
       <div
         ref={dialogRef}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl outline-none"
+        className="renatus-modal-enter relative flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl outline-none"
       >
         <div className="absolute right-3 top-3 z-20 flex items-center gap-2 sm:right-4 sm:top-4">
           <button

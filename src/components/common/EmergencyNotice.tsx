@@ -12,7 +12,7 @@ export function EmergencyNotice({ compact = false, className }: EmergencyNoticeP
     <aside
       aria-label="Urgent and emergency medical care guidance"
       className={cn(
-        'rounded-2xl border border-amber-300/80 bg-amber-50/90 text-navy',
+        'rounded-2xl border border-amber-300/85 border-l-4 border-l-amber-600 bg-amber-50/90 text-navy',
         compact ? 'p-4 text-xs' : 'p-5 text-xs sm:p-6 sm:text-sm',
         className,
       )}
@@ -39,10 +39,10 @@ export function EmergencyNotice({ compact = false, className }: EmergencyNoticeP
               ))}
             </ul>
           )}
-          <div className="mt-3 flex flex-wrap items-center gap-3">
+          <div className="mt-3.5 flex flex-wrap items-center gap-3">
             <a
               href={HOSPITAL_INFO.phoneHref}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-teal"
+              className="btn-press inline-flex items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal"
             >
               <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
               <span>Call Reception: {HOSPITAL_INFO.phoneDisplay}</span>

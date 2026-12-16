@@ -1,4 +1,4 @@
-/* Hero Sanctuary Layered Photo Showcase (Static, Light-Weight, Non-Looping) */
+/* Editorial Photography & Layered Stage Styling (Static, Light-Weight, Non-Looping) */
 .renatus-assembly-stage {
   position: relative;
   width: 100%;
@@ -17,36 +17,50 @@
 
 .renatus-assembly-layer {
   position: absolute;
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
-  border: 1.5px solid rgba(255, 255, 255, 0.32);
-  box-shadow: 0 22px 44px rgba(7, 20, 34, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 24px 48px -12px rgba(7, 20, 34, 0.45);
   background: var(--brand-primary);
-  opacity: 1;
+  transition: transform 380ms var(--ease-editorial), border-color 300ms ease, box-shadow 380ms ease;
+}
+
+.renatus-assembly-stage:hover .renatus-assembly-primary {
+  transform: translate3d(0, -2px, 0);
+}
+
+.renatus-assembly-stage:hover .renatus-assembly-secondary {
+  transform: translate3d(-3px, -4px, 0);
+  border-color: rgba(198, 165, 107, 0.75);
+}
+
+.renatus-assembly-stage:hover .renatus-assembly-tertiary {
+  transform: translate3d(2px, -3px, 0);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .renatus-assembly-primary {
   left: 0;
   top: 0;
   width: 78%;
-  height: 82%;
+  height: 85%;
   z-index: 1;
 }
 
 .renatus-assembly-secondary {
   right: 8%;
-  bottom: 4%;
+  bottom: 0;
   width: 44%;
-  height: 54%;
+  height: 50%;
   z-index: 2;
   border-color: rgba(198, 165, 107, 0.55);
 }
 
 .renatus-assembly-tertiary {
   right: 0;
-  top: 8%;
-  width: 32%;
+  top: 6%;
+  width: 36%;
   height: 44%;
   z-index: 3;
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: rgba(255, 255, 255, 0.4);
 }

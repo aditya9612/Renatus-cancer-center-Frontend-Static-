@@ -1,5 +1,6 @@
 import { ArrowRight, CheckCircle2, Compass, HeartHandshake, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Reveal } from '@/components/animations/Reveal';
 import { PageHero } from '@/components/common/PageHero';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
 import { SectionHeading } from '@/components/common/SectionHeading';
@@ -27,8 +28,8 @@ export default function AboutPage() {
       <section className="section-padding bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl editorial-shadow">
+            <Reveal direction="curtain" className="lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl border border-border-subtle editorial-shadow">
                 <ResponsiveImage
                   src="/images/facility-reception.jpg"
                   alt="Renatus Cancer Centre reception atrium in warm natural daylight"
@@ -37,19 +38,19 @@ export default function AboutPage() {
                   priority
                 />
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-6">
+            <Reveal direction="up" delay={80} className="lg:col-span-6">
               <SectionHeading
                 eyebrow="Our Philosophy"
                 title="Medical Rigour Without Losing Human Warmth"
                 description={ABOUT_CONTENT.approach}
               />
 
-              <ul className="mt-7 space-y-3">
+              <ul className="mt-7 space-y-3 border-t border-border-subtle pt-6">
                 {ABOUT_CONTENT.whyChoosePoints.map((point) => (
                   <li key={point} className="flex items-start gap-3 text-sm text-ink">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-teal-dark" aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -58,30 +59,35 @@ export default function AboutPage() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   to="/mission-and-vision"
-                  className="inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
+                  className="btn-press group inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-navy px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-teal"
                 >
                   <span>Read Mission &amp; Vision</span>
-                  <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 text-gold transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </Link>
                 <Link
                   to="/facilities"
-                  className="inline-flex items-center gap-2 rounded-lg border border-navy/20 bg-soft-white px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-navy transition hover:border-teal"
+                  className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border-subtle bg-soft-white px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-navy hover:border-teal"
                 >
                   <span>View Facilities</span>
                 </Link>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="section-padding bg-soft-white">
+      <section className="section-padding bg-soft-neutral/55">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Three Core Commitments"
-            title="How We Support Patients & Families"
-            align="center"
-          />
+          <Reveal direction="up">
+            <SectionHeading
+              eyebrow="Three Core Commitments"
+              title="How We Support Patients & Families"
+              align="center"
+            />
+          </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
             {[
@@ -100,17 +106,16 @@ export default function AboutPage() {
                 title: 'Integrated Supportive Care',
                 body: 'Nutrition, mental health counselling, and oncology physiotherapy are accessible right alongside medical therapy.',
               },
-            ].map((card) => (
-              <div
-                key={card.title}
-                className="h-full rounded-2xl border border-border-subtle bg-white p-7 editorial-shadow"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal/10 text-teal">
-                  <card.icon className="h-6 w-6" aria-hidden="true" />
+            ].map((card, idx) => (
+              <Reveal key={card.title} direction="up" delay={idx * 70}>
+                <div className="h-full rounded-2xl border border-border-subtle bg-white p-7 editorial-shadow transition-all duration-300 hover:border-teal/35 hover:editorial-shadow-hover">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-teal/20 bg-soft-white text-teal-dark">
+                    <card.icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-5 font-serif text-xl font-semibold text-navy">{card.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{card.body}</p>
                 </div>
-                <h3 className="mt-5 font-serif text-xl font-semibold text-navy">{card.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted">{card.body}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

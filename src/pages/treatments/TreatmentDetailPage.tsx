@@ -1,5 +1,6 @@
 import { ArrowRight, CalendarCheck, CheckCircle2, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Reveal } from '@/components/animations/Reveal';
 import { DoctorCard } from '@/components/cards/DoctorCard';
 import { DepartmentCareCard } from '@/components/common/DepartmentCareCard';
 import { PageHero } from '@/components/common/PageHero';
@@ -9,6 +10,7 @@ import { VERIFIED_DOCTORS } from '@/data/doctors';
 import { TREATMENT_BY_ID, TREATMENTS } from '@/data/treatments';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { AppointmentCtaSection } from '@/pages/home/AppointmentCtaSection';
+import { cn } from '@/utils/cn';
 
 interface TreatmentDetailPageProps {
   treatmentId: 'medical-oncology' | 'breast-cancer' | 'breast-surgery';
@@ -44,6 +46,7 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
       : ([] as const);
 
   const otherTreatments = TREATMENTS.filter((item) => item.id !== treatment.id).slice(0, 3);
+  const totalPathwaysCount = relatedDoctors.length + relatedDepartmentFallback.length;
 
   return (
     <>
@@ -60,19 +63,20 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
       <section className="section-padding bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl editorial-shadow">
+            <Reveal direction="curtain" className="lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl border border-border-subtle editorial-shadow">
                 <ResponsiveImage
                   src={treatment.image}
                   alt={treatment.imageAlt}
                   sizes="(min-width: 1024px) 580px, 95vw"
                   aspectClassName="aspect-[4/3]"
+                  imgClassName={treatment.id === 'breast-cancer' ? 'object-[50%_20%]' : 'object-center'}
                   priority
                 />
               </div>
 
               <div className="mt-6 rounded-2xl border border-border-subtle bg-soft-white p-6">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal-dark">
                   <Users className="h-4 w-4" aria-hidden="true" />
                   <span>Coordinated Care Roles</span>
                 </div>
@@ -80,16 +84,16 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
                   {treatment.careTeamRoles.map((role) => (
                     <span
                       key={role}
-                      className="rounded-full border border-navy/15 bg-white px-3.5 py-1.5 text-xs font-medium text-navy"
+                      className="rounded-lg border border-border-subtle bg-white px-3.5 py-1.5 text-xs font-medium text-navy"
                     >
                       {role}
                     </span>
                   ))}
                 </div>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="space-y-8 lg:col-span-6">
+            <Reveal direction="up" delay={80} className="space-y-8 lg:col-span-6">
               <div>
                 <SectionHeading
                   eyebrow="Clinical Overview"
@@ -103,7 +107,7 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
                 <ul className="mt-4 space-y-3">
                   {treatment.keyFocusAreas.map((point) => (
                     <li key={point} className="flex items-start gap-3 text-sm text-ink">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -127,24 +131,24 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
               <div className="flex flex-wrap gap-3">
                 <Link
                   to={`/book-appointment?department=${encodeURIComponent(treatment.title)}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-navy px-6 py-3.5 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-teal"
+                  className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-navy px-6 py-3.5 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-teal"
                 >
                   <CalendarCheck className="h-4 w-4 text-gold" aria-hidden="true" />
                   <span>Book {treatment.title} Consultation</span>
                 </Link>
                 <Link
                   to="/treatments/nutrition-and-supportive-care"
-                  className="inline-flex items-center gap-2 rounded-lg border border-navy/20 bg-soft-white px-5 py-3.5 text-xs font-medium uppercase tracking-[0.12em] text-navy transition hover:border-teal"
+                  className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border-subtle bg-soft-white px-5 py-3.5 text-xs font-medium uppercase tracking-[0.12em] text-navy hover:border-teal"
                 >
                   <span>Explore Supportive Care</span>
                 </Link>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="section-padding bg-soft-white">
+      <section className="section-padding bg-soft-neutral/55">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h2 className="font-serif text-3xl font-semibold text-navy">
@@ -152,14 +156,26 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
             </h2>
             <Link
               to="/experts"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal hover:text-navy"
+              className="group inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal-dark hover:text-navy"
             >
               <span>View All Experts</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={cn(
+              'mt-10 grid grid-cols-1 gap-7',
+              totalPathwaysCount === 1
+                ? 'max-w-md'
+                : totalPathwaysCount === 2
+                  ? 'md:grid-cols-2 lg:max-w-4xl'
+                  : 'md:grid-cols-2 lg:grid-cols-3',
+            )}
+          >
             {relatedDoctors.map((doc) => (
               <DoctorCard key={doc.id} doctor={doc} />
             ))}
@@ -177,12 +193,12 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
                 <Link
                   key={other.id}
                   to={other.route}
-                  className="group rounded-xl border border-border-subtle bg-white p-5 transition hover:border-teal/40"
+                  className="group rounded-xl border border-border-subtle bg-white p-5 transition hover:border-teal/45 hover:editorial-shadow"
                 >
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-teal">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-teal-dark">
                     {other.categoryGroup}
                   </span>
-                  <h4 className="mt-1 font-serif text-lg font-semibold text-navy group-hover:text-teal">
+                  <h4 className="mt-1 font-serif text-lg font-semibold text-navy group-hover:text-teal-dark">
                     {other.title}
                   </h4>
                   <p className="mt-1 line-clamp-2 text-xs text-muted">{other.shortDescription}</p>

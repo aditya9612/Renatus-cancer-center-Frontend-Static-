@@ -37,7 +37,7 @@ export function MainLayout() {
     <div className="flex min-h-screen flex-col bg-soft-white text-ink">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
       >
         Skip to main content
       </a>
@@ -66,12 +66,14 @@ export function MainLayout() {
             aria-live="polite"
             className="pointer-events-none fixed inset-x-0 top-22 z-30 flex justify-center px-4"
           >
-            <div className="pointer-events-auto rounded-full border border-gold/40 bg-navy/95 px-4 py-1.5 text-center text-[11px] text-white shadow-md">
+            <div className="renatus-dropdown-enter pointer-events-auto rounded-full border border-gold/45 bg-navy-deep/95 px-4 py-1.5 text-center text-[11px] font-medium text-white shadow-md">
               {notice}
             </div>
           </div>
         )}
-        <Outlet />
+        <div key={location.pathname} className="renatus-route-enter">
+          <Outlet />
+        </div>
       </main>
 
       <Footer />

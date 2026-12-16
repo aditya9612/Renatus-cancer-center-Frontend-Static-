@@ -54,13 +54,13 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
       <div
         onClick={onClose}
         aria-hidden="true"
-        className="fixed inset-0 bg-navy/60 backdrop-blur-sm"
+        className="renatus-backdrop-enter fixed inset-0 bg-navy-deep/60 backdrop-blur-xs"
       />
 
       <aside
         ref={drawerRef}
         tabIndex={-1}
-        className="fixed inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white shadow-2xl outline-none"
+        className="renatus-drawer-enter fixed inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white shadow-2xl outline-none"
       >
         <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-5 py-4">
           <RenatusLogo surface="light" />
@@ -69,7 +69,7 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
             type="button"
             onClick={onClose}
             aria-label="Close mobile menu"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle text-navy transition hover:bg-soft-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-subtle text-navy transition hover:bg-soft-white"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -82,9 +82,9 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
               onClose();
               onOpenSearch();
             }}
-            className="mb-4 flex w-full items-center gap-2.5 rounded-xl border border-border-subtle bg-soft-white px-4 py-3 text-left text-sm text-muted transition hover:border-teal/40 hover:text-navy"
+            className="mb-4 flex min-h-[44px] w-full items-center gap-2.5 rounded-xl border border-border-subtle bg-soft-white px-4 py-3 text-left text-sm text-muted transition hover:border-teal/40 hover:text-navy"
           >
-            <Search className="h-4 w-4 text-teal" aria-hidden="true" />
+            <Search className="h-4 w-4 text-teal-dark" aria-hidden="true" />
             <span>Search treatments, specialists, blogs...</span>
           </button>
 
@@ -98,11 +98,11 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
                   key === 'treatments' ? TREATMENTS_MEGA_MENU : EXPERTS_MEGA_MENU;
 
                 return (
-                  <div key={item.to} className="rounded-xl border border-transparent">
+                  <div key={item.to} className="rounded-xl">
                     <div className="flex items-center justify-between">
                       <Link
                         to={item.to}
-                        className="flex-1 rounded-lg px-3 py-2.5 text-sm font-medium text-navy hover:bg-soft-white"
+                        className="flex min-h-[44px] flex-1 items-center rounded-lg px-3 py-2.5 text-sm font-medium text-navy hover:bg-soft-white"
                       >
                         {label}
                       </Link>
@@ -113,31 +113,38 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
                         onClick={() =>
                           setExpandedGroup((prev) => (prev === key ? null : key))
                         }
-                        className="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-soft-white hover:text-navy"
+                        className="flex h-10 w-10 items-center justify-center rounded-lg text-muted hover:bg-soft-white hover:text-navy"
                       >
                         <ChevronDown
                           className={cn(
-                            'h-4 w-4 transition-transform',
-                            isOpenGroup && 'rotate-180',
+                            'h-4 w-4 transition-transform duration-200',
+                            isOpenGroup && 'rotate-180 text-teal-dark',
                           )}
                           aria-hidden="true"
                         />
                       </button>
                     </div>
 
-                    {isOpenGroup && (
-                      <div className="ml-3 mt-1 space-y-1 border-l-2 border-teal/30 pl-3">
-                        {subItems.map((sub) => (
-                          <Link
-                            key={sub.label}
-                            to={sub.to}
-                            className="block rounded-lg px-3 py-2 text-xs font-medium text-muted hover:bg-soft-white hover:text-navy"
-                          >
-                            {sub.label}
-                          </Link>
-                        ))}
+                    <div
+                      className="renatus-accordion-panel"
+                      data-open={isOpenGroup ? 'true' : 'false'}
+                      aria-hidden={!isOpenGroup}
+                    >
+                      <div className="renatus-accordion-inner">
+                        <div className="ml-3 mt-1 space-y-1 border-l border-teal/35 pb-1 pl-3">
+                          {subItems.map((sub) => (
+                            <Link
+                              key={sub.label}
+                              to={sub.to}
+                              tabIndex={isOpenGroup ? 0 : -1}
+                              className="block rounded-lg px-3 py-2 text-xs font-medium text-muted hover:bg-soft-white hover:text-navy"
+                            >
+                              {sub.label}
+                            </Link>
+                          ))}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               }
@@ -149,7 +156,7 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
                   end={item.to === '/'}
                   className={({ isActive }) =>
                     cn(
-                      'block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                      'flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
                       isActive
                         ? 'bg-teal/10 text-teal-dark'
                         : 'text-navy hover:bg-soft-white',
@@ -164,7 +171,7 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
 
           <div className="mt-6 rounded-xl border border-border-subtle bg-soft-white p-3.5">
             <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-navy">
-              <Globe className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+              <Globe className="h-3.5 w-3.5 text-teal-dark" aria-hidden="true" />
               <span>Language</span>
             </div>
             <div className="grid grid-cols-3 gap-1.5">
@@ -175,10 +182,10 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
                   aria-pressed={language === code}
                   onClick={() => setLanguage(code)}
                   className={cn(
-                    'rounded-lg px-2 py-2 text-xs font-medium transition',
+                    'min-h-[38px] rounded-lg px-2 py-2 text-xs font-medium transition',
                     language === code
                       ? 'bg-navy text-white'
-                      : 'bg-white text-ink hover:bg-navy/5',
+                      : 'bg-white text-ink hover:bg-soft-neutral',
                   )}
                 >
                   {LANGUAGE_PACKS[code].nativeName}
@@ -191,15 +198,15 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
         <div className="space-y-2.5 border-t border-border-subtle bg-soft-white p-5">
           <Link
             to="/book-appointment"
-            className="flex w-full items-center justify-center rounded-lg bg-navy px-4 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-navy-deep"
+            className="btn-press flex min-h-[44px] w-full items-center justify-center rounded-lg bg-navy px-4 py-3 text-sm font-medium text-white shadow-sm hover:bg-navy-deep"
           >
             {t('cta.book', 'Book Appointment')}
           </Link>
           <a
             href={HOSPITAL_INFO.phoneHref}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-navy/15 bg-white px-4 py-2.5 text-xs font-medium text-navy"
+            className="btn-press flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-xs font-medium text-navy hover:border-teal/40"
           >
-            <Phone className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+            <Phone className="h-3.5 w-3.5 text-teal-dark" aria-hidden="true" />
             <span>Call Reception: {HOSPITAL_INFO.phoneDisplay}</span>
           </a>
         </div>

@@ -210,12 +210,12 @@ export default function EventDetailPage() {
               )}
             </div>
 
-            <h1 className="font-serif text-3xl font-semibold leading-[1.15] tracking-[-0.02em] text-navy sm:text-4xl lg:text-5xl">
+            <h1 className="renatus-hero-enter-delay-1 font-serif text-3xl font-semibold leading-[1.15] tracking-[-0.02em] text-navy sm:text-4xl lg:text-5xl">
               {event.title}
             </h1>
 
             {event.subtitle && (
-              <p className="mt-3 text-base font-medium text-teal sm:text-lg">{event.subtitle}</p>
+              <p className="renatus-hero-enter-delay-2 mt-3 text-base font-medium text-teal-dark sm:text-lg">{event.subtitle}</p>
             )}
           </div>
         </div>

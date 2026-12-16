@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Reveal } from '@/components/animations/Reveal';
 import { DoctorCard } from '@/components/cards/DoctorCard';
 import { DepartmentCareCard } from '@/components/common/DepartmentCareCard';
 import { SectionHeading } from '@/components/common/SectionHeading';
@@ -30,28 +31,31 @@ export function ExpertsSection() {
   }, [selectedSpecialty, filteredDoctors.length]);
 
   return (
-    <section aria-labelledby="home-experts-heading" className="section-padding bg-soft-white">
+    <section aria-labelledby="home-experts-heading" className="section-padding bg-soft-neutral/55">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeading
-            headingId="home-experts-heading"
-            eyebrow="Our Medical Experts"
-            title="Collaborative Oncology & Supportive Care Team"
-            description="Consult with our verified specialists or explore department-level consultation scheduling across Medical Oncology, Breast Surgery, Psychology, Nutrition, and Physiotherapy."
-          />
+        <Reveal direction="up">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              headingId="home-experts-heading"
+              eyebrow="Our Medical Experts"
+              title="Collaborative Oncology & Supportive Care Team"
+              description="Consult with our verified specialists or explore department-level consultation scheduling across Medical Oncology, Breast Surgery, Psychology, Nutrition, and Physiotherapy."
+            />
 
-          <Link
-            to="/experts"
-            className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal hover:text-navy"
-          >
-            <span>View Full Directory</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
+            <Link
+              to="/experts"
+              className="group inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal-dark hover:text-navy"
+            >
+              <span>View Full Directory</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </Reveal>
 
-        <div
-          className="mt-8 flex flex-wrap items-center justify-between gap-4"
-        >
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-6">
           <div
             className="flex flex-wrap gap-2"
             role="group"
@@ -64,10 +68,10 @@ export function ExpertsSection() {
                 aria-pressed={selectedSpecialty === spec}
                 onClick={() => setSelectedSpecialty(spec)}
                 className={cn(
-                  'rounded-full px-4 py-2 text-xs font-medium transition-all',
+                  'btn-press min-h-[38px] rounded-lg px-4 py-2 text-xs font-medium',
                   selectedSpecialty === spec
                     ? 'bg-navy text-white shadow-sm'
-                    : 'border border-border-subtle bg-white text-muted hover:border-teal/40 hover:text-navy',
+                    : 'border border-border-subtle bg-white text-muted hover:border-teal/45 hover:text-navy',
                 )}
               >
                 {spec}
@@ -82,14 +86,52 @@ export function ExpertsSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {filteredDoctors.map((doctor) => (
-            <DoctorCard key={doctor.id} doctor={doctor} />
-          ))}
+        <div key={selectedSpecialty} className="renatus-filter-enter mt-10 space-y-10">
+          {/* Verified Individual Specialist Portraits */}
+          {filteredDoctors.length > 0 && (
+            <div
+              className={cn(
+                'grid grid-cols-1 gap-7',
+                filteredDoctors.length === 1
+                  ? 'max-w-md'
+                  : filteredDoctors.length === 2
+                    ? 'md:grid-cols-2 lg:mx-auto lg:max-w-4xl'
+                    : 'md:grid-cols-2 lg:grid-cols-3',
+              )}
+            >
+              {filteredDoctors.map((doctor) => (
+                <DoctorCard key={doctor.id} doctor={doctor} />
+              ))}
+            </div>
+          )}
 
-          {specialtiesWithoutIndividualProfiles.map((spec) => (
-            <DepartmentCareCard key={spec} specialty={spec} />
-          ))}
+          {/* Balanced Department Coordination Cards */}
+          {specialtiesWithoutIndividualProfiles.length > 0 && (
+            <div>
+              {filteredDoctors.length > 0 && (
+                <div className="mb-5 flex items-center gap-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy">
+                    Coordinated Department Consultations
+                  </span>
+                  <span className="h-px flex-1 bg-border-subtle" aria-hidden="true" />
+                </div>
+              )}
+              <div
+                className={cn(
+                  'grid grid-cols-1 gap-6',
+                  specialtiesWithoutIndividualProfiles.length === 1
+                    ? 'max-w-xl'
+                    : specialtiesWithoutIndividualProfiles.length === 2
+                      ? 'md:grid-cols-2'
+                      : 'md:grid-cols-2 lg:grid-cols-3',
+                )}
+              >
+                {specialtiesWithoutIndividualProfiles.map((spec) => (
+                  <DepartmentCareCard key={spec} specialty={spec} />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

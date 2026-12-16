@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Reveal } from '@/components/animations/Reveal';
 import { ServiceCard } from '@/components/cards/ServiceCard';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { HOSPITAL_SERVICES } from '@/data/services';
@@ -39,11 +40,14 @@ function matchesFilter(serviceId: string, filter: ShowcaseFilter): boolean {
 }
 
 /**
- * Merged Treatments & Clinical Services section:
- * Connects the 7 confirmed patient pathways directly with Renatus's clinical service suites.
+ * Treatments & Clinical Services discovery experience:
+ * Balanced 3+4 layout for the 7 confirmed treatment pathways paired with filterable clinical services.
  */
 export function TreatmentsShowcaseSection() {
   const [selectedFilter, setSelectedFilter] = useState<ShowcaseFilter>('All');
+
+  const coreAndSurgicalPathways = useMemo(() => TREATMENTS.slice(0, 3), []);
+  const preventionAndSupportivePathways = useMemo(() => TREATMENTS.slice(3, 7), []);
 
   const visibleServices = useMemo(
     () => HOSPITAL_SERVICES.filter((service) => matchesFilter(service.id, selectedFilter)),
@@ -57,56 +61,104 @@ export function TreatmentsShowcaseSection() {
       className="section-padding scroll-mt-20 border-t border-border-subtle bg-white"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeading
-            headingId="treatments-services-heading"
-            eyebrow="Treatments & Clinical Services"
-            title="Integrated Oncology & Supportive Care"
-            description="Explore our confirmed treatment pathways alongside the dedicated clinical, daycare, diagnostic, surgical, and rehabilitation services supporting every patient."
-          />
+        <Reveal direction="up">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              headingId="treatments-services-heading"
+              eyebrow="Treatments & Clinical Services"
+              title="Integrated Oncology & Supportive Care"
+              description="Explore our confirmed treatment pathways alongside the dedicated clinical, daycare, diagnostic, surgical, and rehabilitation services supporting every patient."
+            />
 
-          <Link
-            to="/treatments"
-            className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal transition hover:text-navy"
-          >
-            <span>Explore All Care Pathways</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        {/* 7 Confirmed Treatment Pathways Directory Strip */}
-        <div
-          aria-label="Confirmed clinical and supportive care pathways"
-          className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {TREATMENTS.map((treatment) => (
             <Link
-              key={treatment.id}
-              to={treatment.route}
-              className="group flex flex-col justify-between rounded-xl border border-border-subtle bg-soft-white p-4 transition hover:border-teal/40 hover:bg-white hover:shadow-sm"
+              to="/treatments"
+              className="group inline-flex shrink-0 items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal-dark transition hover:text-navy"
             >
-              <div>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-teal">
-                  {treatment.categoryGroup}
-                </span>
-                <h3 className="mt-1 font-serif text-lg font-semibold text-navy group-hover:text-teal">
-                  {treatment.title}
-                </h3>
-                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
-                  {treatment.shortDescription}
-                </p>
-              </div>
-              <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-navy group-hover:text-teal">
-                <span>View Pathway</span>
-                <ArrowRight className="h-3 w-3" aria-hidden="true" />
-              </span>
+              <span>Explore All Care Pathways</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
-          ))}
+          </div>
+        </Reveal>
+
+        {/* 7 Confirmed Treatment Pathways — Balanced 3 + 4 Architectural Layout */}
+        <div aria-label="Confirmed clinical and supportive care pathways" className="mt-10 space-y-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {coreAndSurgicalPathways.map((treatment, idx) => (
+              <Reveal key={treatment.id} direction="up" delay={idx * 60}>
+                <Link
+                  to={treatment.route}
+                  className="group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-white p-5 transition-all duration-200 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
+                        {treatment.categoryGroup}
+                      </span>
+                      <span className="text-[11px] font-medium tabular-nums text-gold-deep">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-serif text-xl font-semibold text-navy transition-colors group-hover:text-teal-dark">
+                      {treatment.title}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
+                      {treatment.shortDescription}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy transition-colors group-hover:text-teal-dark">
+                    <span>View Pathway</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {preventionAndSupportivePathways.map((treatment, idx) => (
+              <Reveal key={treatment.id} direction="up" delay={(idx + 1) * 55}>
+                <Link
+                  to={treatment.route}
+                  className="group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-neutral/45 p-4.5 transition-all duration-200 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
+                        {treatment.categoryGroup}
+                      </span>
+                      <span className="text-[11px] font-medium tabular-nums text-gold-deep">
+                        0{idx + 4}
+                      </span>
+                    </div>
+                    <h3 className="mt-1.5 font-serif text-lg font-semibold text-navy transition-colors group-hover:text-teal-dark">
+                      {treatment.title}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
+                      {treatment.shortDescription}
+                    </p>
+                  </div>
+                  <span className="mt-3.5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-navy transition-colors group-hover:text-teal-dark">
+                    <span>View Pathway</span>
+                    <ArrowRight
+                      className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </div>
 
         {/* Service Category Filter Buttons */}
         <div
-          className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-8"
+          className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-9"
           aria-label="Clinical service category filters"
         >
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter clinical services">
@@ -117,10 +169,10 @@ export function TreatmentsShowcaseSection() {
                 aria-pressed={selectedFilter === option}
                 onClick={() => setSelectedFilter(option)}
                 className={cn(
-                  'rounded-full px-4 py-2 text-xs font-medium transition-all',
+                  'btn-press min-h-[38px] rounded-lg px-4 py-2 text-xs font-medium',
                   selectedFilter === option
                     ? 'bg-navy text-white shadow-sm'
-                    : 'border border-border-subtle bg-soft-white text-muted hover:border-teal/40 hover:text-navy',
+                    : 'border border-border-subtle bg-soft-white text-muted hover:border-teal/45 hover:bg-soft-neutral/60 hover:text-navy',
                 )}
               >
                 {option}
@@ -134,7 +186,10 @@ export function TreatmentsShowcaseSection() {
         </div>
 
         {/* Clinical & Image-Led Service Showcase */}
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+        <div
+          key={selectedFilter}
+          className="renatus-filter-enter mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8"
+        >
           {visibleServices.map((service) => (
             <ServiceCard key={service.id} service={service} />
           ))}

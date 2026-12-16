@@ -17,6 +17,7 @@ import { HOSPITAL_INFO, OPD_SCHEDULE_POLICY } from '@/data/hospital';
 import { DEPARTMENT_BOOKING_CONFIGS, normalizeBookingDepartment } from '@/data/specialties';
 import { submitAppointmentRequest } from '@/services/api/appointment.service';
 import type { AppointmentSubmissionResponse } from '@/services/api/types';
+import { cn } from '@/utils/cn';
 import {
   appointmentFormSchema,
   getMaxBookingIsoDate,
@@ -130,13 +131,13 @@ export function AppointmentForm({
     return (
       <div
         role="status"
-        className="rounded-2xl border border-teal/30 bg-white p-7 shadow-sm sm:p-9"
+        className="renatus-filter-enter rounded-2xl border border-teal/35 bg-white p-7 editorial-shadow sm:p-9"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div
             className={
               isSubmittedOnline
-                ? 'inline-flex h-12 w-12 items-center justify-center rounded-full bg-teal/10 text-teal'
+                ? 'inline-flex h-12 w-12 items-center justify-center rounded-full bg-teal/10 text-teal-dark'
                 : 'inline-flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/15 text-amber-800'
             }
           >
@@ -175,7 +176,7 @@ export function AppointmentForm({
           {submissionResult.statusMessage}
         </p>
 
-        <dl className="mt-6 grid grid-cols-1 gap-3 rounded-xl bg-soft-white p-5 text-xs sm:grid-cols-2">
+        <dl className="mt-6 grid grid-cols-1 gap-3 rounded-xl border border-border-subtle bg-soft-white p-5 text-xs sm:grid-cols-2">
           <div>
             <dt className="text-muted">Patient Name</dt>
             <dd className="mt-0.5 font-semibold text-navy">{summary.patientName}</dd>
@@ -201,7 +202,7 @@ export function AppointmentForm({
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             href={HOSPITAL_INFO.phoneHref}
-            className="inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-xs font-medium text-white transition hover:bg-teal"
+            className="btn-press inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-xs font-medium text-white hover:bg-teal"
           >
             <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
             <span>Call Reception ({HOSPITAL_INFO.phoneDisplay})</span>
@@ -210,16 +211,16 @@ export function AppointmentForm({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-teal px-5 py-2.5 text-xs font-medium text-white transition hover:bg-teal-dark"
+            className="btn-press inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-teal px-5 py-2.5 text-xs font-medium text-white hover:bg-teal-dark"
           >
             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Coordinate on WhatsApp</span>
           </a>
           <a
             href={HOSPITAL_INFO.emailHref}
-            className="inline-flex items-center gap-2 rounded-lg border border-navy/20 px-4 py-2.5 text-xs font-medium text-navy transition hover:bg-soft-white"
+            className="btn-press inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-border-subtle px-4 py-2.5 text-xs font-medium text-navy hover:bg-soft-white"
           >
-            <Mail className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+            <Mail className="h-3.5 w-3.5 text-teal-dark" aria-hidden="true" />
             <span>Email Reception</span>
           </a>
           <button
@@ -230,7 +231,7 @@ export function AppointmentForm({
                 reset();
               }
             }}
-            className="rounded-lg border border-border-subtle px-4 py-2.5 text-xs font-medium text-muted transition hover:text-navy"
+            className="btn-press min-h-[42px] rounded-lg border border-border-subtle px-4 py-2.5 text-xs font-medium text-muted hover:text-navy"
           >
             {isSubmittedOnline ? 'Book Another Request' : 'Edit Details'}
           </button>
@@ -239,6 +240,9 @@ export function AppointmentForm({
     );
   }
 
+  const inputBase =
+    'mt-1.5 min-h-[44px] w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:bg-white focus:outline-none focus:ring-2';
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -246,7 +250,10 @@ export function AppointmentForm({
       className="rounded-2xl border border-border-subtle bg-white p-6 editorial-shadow sm:p-9"
     >
       <div className="mb-6 border-b border-border-subtle pb-5">
-        <h2 className="font-serif text-2xl font-semibold text-navy">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
+          Outpatient Consultation Request
+        </span>
+        <h2 className="mt-1 font-serif text-2xl font-semibold text-navy">
           Request an Outpatient Appointment
         </h2>
         <p className="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
@@ -256,7 +263,7 @@ export function AppointmentForm({
         {!ENV.isAppointmentApiConfigured && (
           <div className="mt-4 flex flex-col gap-2 rounded-xl border border-teal/25 bg-soft-white p-3.5 text-xs leading-relaxed text-navy sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2.5">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
               <span>
                 <strong>Frontend Preview Form:</strong> Online booking submission is awaiting backend
                 API connection. You can prepare your request below or contact reception directly.
@@ -264,7 +271,7 @@ export function AppointmentForm({
             </div>
             <a
               href={HOSPITAL_INFO.phoneHref}
-              className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-teal underline"
+              className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-teal-dark underline"
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{HOSPITAL_INFO.phoneDisplay}</span>
@@ -286,7 +293,7 @@ export function AppointmentForm({
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="patientName" className="block text-xs font-medium text-navy">
-            Patient Name <span className="text-teal">*</span>
+            Patient Name <span className="text-teal-dark">*</span>
           </label>
           <input
             id="patientName"
@@ -296,7 +303,12 @@ export function AppointmentForm({
             aria-invalid={Boolean(errors.patientName)}
             aria-describedby={errors.patientName ? 'patientName-error' : undefined}
             {...register('patientName')}
-            className="mt-1.5 w-full rounded-lg border border-border-subtle bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none"
+            className={cn(
+              inputBase,
+              errors.patientName
+                ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+                : 'border-border-subtle focus:border-teal focus:ring-teal/15',
+            )}
           />
           {errors.patientName && (
             <p id="patientName-error" role="alert" className="mt-1 text-xs text-red-700">
@@ -307,7 +319,7 @@ export function AppointmentForm({
 
         <div>
           <label htmlFor="mobileNumber" className="block text-xs font-medium text-navy">
-            Mobile Number <span className="text-teal">*</span>
+            Mobile Number <span className="text-teal-dark">*</span>
           </label>
           <input
             id="mobileNumber"
@@ -317,7 +329,12 @@ export function AppointmentForm({
             aria-invalid={Boolean(errors.mobileNumber)}
             aria-describedby={errors.mobileNumber ? 'mobileNumber-error' : undefined}
             {...register('mobileNumber')}
-            className="mt-1.5 w-full rounded-lg border border-border-subtle bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none"
+            className={cn(
+              inputBase,
+              errors.mobileNumber
+                ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+                : 'border-border-subtle focus:border-teal focus:ring-teal/15',
+            )}
           />
           {errors.mobileNumber && (
             <p id="mobileNumber-error" role="alert" className="mt-1 text-xs text-red-700">
@@ -328,7 +345,7 @@ export function AppointmentForm({
 
         <div className="sm:col-span-2">
           <label htmlFor="email" className="block text-xs font-medium text-navy">
-            Email Address <span className="text-teal">*</span>
+            Email Address <span className="text-teal-dark">*</span>
           </label>
           <input
             id="email"
@@ -338,7 +355,12 @@ export function AppointmentForm({
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'email-error' : undefined}
             {...register('email')}
-            className="mt-1.5 w-full rounded-lg border border-border-subtle bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none"
+            className={cn(
+              inputBase,
+              errors.email
+                ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+                : 'border-border-subtle focus:border-teal focus:ring-teal/15',
+            )}
           />
           {errors.email && (
             <p id="email-error" role="alert" className="mt-1 text-xs text-red-700">
@@ -349,14 +371,19 @@ export function AppointmentForm({
 
         <div>
           <label htmlFor="preferredDepartment" className="block text-xs font-medium text-navy">
-            Department / Specialty <span className="text-teal">*</span>
+            Department / Specialty <span className="text-teal-dark">*</span>
           </label>
           <select
             id="preferredDepartment"
             aria-invalid={Boolean(errors.preferredDepartment)}
             aria-describedby={errors.preferredDepartment ? 'preferredDepartment-error' : undefined}
             {...register('preferredDepartment')}
-            className="mt-1.5 w-full rounded-lg border border-border-subtle bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none"
+            className={cn(
+              inputBase,
+              errors.preferredDepartment
+                ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+                : 'border-border-subtle focus:border-teal focus:ring-teal/15',
+            )}
           >
             <option value="">Select department or specialty</option>
             {DEPARTMENT_BOOKING_CONFIGS.map((cfg) => (
@@ -385,7 +412,7 @@ export function AppointmentForm({
                 : undefined
             }
             {...register('preferredDoctor')}
-            className="mt-1.5 w-full rounded-lg border border-border-subtle bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none"
+            className={cn(inputBase, 'border-border-subtle focus:border-teal focus:ring-teal/15')}
           >
             <option value="Any Available Specialist">Any Available Specialist</option>
             {matchingDoctors.map((doc) => (
@@ -404,7 +431,7 @@ export function AppointmentForm({
 
         <div>
           <label htmlFor="preferredDate" className="block text-xs font-medium text-navy">
-            Preferred Date <span className="text-teal">*</span>
+            Preferred Date <span className="text-teal-dark">*</span>
           </label>
           <input
             id="preferredDate"
@@ -414,7 +441,12 @@ export function AppointmentForm({
             aria-invalid={Boolean(errors.preferredDate)}
             aria-describedby={errors.preferredDate ? 'preferredDate-error' : undefined}
             {...register('preferredDate')}
-            className="mt-1.5 w-full rounded-lg border border-border-subtle bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none"
+            className={cn(
+              inputBase,
+              errors.preferredDate
+                ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+                : 'border-border-subtle focus:border-teal focus:ring-teal/15',
+            )}
           />
           {errors.preferredDate && (
             <p id="preferredDate-error" role="alert" className="mt-1 text-xs text-red-700">
@@ -425,14 +457,14 @@ export function AppointmentForm({
 
         <div>
           <label htmlFor="preferredTime" className="block text-xs font-medium text-navy">
-            Preferred Time Window <span className="text-teal">*</span>
+            Preferred Time Window <span className="text-teal-dark">*</span>
           </label>
           <select
             id="preferredTime"
             aria-invalid={Boolean(errors.preferredTime)}
             aria-describedby="preferredTime-hint"
             {...register('preferredTime')}
-            className="mt-1.5 w-full rounded-lg border border-border-subtle bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none"
+            className={cn(inputBase, 'border-border-subtle focus:border-teal focus:ring-teal/15')}
           >
             {OPD_SCHEDULE_POLICY.preferredTimeWindows.map((slot) => (
               <option key={slot} value={slot}>
@@ -452,7 +484,7 @@ export function AppointmentForm({
 
         <div className="sm:col-span-2">
           <label htmlFor="reasonForAppointment" className="block text-xs font-medium text-navy">
-            Reason for Appointment <span className="text-teal">*</span>
+            Reason for Appointment <span className="text-teal-dark">*</span>
           </label>
           <textarea
             id="reasonForAppointment"
@@ -461,7 +493,12 @@ export function AppointmentForm({
             aria-invalid={Boolean(errors.reasonForAppointment)}
             aria-describedby={errors.reasonForAppointment ? 'reasonForAppointment-error' : undefined}
             {...register('reasonForAppointment')}
-            className="mt-1.5 w-full rounded-lg border border-border-subtle bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none"
+            className={cn(
+              'mt-1.5 w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:bg-white focus:outline-none focus:ring-2',
+              errors.reasonForAppointment
+                ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+                : 'border-border-subtle focus:border-teal focus:ring-teal/15',
+            )}
           />
           {errors.reasonForAppointment && (
             <p id="reasonForAppointment-error" role="alert" className="mt-1 text-xs text-red-700">
@@ -504,7 +541,7 @@ export function AppointmentForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-6 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-teal disabled:cursor-not-allowed disabled:opacity-65"
+          className="btn-press inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-navy px-6 py-3 text-sm font-medium text-white shadow-sm hover:bg-teal disabled:cursor-not-allowed disabled:opacity-65"
         >
           {isSubmitting ? (
             <>
