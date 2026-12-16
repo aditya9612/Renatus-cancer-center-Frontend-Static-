@@ -94,9 +94,9 @@ export function HeroSection() {
       <div className="relative z-10 mx-auto flex min-h-[700px] max-w-7xl flex-col justify-between px-4 pb-14 pt-28 sm:px-6 sm:pb-16 sm:pt-34 lg:min-h-[820px] lg:px-8">
         <div className="my-auto grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Editorial Narrative Column */}
-          <div className="lg:col-span-6 xl:col-span-7">
-            <div className="renatus-hero-enter inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold sm:text-xs">
-              <span className="h-px w-8 bg-gold/80" aria-hidden="true" />
+          <div className="min-w-0 lg:col-span-6 xl:col-span-7">
+            <div className="renatus-hero-enter inline-flex items-start gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold sm:text-xs">
+              <span className="mt-[0.55em] h-px w-8 shrink-0 bg-gold/80" aria-hidden="true" />
               <span>{t('hero.eyebrow', HERO_CONTENT.eyebrow)}</span>
             </div>
 
@@ -173,7 +173,7 @@ export function HeroSection() {
           </div>
 
           {/* Sanctuary Showcase & Consultation Planner */}
-          <div className="space-y-5 lg:col-span-6 xl:col-span-5">
+          <div className="min-w-0 space-y-5 lg:col-span-6 xl:col-span-5">
             <HeroVisualAssembly onOpenLightbox={(idx) => setLightboxIndex(idx ?? 0)} />
 
             <form
@@ -193,7 +193,7 @@ export function HeroSection() {
               </div>
 
               <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="hero-quick-department"
                     className="block text-[11px] font-semibold uppercase tracking-wider text-muted"
@@ -204,7 +204,7 @@ export function HeroSection() {
                     id="hero-quick-department"
                     value={quickDepartment}
                     onChange={(e) => setQuickDepartment(e.target.value)}
-                    className="mt-1.5 min-h-[42px] w-full rounded-lg border border-border-subtle bg-soft-white px-3 py-2 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal/15"
+                    className="mt-1.5 min-h-[42px] w-full min-w-0 rounded-lg border border-border-subtle bg-soft-white px-3 py-2 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal/15"
                   >
                     {DEPARTMENT_BOOKING_CONFIGS.map((cfg) => (
                       <option key={cfg.department} value={cfg.department}>
@@ -214,7 +214,7 @@ export function HeroSection() {
                   </select>
                 </div>
 
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="hero-quick-date"
                     className="block text-[11px] font-semibold uppercase tracking-wider text-muted"
@@ -228,7 +228,7 @@ export function HeroSection() {
                     max={maxIso}
                     value={quickDate}
                     onChange={(e) => setQuickDate(e.target.value)}
-                    className="mt-1.5 min-h-[42px] w-full rounded-lg border border-border-subtle bg-soft-white px-3 py-2 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal/15"
+                    className="mt-1.5 min-h-[42px] w-full min-w-0 rounded-lg border border-border-subtle bg-soft-white px-3 py-2 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal/15"
                   />
                 </div>
               </div>

@@ -7,8 +7,10 @@ import { ContactForm } from '@/components/forms/ContactForm';
 import { HOSPITAL_INFO } from '@/data/hospital';
 
 export function ContactSection() {
+  const [emailUser, emailDomain] = HOSPITAL_INFO.email.split('@');
+
   return (
-    <section aria-labelledby="contact-location-heading" className="section-padding bg-white">
+    <section aria-labelledby="contact-location-heading" className="section-padding scroll-mt-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="up">
           <SectionHeading
@@ -21,7 +23,7 @@ export function ContactSection() {
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <Reveal direction="up" delay={60} className="renatus-stagger-parent space-y-6 lg:col-span-5">
-            <div className="space-y-5 rounded-2xl border border-border-subtle bg-soft-white p-7 editorial-shadow">
+            <div className="space-y-5 rounded-2xl border border-border-subtle bg-soft-white p-5 editorial-shadow sm:p-7">
               <div
                 style={{ '--stagger-idx': 0 } as CSSProperties}
                 className="renatus-stagger-item group flex items-start gap-4"
@@ -50,15 +52,15 @@ export function ContactSection() {
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal/20 bg-white text-teal-dark transition-all duration-200 group-hover:scale-105 group-hover:border-teal/45">
                   <Mail className="h-4.5 w-4.5" aria-hidden="true" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
                     Email
                   </p>
                   <a
                     href={HOSPITAL_INFO.emailHref}
-                    className="mt-1 block break-all font-serif text-lg font-semibold text-navy transition hover:text-teal-dark"
+                    className="mt-1 block break-words font-serif text-lg font-semibold text-navy transition hover:text-teal-dark"
                   >
-                    {HOSPITAL_INFO.email}
+                    {emailUser}@<wbr />{emailDomain}
                   </a>
                 </div>
               </div>

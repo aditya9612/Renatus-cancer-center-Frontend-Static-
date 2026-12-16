@@ -66,7 +66,7 @@ export default function SearchPage() {
 
       <section className="section-padding bg-soft-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <form onSubmit={handleSubmit} className="flex gap-3">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-teal-dark" aria-hidden="true" />
               <input

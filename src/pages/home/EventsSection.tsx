@@ -23,7 +23,7 @@ export function EventsSection() {
   const gridEvents = useFeaturedLead ? visibleEvents.slice(1) : visibleEvents;
 
   return (
-    <section id="events-activities" aria-labelledby="home-events-heading" className="section-padding bg-white">
+    <section id="events-activities" aria-labelledby="home-events-heading" className="section-padding scroll-mt-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="up">
           <div className="flex flex-col justify-between gap-6 border-b border-border-subtle pb-7 lg:flex-row lg:items-end">

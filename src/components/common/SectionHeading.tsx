@@ -26,12 +26,12 @@ export function SectionHeading({
       {eyebrow && (
         <div
           className={cn(
-            'mb-3.5 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] sm:text-xs',
+            'mb-3.5 inline-flex items-start gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] sm:text-xs',
             light ? 'text-gold' : 'text-teal-dark',
           )}
         >
           <span
-            className={cn('h-px w-7', light ? 'bg-gold/75' : 'bg-gold')}
+            className={cn('mt-[0.55em] h-px w-7 shrink-0', light ? 'bg-gold/75' : 'bg-gold')}
             aria-hidden="true"
           />
           <span>{eyebrow}</span>

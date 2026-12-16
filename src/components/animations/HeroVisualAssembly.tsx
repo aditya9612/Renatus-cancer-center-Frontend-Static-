@@ -133,9 +133,9 @@ export function HeroVisualAssembly({
 
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-2.5 right-3 z-10 inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-navy-deep/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white shadow-lg transition-colors duration-200 group-hover:border-gold/60 group-hover:bg-teal"
+          className="pointer-events-none absolute bottom-2 right-2 z-10 inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-navy-deep/90 px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-white shadow-lg transition-colors duration-200 group-hover:border-gold/60 group-hover:bg-teal sm:bottom-2.5 sm:right-3 sm:px-3 sm:py-1.5 sm:text-[10px] sm:tracking-[0.12em]"
         >
-          <Expand className="h-3 w-3 text-gold" aria-hidden="true" />
+          <Expand className="h-3 w-3 shrink-0 text-gold" aria-hidden="true" />
           <span>Inspect Spaces</span>
         </span>
       </div>

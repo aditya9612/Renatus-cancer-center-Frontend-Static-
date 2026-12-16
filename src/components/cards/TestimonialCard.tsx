@@ -50,7 +50,7 @@ export function EditorialTestimonialVisual({
             className={cn(
               'h-full w-full select-none object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]',
               item.media.focalPointClass ??
-                (item.media.kind === 'portrait' ? 'object-top' : 'object-center'),
+              (item.media.kind === 'portrait' ? 'object-top' : 'object-center'),
             )}
           />
         </picture>
@@ -228,9 +228,8 @@ export function TestimonialVideoModal({ item, onClose }: TestimonialVideoModalPr
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Patient story video: ${
-        item.isAnonymous ? item.anonymousLabel ?? 'Anonymous Patient' : item.patientName ?? 'Patient'
-      }`}
+      aria-label={`Patient story video: ${item.isAnonymous ? item.anonymousLabel ?? 'Anonymous Patient' : item.patientName ?? 'Patient'
+        }`}
       className="renatus-backdrop-enter fixed inset-0 z-50 flex items-center justify-center bg-[#06121F]/90 p-4"
       onClick={onClose}
     >
@@ -250,7 +249,13 @@ export function TestimonialVideoModal({ item, onClose }: TestimonialVideoModalPr
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <div className="aspect-video w-full bg-navy-deep">
+        <div
+          className={
+            item.media.video?.src
+              ? 'aspect-video w-full bg-navy-deep'
+              : 'min-h-[240px] w-full bg-navy-deep sm:aspect-video'
+          }
+        >
           {item.media.video?.src ? (
             <video
               src={item.media.video.src}

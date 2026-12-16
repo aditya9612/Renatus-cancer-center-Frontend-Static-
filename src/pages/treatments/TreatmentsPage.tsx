@@ -79,9 +79,9 @@ export default function TreatmentsPage() {
                   </span>
                   <span className="h-px flex-1 bg-border-subtle" aria-hidden="true" />
                 </div>
-                <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-7 min-[600px]:grid-cols-2 md:grid-cols-3">
                   {coreAndSurgical.map((item, idx) => (
-                    <Reveal key={item.id} direction="up" delay={idx * 60}>
+                    <Reveal key={item.id} direction="up" delay={idx * 60} className="h-full">
                       <TreatmentCard treatment={item} />
                     </Reveal>
                   ))}
@@ -95,9 +95,9 @@ export default function TreatmentsPage() {
                   </span>
                   <span className="h-px flex-1 bg-border-subtle" aria-hidden="true" />
                 </div>
-                <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-7 min-[600px]:grid-cols-2 lg:grid-cols-4">
                   {preventionAndSupportive.map((item, idx) => (
-                    <Reveal key={item.id} direction="up" delay={idx * 55}>
+                    <Reveal key={item.id} direction="up" delay={idx * 55} className="h-full">
                       <TreatmentCard treatment={item} />
                     </Reveal>
                   ))}
@@ -112,10 +112,10 @@ export default function TreatmentsPage() {
                 filtered.length === 1
                   ? 'max-w-md'
                   : filtered.length === 2
-                    ? 'md:grid-cols-2 lg:max-w-4xl'
+                    ? 'min-[600px]:grid-cols-2 lg:max-w-4xl'
                     : filtered.length === 4
-                      ? 'sm:grid-cols-2 lg:grid-cols-4'
-                      : 'sm:grid-cols-2 lg:grid-cols-3',
+                      ? 'min-[600px]:grid-cols-2 lg:grid-cols-4'
+                      : 'min-[600px]:grid-cols-2 lg:grid-cols-3',
               )}
             >
               {filtered.map((item) => (

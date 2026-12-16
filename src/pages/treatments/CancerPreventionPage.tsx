@@ -104,7 +104,7 @@ export default function CancerPreventionPage() {
                 body: 'Encouraging prompt outpatient review of persistent lumps, unexplained changes, or family risk questions rather than delaying out of anxiety.',
               },
             ].map((card, idx) => (
-              <Reveal key={card.title} direction="up" delay={idx * 70}>
+              <Reveal key={card.title} direction="up" delay={idx * 70} className="h-full">
                 <div className="h-full rounded-2xl border border-border-subtle bg-white p-7 editorial-shadow transition-all duration-300 hover:border-teal/35 hover:editorial-shadow-hover">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-teal/20 bg-soft-white text-teal-dark">
                     <ShieldCheck className="h-5 w-5" aria-hidden="true" />

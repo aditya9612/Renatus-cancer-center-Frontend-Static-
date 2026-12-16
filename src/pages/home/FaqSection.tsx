@@ -13,7 +13,7 @@ export function FaqSection() {
   const previewFaqs = FAQS.slice(0, 6);
 
   return (
-    <section aria-labelledby="home-faq-heading" className="section-padding bg-soft-neutral/55">
+    <section aria-labelledby="home-faq-heading" className="section-padding scroll-mt-24 bg-soft-neutral/55">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <Reveal direction="up" className="lg:col-span-5">
@@ -81,9 +81,9 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${faq.id}`}
                     onClick={() => setOpenId((prev) => (prev === faq.id ? null : faq.id))}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                    className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left sm:px-6 sm:py-5"
                   >
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
                         {faq.category}
                       </span>
@@ -107,7 +107,7 @@ export function FaqSection() {
                     aria-hidden={!isOpen}
                   >
                     <div className="renatus-accordion-inner">
-                      <p className="border-t border-border-subtle/75 px-6 pb-5 pt-4 text-sm leading-[1.72] text-muted">
+                      <p className="border-t border-border-subtle/75 px-4 pb-4 pt-3.5 text-sm leading-[1.72] text-muted sm:px-6 sm:pb-5 sm:pt-4">
                         {faq.answer}
                       </p>
                     </div>

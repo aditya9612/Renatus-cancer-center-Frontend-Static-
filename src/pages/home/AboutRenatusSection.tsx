@@ -37,7 +37,7 @@ export function AboutRenatusSection() {
     <section
       id="about-renatus"
       aria-labelledby="about-renatus-heading"
-      className="section-padding relative scroll-mt-20 overflow-x-clip bg-soft-white text-ink"
+      className="section-padding relative scroll-mt-24 overflow-x-clip bg-soft-white text-ink"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
@@ -123,7 +123,7 @@ export function AboutRenatusSection() {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy-deep/75 to-transparent"
                   />
-                  <span className="pointer-events-none absolute bottom-4 left-4 text-[11px] font-medium uppercase tracking-[0.16em] text-white/90">
+                  <span className="pointer-events-none absolute bottom-4 left-4 max-w-[calc(100%-2rem)] text-[11px] font-medium uppercase tracking-[0.16em] text-white/90 sm:max-w-[46%]">
                     Welcome &amp; Concierge Atrium
                   </span>
                 </button>

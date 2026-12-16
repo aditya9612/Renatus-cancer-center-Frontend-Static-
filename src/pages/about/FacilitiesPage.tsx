@@ -66,12 +66,12 @@ export default function FacilitiesPage() {
             className={cn(
               'renatus-filter-enter mt-10 grid grid-cols-1 gap-7',
               filtered.length === 2
-                ? 'md:grid-cols-2'
-                : 'sm:grid-cols-2 lg:grid-cols-3',
+                ? 'min-[600px]:grid-cols-2'
+                : 'min-[600px]:grid-cols-2 lg:grid-cols-3',
             )}
           >
             {filtered.map((item, idx) => (
-              <Reveal key={item.id} direction="up" delay={Math.min(idx, 2) * 55}>
+              <Reveal key={item.id} direction="up" delay={Math.min(idx, 2) * 55} className="h-full">
                 <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 hover:border-teal/40 hover:editorial-shadow-hover">
                   <button
                     type="button"

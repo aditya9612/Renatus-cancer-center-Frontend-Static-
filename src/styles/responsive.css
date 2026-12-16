@@ -1,6 +1,7 @@
 /* Responsive & Accessibility Motion Guards */
 
 @media (max-width: 767px) {
+
   .renatus-hero-3d-floor,
   .renatus-hero-3d-ring-3,
   .renatus-hero-cursor-ring,
@@ -18,11 +19,35 @@
 
 @media (max-width: 639px) {
   .renatus-assembly-stage {
-    min-height: 195px;
+    min-height: 205px;
   }
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (max-width: 479px) {
+  .renatus-assembly-stage {
+    min-height: 210px;
+  }
+
+  .renatus-assembly-primary {
+    width: 82%;
+    height: 82%;
+  }
+
+  .renatus-assembly-secondary {
+    right: 2%;
+    width: 48%;
+    height: 52%;
+  }
+
+  .renatus-assembly-tertiary {
+    width: 40%;
+    height: 44%;
+  }
+}
+
+@media (hover: none),
+(pointer: coarse) {
+
   .renatus-spotlight-card::after,
   .renatus-hero-cursor-ring,
   .renatus-hero-cursor-dot {
@@ -31,6 +56,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

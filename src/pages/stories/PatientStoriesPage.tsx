@@ -72,13 +72,13 @@ export default function PatientStoriesPage() {
             </p>
           </div>
 
-          <div
-            key={selectedLabel}
-            className={cn(
-              'renatus-filter-enter mt-10 grid grid-cols-1 gap-8',
-              filtered.length === 1 ? 'max-w-2xl' : 'lg:grid-cols-2',
-            )}
-          >
+            <div
+              key={selectedLabel}
+              className={cn(
+                'renatus-filter-enter mt-10 grid grid-cols-1 gap-8',
+                filtered.length === 1 ? 'max-w-2xl' : 'md:grid-cols-2',
+              )}
+            >
             {filtered.map((story, idx) => {
               const displayName = story.isAnonymous
                 ? story.anonymousLabel ?? 'Anonymous Patient'
@@ -89,7 +89,7 @@ export default function PatientStoriesPage() {
                   : null;
 
               return (
-                <Reveal key={story.id} direction="up" delay={idx * 70}>
+                <Reveal key={story.id} direction="up" delay={idx * 70} className="h-full">
                   <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 hover:border-teal/35 hover:editorial-shadow-hover">
                     <div className="relative overflow-hidden bg-soft-neutral">
                       <ResponsiveImage

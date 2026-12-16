@@ -23,7 +23,7 @@ export function Footer() {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent"
       />
 
-      <div className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 sm:pb-10 lg:px-8 lg:pt-16">
+      <div className="mx-auto max-w-7xl px-4 pb-32 pt-12 sm:px-6 sm:pb-24 lg:px-8 lg:pb-12 lg:pt-16">
         {/* Institutional Appointment & Direct Care Invitation Strip */}
         <Reveal direction="up" className="mb-12">
           <div className="flex flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-navy/80 p-6 sm:p-8 lg:flex-row lg:items-center">
@@ -59,16 +59,18 @@ export function Footer() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 min-[600px]:grid-cols-2 lg:grid-cols-12 lg:gap-7 xl:gap-10">
           {/* Brand & Verified Contact Column */}
-          <div className="space-y-5 lg:col-span-4">
-            <RenatusLogo surface="footer-dark" />
-            <p className="max-w-sm text-sm leading-relaxed text-white/78">
-              Bringing together medical oncology expertise, dedicated breast care, cancer prevention,
-              and compassionate supportive care in Pune.
-            </p>
+          <div className="min-[600px]:col-span-2 min-[600px]:grid min-[600px]:grid-cols-2 min-[600px]:items-start min-[600px]:gap-8 lg:col-span-4 lg:block lg:space-y-5">
+            <div className="space-y-4 lg:space-y-5">
+              <RenatusLogo surface="footer-dark" />
+              <p className="max-w-sm text-sm leading-relaxed text-white/78">
+                Bringing together medical oncology expertise, dedicated breast care, cancer prevention,
+                and compassionate supportive care in Pune.
+              </p>
+            </div>
 
-            <div className="space-y-3 pt-1 text-sm text-white/85">
+            <div className="mt-5 space-y-3 pt-1 text-sm text-white/85 min-[600px]:mt-0 lg:mt-0">
               <a
                 href={HOSPITAL_INFO.phoneHref}
                 className="flex items-center gap-2.5 transition-colors hover:text-gold"
@@ -159,10 +161,10 @@ export function Footer() {
               <li>
                 <Link
                   to="/book-appointment"
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                  className="inline-flex items-start gap-1.5 transition-colors hover:text-white"
                 >
                   <span>Book Appointment</span>
-                  <ArrowRight className="h-3 w-3 text-gold" aria-hidden="true" />
+                  <ArrowRight className="mt-1 h-3 w-3 shrink-0 text-gold" aria-hidden="true" />
                 </Link>
               </li>
               <li>
@@ -175,9 +177,9 @@ export function Footer() {
                   href={HOSPITAL_INFO.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                  className="inline-flex items-start gap-1.5 transition-colors hover:text-white"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                  <MessageCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
                   <span>WhatsApp Care Line</span>
                 </a>
               </li>
@@ -190,14 +192,14 @@ export function Footer() {
               </p>
               <p className="mt-1">
                 For acute medical emergencies, visit the nearest emergency hospital or call{' '}
-                <strong className="text-white">108 / 112</strong>.
+                <strong className="whitespace-nowrap text-white">108 / 112</strong>.
               </p>
             </div>
           </div>
         </div>
 
         {/* Legal & Bottom Bar */}
-        <div className="flex flex-col items-start justify-between gap-4 pt-8 text-xs text-white/70 sm:flex-row sm:items-center sm:pr-68 lg:pr-76">
+        <div className="flex flex-col items-start justify-between gap-4 pt-8 text-xs text-white/70 sm:flex-row sm:items-center lg:pr-76">
           <p>
             © {CURRENT_YEAR} {HOSPITAL_INFO.name}, Pune. All rights reserved. Medical content on
             this site is informational and does not replace direct physician evaluation.

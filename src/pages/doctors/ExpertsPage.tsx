@@ -107,8 +107,8 @@ export default function ExpertsPage() {
                   filteredDoctors.length === 1
                     ? 'max-w-md'
                     : filteredDoctors.length === 2
-                      ? 'md:grid-cols-2 lg:mx-auto lg:max-w-4xl'
-                      : 'sm:grid-cols-2 lg:grid-cols-3',
+                      ? 'min-[600px]:grid-cols-2 lg:mx-auto lg:max-w-4xl'
+                      : 'min-[600px]:grid-cols-2 lg:grid-cols-3',
                 )}
               >
                 {filteredDoctors.map((doctor, idx) => (
@@ -136,8 +136,8 @@ export default function ExpertsPage() {
                     departmentFallbackCards.length === 1
                       ? 'max-w-xl'
                       : departmentFallbackCards.length === 2
-                        ? 'md:grid-cols-2'
-                        : 'md:grid-cols-2 lg:grid-cols-3',
+                        ? 'min-[600px]:grid-cols-2'
+                        : 'min-[600px]:grid-cols-2 lg:grid-cols-3',
                   )}
                 >
                   {departmentFallbackCards.map((spec, idx) => (

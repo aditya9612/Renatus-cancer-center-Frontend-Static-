@@ -48,7 +48,7 @@ export default function FaqPage() {
             <EmergencyNotice className="mb-8" />
           </Reveal>
 
-          <div className="flex flex-col gap-4 border-b border-border-subtle pb-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 border-b border-border-subtle pb-6 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter FAQs by category">
               {FAQ_CATEGORIES.map((cat) => (
                 <button
@@ -68,7 +68,7 @@ export default function FaqPage() {
               ))}
             </div>
 
-            <div className="relative w-full sm:w-64">
+            <div className="relative w-full md:w-64 md:shrink-0">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
               <input
                 type="search"
@@ -100,9 +100,9 @@ export default function FaqPage() {
                       aria-expanded={isOpen}
                       aria-controls={`faq-page-panel-${faq.id}`}
                       onClick={() => setOpenId((prev) => (prev === faq.id ? null : faq.id))}
-                      className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                      className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left sm:px-6 sm:py-5"
                     >
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
                           {faq.category}
                         </span>
@@ -126,7 +126,7 @@ export default function FaqPage() {
                       aria-hidden={!isOpen}
                     >
                       <div className="renatus-accordion-inner">
-                        <p className="border-t border-border-subtle/75 px-6 pb-5 pt-4 text-sm leading-[1.72] text-muted">
+                        <p className="border-t border-border-subtle/75 px-4 pb-4 pt-3.5 text-sm leading-[1.72] text-muted sm:px-6 sm:pb-5 sm:pt-4">
                           {faq.answer}
                         </p>
                       </div>

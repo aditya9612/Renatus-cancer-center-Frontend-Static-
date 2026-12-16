@@ -88,16 +88,16 @@ export default function DoctorDetailPage() {
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <Reveal direction="up" className="lg:col-span-4">
-              <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow">
+              <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow min-[600px]:grid min-[600px]:grid-cols-12 lg:block">
                 <ResponsiveImage
                   src={doctor.image}
                   alt={doctor.imageAlt}
-                  sizes="(min-width: 1024px) 380px, 94vw"
-                  aspectClassName="aspect-[4/5]"
+                  sizes="(min-width: 1024px) 380px, (min-width: 600px) 42vw, 94vw"
+                  aspectClassName="aspect-[4/5] min-[600px]:col-span-5 min-[600px]:aspect-auto min-[600px]:min-h-[340px] min-[600px]:h-full lg:aspect-[4/5] lg:min-h-0 lg:h-auto"
                   imgClassName="object-[50%_12%]"
                   priority
                 />
-                <div className="space-y-4 p-6">
+                <div className="space-y-4 p-6 min-[600px]:col-span-7 min-[600px]:flex min-[600px]:flex-col min-[600px]:justify-between lg:block">
                   <div className="flex items-start gap-3 text-xs text-muted">
                     <BriefcaseMedical className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
                     <div>
@@ -155,7 +155,7 @@ export default function DoctorDetailPage() {
                       <GraduationCap className="h-4 w-4" aria-hidden="true" />
                       <span>Qualifications</span>
                     </div>
-                    <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                    <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
                       {doctor.qualifications.map((qual) => (
                         <li
                           key={qual}

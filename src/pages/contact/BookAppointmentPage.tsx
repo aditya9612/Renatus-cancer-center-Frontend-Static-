@@ -19,6 +19,7 @@ export default function BookAppointmentPage() {
   const initialDepartment = searchParams.get('department') ?? '';
   const initialDoctor = searchParams.get('doctor') ?? '';
   const initialDate = searchParams.get('date') ?? '';
+  const [emailUser, emailDomain] = HOSPITAL_INFO.email.split('@');
 
   return (
     <>
@@ -65,10 +66,12 @@ export default function BookAppointmentPage() {
                     </a>
                     <a
                       href={HOSPITAL_INFO.emailHref}
-                      className="flex items-center gap-2.5 break-all text-sm text-navy transition hover:text-teal-dark"
+                      className="flex items-start gap-2.5 break-words text-sm text-navy transition hover:text-teal-dark"
                     >
-                      <Mail className="h-4 w-4 text-teal-dark" aria-hidden="true" />
-                      <span>{HOSPITAL_INFO.email}</span>
+                      <Mail className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
+                      <span className="min-w-0 flex-1">
+                        {emailUser}@<wbr />{emailDomain}
+                      </span>
                     </a>
                     <div className="flex items-start gap-2.5 text-xs leading-relaxed text-muted">
                       <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />

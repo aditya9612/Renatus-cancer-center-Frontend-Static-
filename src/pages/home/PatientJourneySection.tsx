@@ -36,7 +36,7 @@ export function PatientJourneySection() {
       : 0;
 
   return (
-    <section aria-labelledby="patient-journey-heading" className="section-padding bg-white">
+    <section aria-labelledby="patient-journey-heading" className="section-padding scroll-mt-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="up">
           <SectionHeading

@@ -39,16 +39,16 @@ export function EmergencyNotice({ compact = false, className }: EmergencyNoticeP
               ))}
             </ul>
           )}
-          <div className="mt-3.5 flex flex-wrap items-center gap-3">
+          <div className="mt-3.5 flex flex-col items-start gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <a
               href={HOSPITAL_INFO.phoneHref}
-              className="btn-press inline-flex items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal"
+              className="btn-press inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-white hover:bg-teal sm:px-3.5"
             >
-              <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
               <span>Call Reception: {HOSPITAL_INFO.phoneDisplay}</span>
             </a>
             <span className="text-xs font-medium text-amber-950">
-              Emergency Helpline (India): <strong>108 / 112</strong>
+              Emergency Helpline (India): <strong className="whitespace-nowrap">108 / 112</strong>
             </span>
           </div>
         </div>

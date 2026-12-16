@@ -51,7 +51,7 @@ export default function BlogsPage() {
             </Reveal>
           )}
 
-          <div className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-6 md:flex-row md:items-center">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter blogs by topic">
               {BLOG_CATEGORIES.map((cat) => (
                 <button
@@ -71,7 +71,7 @@ export default function BlogsPage() {
               ))}
             </div>
 
-            <div className="relative w-full sm:w-72">
+            <div className="relative w-full md:w-72 md:shrink-0">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
               <input
                 type="search"
@@ -92,8 +92,8 @@ export default function BlogsPage() {
                 filteredBlogs.length === 1
                   ? 'max-w-md'
                   : filteredBlogs.length === 2
-                    ? 'md:grid-cols-2'
-                    : 'md:grid-cols-2 lg:grid-cols-3',
+                    ? 'min-[600px]:grid-cols-2'
+                    : 'min-[600px]:grid-cols-2 lg:grid-cols-3',
               )}
             >
               {filteredBlogs.map((article) => (

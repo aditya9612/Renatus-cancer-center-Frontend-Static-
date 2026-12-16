@@ -116,12 +116,12 @@
 @media (max-width: 480px) {
   .brand-logo {
     height: 42px;
-    max-width: min(175px, 62vw);
+    max-width: min(172px, 56vw);
   }
 
   .brand-logo--dark-header {
     height: 46px;
-    max-width: min(178px, 60vw);
+    max-width: min(176px, 56vw);
   }
 }
 

@@ -12,7 +12,7 @@ export default function NotFoundPage() {
 
   return (
     <section className="flex min-h-[75vh] items-center justify-center bg-soft-white px-4 pb-20 pt-32">
-      <div className="max-w-xl rounded-2xl border border-border-subtle bg-white p-8 text-center editorial-shadow sm:p-12">
+      <div className="max-w-xl rounded-2xl border border-border-subtle bg-white p-6 text-center editorial-shadow sm:p-12">
         <span className="inline-block rounded-full bg-teal/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-teal-dark">
           404 · Page Not Found
         </span>

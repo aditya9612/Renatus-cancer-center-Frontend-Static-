@@ -31,6 +31,14 @@ export function useInView<T extends HTMLElement = HTMLDivElement>({
     const node = ref.current;
     if (!node) return;
 
+    const nodeHeight = node.getBoundingClientRect().height;
+    const viewportHeight = typeof window !== 'undefined' ? window.innerHeight || 768 : 768;
+    // Ensure tall stacked mobile/landscape containers can still intersect within shorter viewports.
+    const effectiveThreshold =
+      nodeHeight > 0
+        ? Math.max(0.005, Math.min(threshold, (viewportHeight * 0.2) / nodeHeight))
+        : threshold;
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -44,7 +52,7 @@ export function useInView<T extends HTMLElement = HTMLDivElement>({
           }
         }
       },
-      { threshold, rootMargin },
+      { threshold: effectiveThreshold, rootMargin },
     );
 
     observer.observe(node);

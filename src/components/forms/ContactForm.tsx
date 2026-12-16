@@ -140,13 +140,13 @@ export function ContactForm() {
   }
 
   const inputBase =
-    'mt-1.5 min-h-[44px] w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition-[border-color,background-color,box-shadow] duration-200 ease-out focus:bg-white focus:outline-none focus:ring-2';
+    'mt-1.5 min-h-[44px] w-full min-w-0 rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition-[border-color,background-color,box-shadow] duration-200 ease-out focus:bg-white focus:outline-none focus:ring-2';
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-2xl border border-border-subtle bg-white p-6 editorial-shadow sm:p-8 lg:p-9"
+      className="rounded-2xl border border-border-subtle bg-white p-5 editorial-shadow sm:p-8 lg:p-9"
     >
       <div className="mb-6 border-b border-border-subtle pb-5">
         <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
@@ -176,7 +176,7 @@ export function ContactForm() {
       )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           <label htmlFor="contact-fullName" className="block text-xs font-medium text-navy">
             Your Name <span className="text-teal-dark">*</span>
           </label>
@@ -202,7 +202,7 @@ export function ContactForm() {
           )}
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label htmlFor="contact-phone" className="block text-xs font-medium text-navy">
             Mobile Number <span className="text-teal-dark">*</span>
           </label>

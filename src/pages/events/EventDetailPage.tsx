@@ -75,11 +75,11 @@ function RelatedInitiatives({ events, onWhiteBg = false }: RelatedInitiativesPro
               to={`/events/${other.slug}`}
               className={
                 onWhiteBg
-                  ? 'group flex flex-col justify-between gap-4 rounded-2xl border border-border-subtle bg-soft-white p-6 transition hover:border-teal/40 hover:bg-white hover:editorial-shadow sm:flex-row sm:items-center'
-                  : 'group flex flex-col justify-between gap-4 rounded-2xl border border-border-subtle bg-white p-6 transition hover:border-teal/40 hover:editorial-shadow sm:flex-row sm:items-center'
+                  ? 'group flex flex-col justify-between gap-4 rounded-2xl border border-border-subtle bg-soft-white p-6 transition hover:border-teal/40 hover:bg-white hover:editorial-shadow sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center'
+                  : 'group flex flex-col justify-between gap-4 rounded-2xl border border-border-subtle bg-white p-6 transition hover:border-teal/40 hover:editorial-shadow sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center'
               }
             >
-              <div>
+              <div className="min-w-0 flex-1">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-teal">
                   {other.category}
                   {other.verifiedDate ? ` · ${other.verifiedDate}` : ''}
@@ -447,14 +447,14 @@ export default function EventDetailPage() {
 
                   <dl className="mt-5 space-y-4 border-t border-border-subtle pt-5 text-sm">
                     <div className="flex items-start justify-between gap-4">
-                      <dt className="text-muted">Category</dt>
-                      <dd className="text-right font-medium text-navy">{event.category}</dd>
+                      <dt className="shrink-0 text-muted">Category</dt>
+                      <dd className="min-w-0 text-right font-medium text-navy">{event.category}</dd>
                     </div>
 
                     {event.organisedBy && (
                       <div className="flex items-start justify-between gap-4">
-                        <dt className="text-muted">Organised By</dt>
-                        <dd className="text-right font-medium text-navy">{event.organisedBy}</dd>
+                        <dt className="shrink-0 text-muted">Organised By</dt>
+                        <dd className="min-w-0 text-right font-medium text-navy">{event.organisedBy}</dd>
                       </div>
                     )}
 
@@ -477,14 +477,14 @@ export default function EventDetailPage() {
 
                     {event.verifiedDate && (
                       <div className="flex items-start justify-between gap-4">
-                        <dt className="text-muted">Date</dt>
-                        <dd className="text-right font-medium text-navy">{event.verifiedDate}</dd>
+                        <dt className="shrink-0 text-muted">Date</dt>
+                        <dd className="min-w-0 text-right font-medium text-navy">{event.verifiedDate}</dd>
                       </div>
                     )}
 
                     <div className="flex items-start justify-between gap-4">
-                      <dt className="text-muted">Location</dt>
-                      <dd className="text-right font-medium text-navy">{event.location}</dd>
+                      <dt className="shrink-0 text-muted">Location</dt>
+                      <dd className="min-w-0 text-right font-medium text-navy">{event.location}</dd>
                     </div>
 
                     {event.associatedOrganisation && (
@@ -524,9 +524,9 @@ export default function EventDetailPage() {
                       <button
                         type="button"
                         onClick={() => setLightboxIndex(0)}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-teal/35 bg-white px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-navy transition hover:border-teal hover:bg-teal/5 hover:text-teal"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-teal/35 bg-white px-3 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-navy transition hover:border-teal hover:bg-teal/5 hover:text-teal sm:px-4 sm:tracking-[0.12em]"
                       >
-                        <Images className="h-4 w-4 text-teal" aria-hidden="true" />
+                        <Images className="h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                         <span>Open Photo Gallery ({event.gallery.length})</span>
                       </button>
                     </div>

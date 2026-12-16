@@ -27,7 +27,7 @@ export function FloatingActions() {
           <div
             ref={dialogRef}
             tabIndex={-1}
-            className="renatus-dropdown-enter w-76 rounded-2xl border border-border-subtle bg-white p-5 shadow-2xl outline-none"
+            className="renatus-dropdown-enter w-76 max-w-[calc(100vw-2rem)] rounded-2xl border border-border-subtle bg-white p-5 shadow-2xl outline-none"
             role="dialog"
             aria-modal="false"
             aria-label="WhatsApp contact options"

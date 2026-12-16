@@ -216,7 +216,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
 
             {langMenuOpen && (
               <div
-                className="renatus-dropdown-enter absolute right-0 mt-2 w-44 rounded-xl border border-border-subtle bg-white p-1.5 text-navy shadow-xl"
+                className="renatus-dropdown-enter absolute right-0 mt-2 w-44 max-w-[calc(100vw-2rem)] rounded-xl border border-border-subtle bg-white p-1.5 text-navy shadow-xl"
                 role="menu"
               >
                 {(Object.keys(LANGUAGE_PACKS) as LanguageCode[]).map((code) => {

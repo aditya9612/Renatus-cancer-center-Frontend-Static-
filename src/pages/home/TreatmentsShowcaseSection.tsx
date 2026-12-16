@@ -62,7 +62,7 @@ export function TreatmentsShowcaseSection() {
     <section
       id="our-services"
       aria-labelledby="treatments-services-heading"
-      className="section-padding scroll-mt-20 border-t border-border-subtle bg-white"
+      className="section-padding scroll-mt-24 border-t border-border-subtle bg-white"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="up">
@@ -91,18 +91,18 @@ export function TreatmentsShowcaseSection() {
         <div aria-label="Confirmed clinical and supportive care pathways" className="mt-10 space-y-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {coreAndSurgicalPathways.map((treatment, idx) => (
-              <Reveal key={treatment.id} direction="up" delay={idx * 60}>
+              <Reveal key={treatment.id} direction="up" delay={idx * 60} className="h-full">
                 <Link
                   to={treatment.route}
                   onPointerMove={handleCardSpotlight}
                   className="renatus-spotlight-card group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-white p-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-start justify-between gap-2">
                       <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
                         {treatment.categoryGroup}
                       </span>
-                      <span className="text-[11px] font-medium tabular-nums text-gold-deep">
+                      <span className="shrink-0 text-[11px] font-medium tabular-nums text-gold-deep">
                         0{idx + 1}
                       </span>
                     </div>
@@ -125,20 +125,20 @@ export function TreatmentsShowcaseSection() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 min-[600px]:grid-cols-2 lg:grid-cols-4">
             {preventionAndSupportivePathways.map((treatment, idx) => (
-              <Reveal key={treatment.id} direction="up" delay={(idx + 1) * 55}>
+              <Reveal key={treatment.id} direction="up" delay={(idx + 1) * 55} className="h-full">
                 <Link
                   to={treatment.route}
                   onPointerMove={handleCardSpotlight}
                   className="renatus-spotlight-card group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-neutral/45 p-4.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-start justify-between gap-2">
                       <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
                         {treatment.categoryGroup}
                       </span>
-                      <span className="text-[11px] font-medium tabular-nums text-gold-deep">
+                      <span className="shrink-0 text-[11px] font-medium tabular-nums text-gold-deep">
                         0{idx + 4}
                       </span>
                     </div>

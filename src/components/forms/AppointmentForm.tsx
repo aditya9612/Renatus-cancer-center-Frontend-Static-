@@ -241,13 +241,13 @@ export function AppointmentForm({
   }
 
   const inputBase =
-    'mt-1.5 min-h-[44px] w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition-[border-color,background-color,box-shadow] duration-200 ease-out focus:bg-white focus:outline-none focus:ring-2';
+    'mt-1.5 min-h-[44px] w-full min-w-0 rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition-[border-color,background-color,box-shadow] duration-200 ease-out focus:bg-white focus:outline-none focus:ring-2';
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-2xl border border-border-subtle bg-white p-6 editorial-shadow sm:p-9"
+      className="rounded-2xl border border-border-subtle bg-white p-5 editorial-shadow sm:p-9"
     >
       <div className="mb-6 border-b border-border-subtle pb-5">
         <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
@@ -291,7 +291,7 @@ export function AppointmentForm({
       )}
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           <label htmlFor="patientName" className="block text-xs font-medium text-navy">
             Patient Name <span className="text-teal-dark">*</span>
           </label>
@@ -317,7 +317,7 @@ export function AppointmentForm({
           )}
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label htmlFor="mobileNumber" className="block text-xs font-medium text-navy">
             Mobile Number <span className="text-teal-dark">*</span>
           </label>
@@ -369,7 +369,7 @@ export function AppointmentForm({
           )}
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label htmlFor="preferredDepartment" className="block text-xs font-medium text-navy">
             Department / Specialty <span className="text-teal-dark">*</span>
           </label>
@@ -399,7 +399,7 @@ export function AppointmentForm({
           )}
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label htmlFor="preferredDoctor" className="block text-xs font-medium text-navy">
             Preferred Doctor <span className="text-xs font-normal text-muted">(Optional)</span>
           </label>
@@ -429,7 +429,7 @@ export function AppointmentForm({
           )}
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label htmlFor="preferredDate" className="block text-xs font-medium text-navy">
             Preferred Date <span className="text-teal-dark">*</span>
           </label>
@@ -455,7 +455,7 @@ export function AppointmentForm({
           )}
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label htmlFor="preferredTime" className="block text-xs font-medium text-navy">
             Preferred Time Window <span className="text-teal-dark">*</span>
           </label>
@@ -541,7 +541,7 @@ export function AppointmentForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="btn-press inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-navy px-6 py-3 text-sm font-medium text-white shadow-sm hover:-translate-y-0.5 hover:bg-teal hover:shadow-md disabled:cursor-not-allowed disabled:opacity-65"
+          className="btn-press inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-navy px-4 py-3 text-sm font-medium text-white shadow-sm hover:-translate-y-0.5 hover:bg-teal hover:shadow-md disabled:cursor-not-allowed disabled:opacity-65 sm:px-6"
         >
           {isSubmitting ? (
             <>

@@ -122,7 +122,7 @@ export function TestimonialsSection() {
     <section
       id="patient-testimonials"
       aria-labelledby="patient-testimonials-heading"
-      className="section-padding relative scroll-mt-20 overflow-hidden bg-gradient-to-b from-[#0E263E] via-[#0B1F33] to-[#081726] text-white"
+      className="section-padding relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#0E263E] via-[#0B1F33] to-[#081726] text-white"
     >
       <div
         aria-hidden="true"
@@ -133,8 +133,8 @@ export function TestimonialsSection() {
         <Reveal direction="up">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <div className="mb-3.5 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold sm:text-xs">
-                <span className="h-px w-8 bg-gold/75" aria-hidden="true" />
+              <div className="mb-3.5 inline-flex items-start gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold sm:text-xs">
+                <span className="mt-[0.55em] h-px w-8 shrink-0 bg-gold/75" aria-hidden="true" />
                 <span>{TESTIMONIALS_SECTION_COPY.eyebrow}</span>
               </div>
 

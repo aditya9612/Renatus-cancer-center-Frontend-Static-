@@ -177,8 +177,8 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
               totalPathwaysCount === 1
                 ? 'max-w-md'
                 : totalPathwaysCount === 2
-                  ? 'md:grid-cols-2 lg:max-w-4xl'
-                  : 'md:grid-cols-2 lg:grid-cols-3',
+                  ? 'min-[600px]:grid-cols-2 lg:max-w-4xl'
+                  : 'min-[600px]:grid-cols-2 lg:grid-cols-3',
             )}
           >
             {relatedDoctors.map((doc) => (
@@ -193,7 +193,7 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
             <h3 className="font-serif text-xl font-semibold text-navy">
               Other Confirmed Services
             </h3>
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 gap-4 min-[600px]:grid-cols-2 md:grid-cols-3">
               {otherTreatments.map((other) => (
                 <Link
                   key={other.id}

@@ -60,13 +60,13 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
           <p className="mt-3 text-xs font-medium text-muted">{doctor.experienceLabel}</p>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-2.5 border-t border-border-subtle pt-4">
+        <div className="mt-6 grid grid-cols-1 gap-2.5 border-t border-border-subtle pt-4 min-[360px]:grid-cols-2">
           <Link
             to={`/experts/${doctor.slug}`}
             className="btn-press inline-flex min-h-[42px] items-center justify-center gap-1 rounded-lg border border-border-subtle bg-soft-white px-3 py-2 text-xs font-medium text-navy hover:border-navy hover:bg-white"
           >
             <span>View Profile</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </Link>
           <Link
             to={`/book-appointment?department=${encodeURIComponent(
@@ -74,7 +74,7 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
             )}&doctor=${encodeURIComponent(doctor.name)}`}
             className="btn-press inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-navy px-3 py-2 text-xs font-medium text-white hover:bg-teal"
           >
-            <CalendarCheck className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+            <CalendarCheck className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
             <span>Book</span>
           </Link>
         </div>

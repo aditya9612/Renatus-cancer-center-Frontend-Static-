@@ -33,7 +33,7 @@ export function ExpertsSection() {
   }, [selectedSpecialty, filteredDoctors.length]);
 
   return (
-    <section aria-labelledby="home-experts-heading" className="section-padding bg-soft-neutral/55">
+    <section aria-labelledby="home-experts-heading" className="section-padding scroll-mt-24 bg-soft-neutral/55">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="up">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -103,8 +103,8 @@ export function ExpertsSection() {
                   filteredDoctors.length === 1
                     ? 'max-w-md'
                     : filteredDoctors.length === 2
-                      ? 'md:grid-cols-2 lg:mx-auto lg:max-w-4xl'
-                      : 'md:grid-cols-2 lg:grid-cols-3',
+                      ? 'min-[600px]:grid-cols-2 lg:mx-auto lg:max-w-4xl'
+                      : 'min-[600px]:grid-cols-2 lg:grid-cols-3',
                 )}
               >
                 {filteredDoctors.map((doctor) => (
@@ -130,8 +130,8 @@ export function ExpertsSection() {
                     specialtiesWithoutIndividualProfiles.length === 1
                       ? 'max-w-xl'
                       : specialtiesWithoutIndividualProfiles.length === 2
-                        ? 'md:grid-cols-2'
-                        : 'md:grid-cols-2 lg:grid-cols-3',
+                        ? 'min-[600px]:grid-cols-2'
+                        : 'min-[600px]:grid-cols-2 lg:grid-cols-3',
                   )}
                 >
                   {specialtiesWithoutIndividualProfiles.map((spec) => (
