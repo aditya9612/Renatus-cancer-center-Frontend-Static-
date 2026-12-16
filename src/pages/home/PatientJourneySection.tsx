@@ -9,11 +9,13 @@ import {
   ShieldCheck,
   Stethoscope,
 } from 'lucide-react';
+import type { CSSProperties } from 'react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/animations/Reveal';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { FINANCIAL_GUIDANCE, HOSPITAL_INFO, PATIENT_JOURNEY_STEPS } from '@/data/hospital';
+import { useInView } from '@/hooks/useInView';
 import { cn } from '@/utils/cn';
 
 const JOURNEY_ICONS = [
@@ -26,6 +28,7 @@ const JOURNEY_ICONS = [
 
 export function PatientJourneySection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const { ref: journeyRef, inView: journeyInView } = useInView<HTMLDivElement>();
   const activeStep = PATIENT_JOURNEY_STEPS[activeIndex];
   const progressRatio =
     PATIENT_JOURNEY_STEPS.length > 1
@@ -45,11 +48,15 @@ export function PatientJourneySection() {
           />
         </Reveal>
 
-        <div className="mt-12">
+        <div
+          ref={journeyRef}
+          data-visible={journeyInView ? 'true' : 'false'}
+          className="renatus-stagger-parent mt-12"
+        >
           {/* Desktop 5-Stage Timeline with Animated Progress Track */}
           <div className="hidden lg:block">
             <div className="relative mx-auto mb-6 px-12" aria-hidden="true">
-              <div className="h-[2px] w-full rounded-full bg-border-subtle" />
+              <div className="renatus-line-draw h-[2px] w-full rounded-full bg-border-subtle" />
               <div
                 className="absolute left-12 right-12 top-0 h-[2px] origin-left rounded-full bg-teal transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{ transform: `scaleX(${progressRatio})` }}
@@ -72,8 +79,9 @@ export function PatientJourneySection() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setActiveIndex(idx)}
+                    style={{ '--stagger-idx': idx } as CSSProperties}
                     className={cn(
-                      'group flex h-full flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-250',
+                      'renatus-stagger-item group flex h-full flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5',
                       isActive
                         ? 'border-teal bg-soft-white editorial-shadow'
                         : 'border-border-subtle bg-white hover:border-teal/40 hover:bg-soft-white/50',
@@ -83,9 +91,9 @@ export function PatientJourneySection() {
                       <div className="flex items-center justify-between">
                         <span
                           className={cn(
-                            'inline-flex h-9 w-9 items-center justify-center rounded-xl transition-colors duration-250',
+                            'renatus-icon-enter inline-flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-300 group-hover:scale-105',
                             isActive
-                              ? 'bg-navy text-gold'
+                              ? 'bg-navy text-gold shadow-sm'
                               : isCompleted
                                 ? 'bg-teal/12 text-teal-dark'
                                 : 'bg-soft-neutral text-navy group-hover:bg-teal/10 group-hover:text-teal-dark',
@@ -95,7 +103,7 @@ export function PatientJourneySection() {
                         </span>
                         <span
                           className={cn(
-                            'font-serif text-base font-semibold tabular-nums',
+                            'font-serif text-base font-semibold tabular-nums transition-colors duration-250',
                             isActive ? 'text-teal-dark' : 'text-muted',
                           )}
                         >
@@ -121,8 +129,9 @@ export function PatientJourneySection() {
               return (
                 <div
                   key={item.step}
+                  style={{ '--stagger-idx': idx } as CSSProperties}
                   className={cn(
-                    'rounded-2xl border transition-colors',
+                    'renatus-stagger-item rounded-2xl border transition-colors duration-250',
                     isActive
                       ? 'border-teal bg-soft-white editorial-shadow'
                       : 'border-border-subtle bg-white',
@@ -136,7 +145,7 @@ export function PatientJourneySection() {
                   >
                     <span
                       className={cn(
-                        'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors',
+                        'renatus-icon-enter flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-250',
                         isActive ? 'bg-navy text-gold' : 'bg-soft-neutral text-navy',
                       )}
                     >

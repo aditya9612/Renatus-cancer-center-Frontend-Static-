@@ -1,4 +1,5 @@
 import { ArrowRight, BookOpen, ChevronDown, Phone } from 'lucide-react';
+import type { CSSProperties } from 'react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/animations/Reveal';
@@ -61,14 +62,15 @@ export function FaqSection() {
             </div>
           </Reveal>
 
-          <Reveal direction="up" delay={90} className="space-y-3 lg:col-span-7">
-            {previewFaqs.map((faq) => {
+          <Reveal direction="up" delay={90} className="renatus-stagger-parent space-y-3 lg:col-span-7">
+            {previewFaqs.map((faq, idx) => {
               const isOpen = openId === faq.id;
               return (
                 <div
                   key={faq.id}
+                  style={{ '--stagger-idx': idx } as CSSProperties}
                   className={cn(
-                    'overflow-hidden rounded-2xl border bg-white transition-all duration-250',
+                    'renatus-stagger-item overflow-hidden rounded-2xl border bg-white transition-all duration-250',
                     isOpen
                       ? 'border-teal/45 border-l-4 border-l-teal editorial-shadow'
                       : 'border-border-subtle hover:border-teal/30',

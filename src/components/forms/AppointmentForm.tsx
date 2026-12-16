@@ -241,7 +241,7 @@ export function AppointmentForm({
   }
 
   const inputBase =
-    'mt-1.5 min-h-[44px] w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:bg-white focus:outline-none focus:ring-2';
+    'mt-1.5 min-h-[44px] w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition-[border-color,background-color,box-shadow] duration-200 ease-out focus:bg-white focus:outline-none focus:ring-2';
 
   return (
     <form
@@ -494,7 +494,7 @@ export function AppointmentForm({
             aria-describedby={errors.reasonForAppointment ? 'reasonForAppointment-error' : undefined}
             {...register('reasonForAppointment')}
             className={cn(
-              'mt-1.5 w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:bg-white focus:outline-none focus:ring-2',
+              'mt-1.5 w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition-[border-color,background-color,box-shadow] duration-200 ease-out focus:bg-white focus:outline-none focus:ring-2',
               errors.reasonForAppointment
                 ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
                 : 'border-border-subtle focus:border-teal focus:ring-teal/15',
@@ -541,7 +541,7 @@ export function AppointmentForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="btn-press inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-navy px-6 py-3 text-sm font-medium text-white shadow-sm hover:bg-teal disabled:cursor-not-allowed disabled:opacity-65"
+          className="btn-press inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-navy px-6 py-3 text-sm font-medium text-white shadow-sm hover:-translate-y-0.5 hover:bg-teal hover:shadow-md disabled:cursor-not-allowed disabled:opacity-65"
         >
           {isSubmitting ? (
             <>

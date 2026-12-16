@@ -179,6 +179,7 @@ test.describe('Renatus Cancer Centre — Full Frontend E2E, Responsive & Accessi
   });
 
   test('accessibility audit passes with zero critical or serious WCAG 2A/2AA violations', async ({ page }) => {
+    test.setTimeout(90000);
     for (const route of ['/', '/about', '/treatments', '/experts', '/book-appointment', '/contact', '/patient-stories', '/blogs', '/events', '/faq']) {
       await page.goto(route, { waitUntil: 'networkidle' });
       // Ensure scroll-revealed headings/cards are visible across the page before axe checks

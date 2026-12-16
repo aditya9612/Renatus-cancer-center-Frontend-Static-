@@ -1,8 +1,9 @@
 import { ArrowRight, CalendarCheck, ChevronRight, MapPin, Phone } from 'lucide-react';
 import type { FormEvent } from 'react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatedMetric } from '@/components/animations/AnimatedMetric';
+import { HeroMotionBackground } from '@/components/animations/HeroMotionBackground';
 import { HeroVisualAssembly } from '@/components/animations/HeroVisualAssembly';
 import type { LightboxSlide } from '@/components/common/LightboxModal';
 import { LightboxModal } from '@/components/common/LightboxModal';
@@ -46,6 +47,7 @@ const HERO_LIGHTBOX_SLIDES: LightboxSlide[] = [
 export function HeroSection() {
   const { t } = useLanguage();
   const navigate = useNavigate();
+  const heroRef = useRef<HTMLElement>(null);
   const [quickDepartment, setQuickDepartment] = useState(
     DEPARTMENT_BOOKING_CONFIGS[0]?.department ?? 'Medical Oncology',
   );
@@ -64,7 +66,10 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-[700px] overflow-hidden bg-navy-deep text-white lg:min-h-[820px]">
+    <section
+      ref={heroRef}
+      className="relative min-h-[700px] overflow-hidden bg-navy-deep text-white lg:min-h-[820px]"
+    >
       <div className="absolute inset-0">
         <ResponsiveImage
           src="/images/hero-consultation.jpg"
@@ -83,6 +88,7 @@ export function HeroSection() {
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-[#081829]/92 via-transparent to-[#081829]/60"
         />
+        <HeroMotionBackground containerRef={heroRef} />
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-[700px] max-w-7xl flex-col justify-between px-4 pb-14 pt-28 sm:px-6 sm:pb-16 sm:pt-34 lg:min-h-[820px] lg:px-8">

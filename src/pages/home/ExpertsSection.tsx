@@ -10,11 +10,13 @@ import {
   DOCTOR_SPECIALTY_FILTER_OPTIONS,
   getDoctorsBySpecialty,
 } from '@/data/doctors';
+import { useInView } from '@/hooks/useInView';
 import type { DoctorSpecialty } from '@/types';
 import { cn } from '@/utils/cn';
 
 export function ExpertsSection() {
   const [selectedSpecialty, setSelectedSpecialty] = useState<'All' | DoctorSpecialty>('All');
+  const { ref: resultsRef, inView: resultsInView } = useInView<HTMLDivElement>();
 
   const filteredDoctors = useMemo(
     () => getDoctorsBySpecialty(selectedSpecialty),
@@ -86,52 +88,59 @@ export function ExpertsSection() {
           </p>
         </div>
 
-        <div key={selectedSpecialty} className="renatus-filter-enter mt-10 space-y-10">
-          {/* Verified Individual Specialist Portraits */}
-          {filteredDoctors.length > 0 && (
-            <div
-              className={cn(
-                'grid grid-cols-1 gap-7',
-                filteredDoctors.length === 1
-                  ? 'max-w-md'
-                  : filteredDoctors.length === 2
-                    ? 'md:grid-cols-2 lg:mx-auto lg:max-w-4xl'
-                    : 'md:grid-cols-2 lg:grid-cols-3',
-              )}
-            >
-              {filteredDoctors.map((doctor) => (
-                <DoctorCard key={doctor.id} doctor={doctor} />
-              ))}
-            </div>
-          )}
-
-          {/* Balanced Department Coordination Cards */}
-          {specialtiesWithoutIndividualProfiles.length > 0 && (
-            <div>
-              {filteredDoctors.length > 0 && (
-                <div className="mb-5 flex items-center gap-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy">
-                    Coordinated Department Consultations
-                  </span>
-                  <span className="h-px flex-1 bg-border-subtle" aria-hidden="true" />
-                </div>
-              )}
+        <div
+          ref={resultsRef}
+          data-direction="up"
+          data-visible={resultsInView ? 'true' : 'false'}
+          className="renatus-reveal mt-10"
+        >
+          <div key={selectedSpecialty} className="renatus-filter-enter space-y-10">
+            {/* Verified Individual Specialist Portraits */}
+            {filteredDoctors.length > 0 && (
               <div
                 className={cn(
-                  'grid grid-cols-1 gap-6',
-                  specialtiesWithoutIndividualProfiles.length === 1
-                    ? 'max-w-xl'
-                    : specialtiesWithoutIndividualProfiles.length === 2
-                      ? 'md:grid-cols-2'
+                  'grid grid-cols-1 gap-7',
+                  filteredDoctors.length === 1
+                    ? 'max-w-md'
+                    : filteredDoctors.length === 2
+                      ? 'md:grid-cols-2 lg:mx-auto lg:max-w-4xl'
                       : 'md:grid-cols-2 lg:grid-cols-3',
                 )}
               >
-                {specialtiesWithoutIndividualProfiles.map((spec) => (
-                  <DepartmentCareCard key={spec} specialty={spec} />
+                {filteredDoctors.map((doctor) => (
+                  <DoctorCard key={doctor.id} doctor={doctor} />
                 ))}
               </div>
-            </div>
-          )}
+            )}
+
+            {/* Balanced Department Coordination Cards */}
+            {specialtiesWithoutIndividualProfiles.length > 0 && (
+              <div>
+                {filteredDoctors.length > 0 && (
+                  <div className="mb-5 flex items-center gap-3">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy">
+                      Coordinated Department Consultations
+                    </span>
+                    <span className="h-px flex-1 bg-border-subtle" aria-hidden="true" />
+                  </div>
+                )}
+                <div
+                  className={cn(
+                    'grid grid-cols-1 gap-6',
+                    specialtiesWithoutIndividualProfiles.length === 1
+                      ? 'max-w-xl'
+                      : specialtiesWithoutIndividualProfiles.length === 2
+                        ? 'md:grid-cols-2'
+                        : 'md:grid-cols-2 lg:grid-cols-3',
+                  )}
+                >
+                  {specialtiesWithoutIndividualProfiles.map((spec) => (
+                    <DepartmentCareCard key={spec} specialty={spec} />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

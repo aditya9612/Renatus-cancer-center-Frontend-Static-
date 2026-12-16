@@ -20,6 +20,7 @@ export function TestimonialsSection() {
   const total = testimonials.length;
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [slideDir, setSlideDir] = useState<'next' | 'prev'>('next');
   const [dragOffsetX, setDragOffsetX] = useState(0);
   const [isDraggingTouch, setIsDraggingTouch] = useState(false);
   const [activeVideoItem, setActiveVideoItem] = useState<PatientTestimonialItem | null>(null);
@@ -32,20 +33,21 @@ export function TestimonialsSection() {
   const activeItem = testimonials[safeIndex] ?? null;
 
   const goToIndex = useCallback(
-    (targetIdx: number) => {
+    (targetIdx: number, direction?: 'next' | 'prev') => {
       if (total <= 1) return;
       const normalized = ((targetIdx % total) + total) % total;
+      setSlideDir(direction ?? (targetIdx < safeIndex ? 'prev' : 'next'));
       setActiveIndex(normalized);
     },
-    [total],
+    [total, safeIndex],
   );
 
   const goNext = useCallback(() => {
-    goToIndex(safeIndex + 1);
+    goToIndex(safeIndex + 1, 'next');
   }, [goToIndex, safeIndex]);
 
   const goPrev = useCallback(() => {
-    goToIndex(safeIndex - 1);
+    goToIndex(safeIndex - 1, 'prev');
   }, [goToIndex, safeIndex]);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -212,6 +214,7 @@ export function TestimonialsSection() {
                   item={activeItem}
                   index={safeIndex}
                   total={total}
+                  slideDir={slideDir}
                   onOpenVideo={setActiveVideoItem}
                 />
               </div>

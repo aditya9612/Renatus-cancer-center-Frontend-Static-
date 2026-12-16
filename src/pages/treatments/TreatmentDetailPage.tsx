@@ -9,6 +9,7 @@ import { SectionHeading } from '@/components/common/SectionHeading';
 import { VERIFIED_DOCTORS } from '@/data/doctors';
 import { TREATMENT_BY_ID, TREATMENTS } from '@/data/treatments';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import { useInView } from '@/hooks/useInView';
 import { AppointmentCtaSection } from '@/pages/home/AppointmentCtaSection';
 import { cn } from '@/utils/cn';
 
@@ -18,6 +19,7 @@ interface TreatmentDetailPageProps {
 
 export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPageProps) {
   const treatment = TREATMENT_BY_ID[treatmentId];
+  const { ref: relatedRef, inView: relatedInView } = useInView<HTMLDivElement>();
 
   useDocumentMeta({
     title: `${treatment.title} | Renatus Cancer Centre`,
@@ -167,8 +169,11 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
           </div>
 
           <div
+            ref={relatedRef}
+            data-direction="up"
+            data-visible={relatedInView ? 'true' : 'false'}
             className={cn(
-              'mt-10 grid grid-cols-1 gap-7',
+              'renatus-reveal mt-10 grid grid-cols-1 gap-7',
               totalPathwaysCount === 1
                 ? 'max-w-md'
                 : totalPathwaysCount === 2

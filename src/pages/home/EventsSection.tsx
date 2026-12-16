@@ -5,11 +5,13 @@ import { Reveal } from '@/components/animations/Reveal';
 import { EventCard } from '@/components/cards/EventCard';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { EVENT_CATEGORIES, EVENTS_PAGE_COPY, RENATUS_EVENTS } from '@/data/events';
+import { useInView } from '@/hooks/useInView';
 import type { EventItem } from '@/types';
 import { cn } from '@/utils/cn';
 
 export function EventsSection() {
   const [categoryFilter, setCategoryFilter] = useState<'All' | EventItem['category']>('All');
+  const { ref: eventsRef, inView: eventsInView } = useInView<HTMLDivElement>();
 
   const visibleEvents = useMemo(() => {
     if (categoryFilter === 'All') return RENATUS_EVENTS;
@@ -66,23 +68,30 @@ export function EventsSection() {
           </div>
         </Reveal>
 
-        <div key={categoryFilter} className="renatus-filter-enter mt-10 space-y-8">
-          {leadEvent && <EventCard event={leadEvent} featured />}
+        <div
+          ref={eventsRef}
+          data-direction="up"
+          data-visible={eventsInView ? 'true' : 'false'}
+          className="renatus-reveal mt-10"
+        >
+          <div key={categoryFilter} className="renatus-filter-enter space-y-8">
+            {leadEvent && <EventCard event={leadEvent} featured />}
 
-          {gridEvents.length > 0 && (
-            <div
-              className={cn(
-                'grid grid-cols-1 gap-8',
-                gridEvents.length >= 3
-                  ? 'md:grid-cols-2 lg:grid-cols-3'
-                  : 'lg:grid-cols-2 lg:gap-10',
-              )}
-            >
-              {gridEvents.map((event) => (
-                <EventCard key={event.id} event={event} />
-              ))}
-            </div>
-          )}
+            {gridEvents.length > 0 && (
+              <div
+                className={cn(
+                  'grid grid-cols-1 gap-8',
+                  gridEvents.length >= 3
+                    ? 'md:grid-cols-2 lg:grid-cols-3'
+                    : 'lg:grid-cols-2 lg:gap-10',
+                )}
+              >
+                {gridEvents.map((event) => (
+                  <EventCard key={event.id} event={event} />
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

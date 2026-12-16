@@ -1,4 +1,5 @@
 import { ArrowRight, Check } from 'lucide-react';
+import type { CSSProperties } from 'react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/animations/Reveal';
@@ -40,7 +41,7 @@ export function AboutRenatusSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
-          <Reveal direction="up" className="lg:col-span-6">
+          <Reveal direction="up" className="renatus-stagger-parent lg:col-span-6">
             <div className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-teal-dark sm:text-xs">
               <span className="h-px w-8 bg-gold" aria-hidden="true" />
               <span>About Renatus Cancer Centre</span>
@@ -64,10 +65,11 @@ export function AboutRenatusSection() {
 
             {/* Editorial Hairline Commitments */}
             <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
-              {WHY_CHOOSE_FEATURES.slice(0, 4).map((pillar) => (
+              {WHY_CHOOSE_FEATURES.slice(0, 4).map((pillar, idx) => (
                 <li
                   key={pillar.id}
-                  className="border-t border-border-subtle pt-4"
+                  style={{ '--stagger-idx': idx } as CSSProperties}
+                  className="renatus-stagger-item border-t border-border-subtle pt-4"
                 >
                   <div className="flex items-center gap-2">
                     <Check className="h-3.5 w-3.5 shrink-0 text-teal-dark" aria-hidden="true" />
@@ -101,14 +103,14 @@ export function AboutRenatusSection() {
             </div>
           </Reveal>
 
-          <Reveal direction="curtain" delay={120} className="lg:col-span-6">
+          <Reveal direction="curtain" delay={120} className="renatus-stagger-parent lg:col-span-6">
             <div className="relative sm:pb-16 lg:pb-20">
               <div className="w-full sm:mr-auto sm:w-[88%]">
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(0)}
                   aria-label="Inspect Welcome and Patient Concierge Atrium environment"
-                  className="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl text-left ring-1 ring-navy/10 shadow-[0_24px_56px_-18px_rgba(16,43,70,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-4"
+                  className="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl text-left ring-1 ring-navy/10 shadow-[0_24px_56px_-18px_rgba(16,43,70,0.16)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_28px_62px_-16px_rgba(16,43,70,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-4"
                 >
                   <ResponsiveImage
                     src={ABOUT_SLIDES[0].image}
@@ -127,12 +129,15 @@ export function AboutRenatusSection() {
                 </button>
               </div>
 
-              <div className="relative z-10 mt-4 w-full sm:absolute sm:bottom-0 sm:right-0 sm:mt-0 sm:w-[46%]">
+              <div
+                style={{ '--stagger-idx': 2 } as CSSProperties}
+                className="renatus-stagger-item relative z-10 mt-4 w-full sm:absolute sm:bottom-0 sm:right-0 sm:mt-0 sm:w-[46%]"
+              >
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(1)}
                   aria-label="Inspect Private Family Consultation Lounge environment"
-                  className="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border-[5px] border-soft-white bg-soft-white text-left ring-1 ring-navy/10 shadow-[0_24px_48px_-14px_rgba(16,43,70,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-4"
+                  className="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border-[5px] border-soft-white bg-soft-white text-left ring-1 ring-navy/10 shadow-[0_24px_48px_-14px_rgba(16,43,70,0.22)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:ring-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-4"
                 >
                   <ResponsiveImage
                     src={ABOUT_SLIDES[1].image}

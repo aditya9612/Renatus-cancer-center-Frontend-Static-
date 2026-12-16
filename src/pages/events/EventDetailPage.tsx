@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { Reveal } from '@/components/animations/Reveal';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import type { LightboxSlide } from '@/components/common/LightboxModal';
 import { LightboxModal } from '@/components/common/LightboxModal';
@@ -224,7 +225,8 @@ export default function EventDetailPage() {
       {/* Main Cover Photograph */}
       <section className="bg-white pt-8 sm:pt-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-2xl border border-border-subtle bg-soft-white editorial-shadow">
+          <Reveal direction="curtain">
+            <div className="overflow-hidden rounded-2xl border border-border-subtle bg-soft-white editorial-shadow">
             <button
               type="button"
               onClick={() => setLightboxIndex(0)}
@@ -252,7 +254,8 @@ export default function EventDetailPage() {
                 <span>{hasGallery ? 'View in Lightbox' : 'Inspect Visual'}</span>
               </span>
             </button>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -595,8 +598,10 @@ export default function EventDetailPage() {
               }
             >
               {event.gallery.map((photo, idx) => (
-                <div
+                <Reveal
                   key={photo.id}
+                  direction="up"
+                  delay={Math.min(idx, 3) * 60}
                   className={event.gallery?.length === 3 ? '' : 'mb-7 break-inside-avoid'}
                 >
                   <figure className="overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-shadow duration-300 hover:editorial-shadow-hover">
@@ -642,7 +647,7 @@ export default function EventDetailPage() {
                       </p>
                     </figcaption>
                   </figure>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>

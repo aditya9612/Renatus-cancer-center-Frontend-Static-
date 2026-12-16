@@ -21,7 +21,7 @@ export function EditorialTestimonialVisual({
   const manifest = IMAGE_MANIFEST[item.media.src];
 
   return (
-    <div className="renatus-story-swap absolute inset-0 h-full w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
+    <div className="renatus-story-visual-swap absolute inset-0 h-full w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
       {!imageError ? (
         <picture className="block h-full w-full">
           {manifest?.avifSrcSet && (
@@ -98,6 +98,7 @@ interface EditorialTestimonialNarrativeProps {
   item: PatientTestimonialItem;
   index: number;
   total: number;
+  slideDir?: 'next' | 'prev';
   onOpenVideo?: (item: PatientTestimonialItem) => void;
 }
 
@@ -105,6 +106,7 @@ export function EditorialTestimonialNarrative({
   item,
   index,
   total,
+  slideDir = 'next',
   onOpenVideo,
 }: EditorialTestimonialNarrativeProps) {
   const displayName = item.isAnonymous
@@ -117,6 +119,7 @@ export function EditorialTestimonialNarrative({
   return (
     <article
       aria-label={`Patient story ${index + 1} of ${total}: ${displayName}`}
+      data-slide-dir={slideDir}
       className="renatus-story-swap flex flex-col justify-center"
     >
       <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
@@ -156,10 +159,10 @@ export function EditorialTestimonialNarrative({
 
       <div
         aria-hidden="true"
-        className="my-5 h-px w-20 bg-gradient-to-r from-gold via-[#E3C78F] to-transparent sm:my-6"
+        className="renatus-quote-rule my-5 h-px w-20 bg-gradient-to-r from-gold via-[#E3C78F] to-transparent sm:my-6"
       />
 
-      <div className="relative">
+      <div className="renatus-quote-fade relative">
         <span
           aria-hidden="true"
           className="pointer-events-none block select-none font-serif text-3xl leading-[0.75] text-gold/60"
@@ -171,7 +174,7 @@ export function EditorialTestimonialNarrative({
         </blockquote>
       </div>
 
-      <footer className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-5">
+      <footer className="renatus-quote-author mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-5">
         <div>
           <p className="font-serif text-lg font-semibold tracking-wide text-white sm:text-xl">
             {displayName}

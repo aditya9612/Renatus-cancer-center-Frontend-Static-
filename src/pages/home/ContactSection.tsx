@@ -1,4 +1,5 @@
 import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import type { CSSProperties } from 'react';
 import { Reveal } from '@/components/animations/Reveal';
 import { EmergencyNotice } from '@/components/common/EmergencyNotice';
 import { SectionHeading } from '@/components/common/SectionHeading';
@@ -19,10 +20,13 @@ export function ContactSection() {
         </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <Reveal direction="up" delay={60} className="space-y-6 lg:col-span-5">
+          <Reveal direction="up" delay={60} className="renatus-stagger-parent space-y-6 lg:col-span-5">
             <div className="space-y-5 rounded-2xl border border-border-subtle bg-soft-white p-7 editorial-shadow">
-              <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal/20 bg-white text-teal-dark">
+              <div
+                style={{ '--stagger-idx': 0 } as CSSProperties}
+                className="renatus-stagger-item group flex items-start gap-4"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal/20 bg-white text-teal-dark transition-all duration-200 group-hover:scale-105 group-hover:border-teal/45">
                   <Phone className="h-4.5 w-4.5" aria-hidden="true" />
                 </div>
                 <div>
@@ -39,8 +43,11 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 border-t border-border-subtle pt-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal/20 bg-white text-teal-dark">
+              <div
+                style={{ '--stagger-idx': 1 } as CSSProperties}
+                className="renatus-stagger-item group flex items-start gap-4 border-t border-border-subtle pt-5"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal/20 bg-white text-teal-dark transition-all duration-200 group-hover:scale-105 group-hover:border-teal/45">
                   <Mail className="h-4.5 w-4.5" aria-hidden="true" />
                 </div>
                 <div>
@@ -56,8 +63,11 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 border-t border-border-subtle pt-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal/20 bg-white text-teal-dark">
+              <div
+                style={{ '--stagger-idx': 2 } as CSSProperties}
+                className="renatus-stagger-item group flex items-start gap-4 border-t border-border-subtle pt-5"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal/20 bg-white text-teal-dark transition-all duration-200 group-hover:scale-105 group-hover:border-teal/45">
                   <Clock className="h-4.5 w-4.5" aria-hidden="true" />
                 </div>
                 <div>
@@ -70,8 +80,11 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 border-t border-border-subtle pt-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal/20 bg-white text-teal-dark">
+              <div
+                style={{ '--stagger-idx': 3 } as CSSProperties}
+                className="renatus-stagger-item group flex items-start gap-4 border-t border-border-subtle pt-5"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal/20 bg-white text-teal-dark transition-all duration-200 group-hover:scale-105 group-hover:border-teal/45">
                   <MapPin className="h-4.5 w-4.5" aria-hidden="true" />
                 </div>
                 <div>

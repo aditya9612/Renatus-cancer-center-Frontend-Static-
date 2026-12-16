@@ -1,6 +1,7 @@
 import { ArrowRight, CalendarCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
+import { useSpotlightPointer } from '@/hooks/useSpotlight';
 import type { HospitalServiceItem } from '@/types';
 
 interface ServiceCardProps {
@@ -8,6 +9,7 @@ interface ServiceCardProps {
 }
 
 export function ServiceCard({ service }: ServiceCardProps) {
+  const { onPointerMove } = useSpotlightPointer<HTMLElement>();
   const bookingPath = service.bookingDepartment
     ? `/book-appointment?department=${encodeURIComponent(service.bookingDepartment)}`
     : '/book-appointment';
@@ -15,7 +17,8 @@ export function ServiceCard({ service }: ServiceCardProps) {
   return (
     <article
       id={`service-${service.id}`}
-      className="group scroll-mt-28 flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 hover:border-teal/35 hover:editorial-shadow-hover"
+      onPointerMove={onPointerMove}
+      className="renatus-spotlight-card group scroll-mt-28 flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-teal/35 hover:editorial-shadow-hover"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-soft-neutral">
         <ResponsiveImage

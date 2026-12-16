@@ -1,8 +1,32 @@
 /* Responsive & Accessibility Motion Guards */
 
+@media (max-width: 767px) {
+  .renatus-hero-3d-floor,
+  .renatus-hero-3d-ring-3,
+  .renatus-hero-cursor-ring,
+  .renatus-hero-cursor-dot {
+    display: none;
+  }
+
+  .renatus-hero-3d-ring-1,
+  .renatus-hero-3d-ring-2,
+  .renatus-hero-orb {
+    animation-duration: 36s;
+    opacity: 0.75;
+  }
+}
+
 @media (max-width: 639px) {
   .renatus-assembly-stage {
     min-height: 195px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .renatus-spotlight-card::after,
+  .renatus-hero-cursor-ring,
+  .renatus-hero-cursor-dot {
+    display: none;
   }
 }
 
@@ -18,10 +42,33 @@
     transition-delay: 0ms !important;
   }
 
-  .renatus-reveal {
+  .renatus-reveal,
+  .renatus-stagger-parent[data-visible] .renatus-stagger-item,
+  .renatus-stagger-parent[data-visible] .renatus-icon-enter,
+  .renatus-stagger-parent[data-visible] .renatus-line-draw,
+  .renatus-line-draw,
+  .renatus-quote-rule,
+  .renatus-quote-fade,
+  .renatus-quote-author,
+  .renatus-story-visual-swap,
+  .renatus-assembly-primary,
+  .renatus-assembly-secondary,
+  .renatus-assembly-tertiary {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
+  }
+
+  .renatus-hero-3d-floor,
+  .renatus-hero-3d-ring,
+  .renatus-hero-orb {
+    animation: none !important;
+  }
+
+  .renatus-hero-cursor-ring,
+  .renatus-hero-cursor-dot,
+  .renatus-spotlight-card::after {
+    display: none !important;
   }
 
   .brand-logo,

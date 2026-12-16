@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
+import { useSpotlightPointer } from '@/hooks/useSpotlight';
 import type { TreatmentItem } from '@/types';
 
 interface TreatmentCardProps {
@@ -8,8 +9,13 @@ interface TreatmentCardProps {
 }
 
 export function TreatmentCard({ treatment }: TreatmentCardProps) {
+  const { onPointerMove } = useSpotlightPointer<HTMLElement>();
+
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 hover:border-teal/40 hover:editorial-shadow-hover">
+    <article
+      onPointerMove={onPointerMove}
+      className="renatus-spotlight-card group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-teal/40 hover:editorial-shadow-hover"
+    >
       <Link to={treatment.route} className="block overflow-hidden bg-soft-neutral">
         <ResponsiveImage
           src={treatment.image}

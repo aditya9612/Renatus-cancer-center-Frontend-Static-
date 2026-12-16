@@ -1,5 +1,6 @@
 import { Expand } from 'lucide-react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, PointerEvent } from 'react';
+import { useCallback, useRef } from 'react';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
 
 export interface HeroAssemblyLayer {
@@ -41,12 +42,15 @@ const DEFAULT_SANCTUARY_LAYERS: HeroAssemblyLayer[] = [
 
 /**
  * Architectural sanctuary photo showcase for the hero right column.
- * Uses subtle hover micro-depth and zero continuous animation loops.
+ * Features a staggered single-run 3D depth entrance and subtle desktop pointer tilt
+ * with zero continuous animation loops.
  */
 export function HeroVisualAssembly({
   onOpenLightbox,
   layers = DEFAULT_SANCTUARY_LAYERS,
 }: HeroVisualAssemblyProps) {
+  const innerRef = useRef<HTMLDivElement>(null);
+
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -54,16 +58,44 @@ export function HeroVisualAssembly({
     }
   };
 
+  const handlePointerMove = useCallback((e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch' || typeof window === 'undefined') return;
+    if (
+      typeof window.matchMedia === 'function' &&
+      (!window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    ) {
+      return;
+    }
+    const el = innerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const py = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    el.style.setProperty('--tilt-rx', `${(-py * 2.6).toFixed(2)}deg`);
+    el.style.setProperty('--tilt-ry', `${(px * 2.6).toFixed(2)}deg`);
+  }, []);
+
+  const handlePointerLeave = useCallback(() => {
+    const el = innerRef.current;
+    if (!el) return;
+    el.style.setProperty('--tilt-rx', '0deg');
+    el.style.setProperty('--tilt-ry', '0deg');
+  }, []);
+
   return (
     <div
       className="renatus-assembly-stage renatus-hero-visual-enter group"
       onClick={() => onOpenLightbox(0)}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       role="button"
       tabIndex={0}
       aria-label="Inspect Renatus Cancer Centre care environments in fullscreen lightbox"
       onKeyDown={handleKeyDown}
     >
-      <div className="renatus-assembly-inner">
+      <div ref={innerRef} className="renatus-assembly-inner">
+        <div className="renatus-assembly-ambient-glow" aria-hidden="true" />
         {layers.map((layer, index) => (
           <div key={layer.id} className={`renatus-assembly-layer ${layer.slotClassName}`}>
             <ResponsiveImage

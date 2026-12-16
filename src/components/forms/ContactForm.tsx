@@ -140,7 +140,7 @@ export function ContactForm() {
   }
 
   const inputBase =
-    'mt-1.5 min-h-[44px] w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:bg-white focus:outline-none focus:ring-2';
+    'mt-1.5 min-h-[44px] w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition-[border-color,background-color,box-shadow] duration-200 ease-out focus:bg-white focus:outline-none focus:ring-2';
 
   return (
     <form
@@ -291,7 +291,7 @@ export function ContactForm() {
             aria-describedby={errors.message ? 'contact-message-error' : undefined}
             {...register('message')}
             className={cn(
-              'mt-1.5 w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition focus:bg-white focus:outline-none focus:ring-2',
+              'mt-1.5 w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition-[border-color,background-color,box-shadow] duration-200 ease-out focus:bg-white focus:outline-none focus:ring-2',
               errors.message
                 ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
                 : 'border-border-subtle focus:border-teal focus:ring-teal/15',
@@ -328,7 +328,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="btn-press mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-navy px-6 py-3 text-sm font-medium text-white hover:bg-teal disabled:opacity-60"
+        className="btn-press group mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-navy px-6 py-3 text-sm font-medium text-white hover:-translate-y-0.5 hover:bg-teal hover:shadow-md disabled:opacity-60"
       >
         {isSubmitting ? (
           <>
@@ -337,7 +337,7 @@ export function ContactForm() {
           </>
         ) : (
           <>
-            <Send className="h-4 w-4 text-gold" aria-hidden="true" />
+            <Send className="h-4 w-4 text-gold transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
             <span>
               {ENV.isContactApiConfigured ? 'Send Inquiry' : 'Prepare Inquiry'}
             </span>

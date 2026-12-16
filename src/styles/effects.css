@@ -1,4 +1,4 @@
-/* Editorial Photography & Layered Stage Styling (Static, Light-Weight, Non-Looping) */
+/* Editorial Photography & Layered Stage Styling (Compositor-Only, Single-Entrance) */
 .renatus-assembly-stage {
   position: relative;
   width: 100%;
@@ -6,6 +6,7 @@
   min-height: 220px;
   overflow: visible;
   cursor: zoom-in;
+  perspective: 1100px;
 }
 
 .renatus-assembly-inner {
@@ -13,6 +14,27 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition: transform 320ms var(--ease-editorial);
+}
+
+.renatus-assembly-ambient-glow {
+  position: absolute;
+  left: 6%;
+  right: 4%;
+  bottom: -6%;
+  height: 30%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(22, 124, 128, 0.24) 0%,
+    rgba(198, 165, 107, 0.14) 45%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: renatusFadeIn 800ms var(--ease-editorial) 240ms backwards;
 }
 
 .renatus-assembly-layer {
@@ -45,6 +67,7 @@
   width: 78%;
   height: 85%;
   z-index: 1;
+  animation: renatusAssemblyLayerDrop 620ms var(--ease-editorial) 100ms backwards;
 }
 
 .renatus-assembly-secondary {
@@ -54,6 +77,7 @@
   height: 50%;
   z-index: 2;
   border-color: rgba(198, 165, 107, 0.55);
+  animation: renatusAssemblyLayerDrop 620ms var(--ease-editorial) 230ms backwards;
 }
 
 .renatus-assembly-tertiary {
@@ -63,4 +87,183 @@
   height: 44%;
   z-index: 3;
   border-color: rgba(255, 255, 255, 0.4);
+  animation: renatusAssemblyLayerDrop 620ms var(--ease-editorial) 360ms backwards;
+}
+/* Hero 3D Atmospheric Background Stage (Renatus Navy, Teal & Gold) */
+.renatus-hero-motion-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.renatus-hero-motion-layer[data-paused='true'] * {
+  animation-play-state: paused !important;
+}
+
+.renatus-hero-3d-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 920px;
+  perspective-origin: 50% 42%;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.renatus-hero-3d-floor {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: -24%;
+  height: 92%;
+  background-image:
+    linear-gradient(to right, rgba(98, 184, 188, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(198, 165, 107, 0.065) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform-style: preserve-3d;
+  transform: rotateX(72deg) translateZ(-40px);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.72) 6%, transparent 66%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.72) 6%, transparent 66%);
+  animation: renatusHeroFloorGlide 24s linear infinite;
+}
+
+.renatus-hero-3d-ring {
+  position: absolute;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.renatus-hero-3d-ring-1 {
+  width: clamp(280px, 44vw, 580px);
+  height: clamp(280px, 44vw, 580px);
+  top: -120px;
+  right: -50px;
+  border: 1px solid rgba(98, 184, 188, 0.17);
+  box-shadow:
+    inset 0 0 44px rgba(22, 124, 128, 0.06),
+    0 0 28px rgba(16, 43, 70, 0.14);
+  animation: renatusHeroRingOrbit1 28s ease-in-out infinite;
+}
+
+.renatus-hero-3d-ring-2 {
+  width: clamp(220px, 34vw, 440px);
+  height: clamp(220px, 34vw, 440px);
+  bottom: -145px;
+  left: 12%;
+  border: 1px dashed rgba(198, 165, 107, 0.18);
+  animation: renatusHeroRingOrbit2 34s ease-in-out infinite;
+}
+
+.renatus-hero-3d-ring-3 {
+  width: clamp(180px, 26vw, 340px);
+  height: clamp(180px, 26vw, 340px);
+  top: 22%;
+  right: 16%;
+  border: 1px solid rgba(198, 165, 107, 0.11);
+  animation: renatusHeroRingOrbit1 38s ease-in-out -12s infinite reverse;
+}
+
+.renatus-hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: renatusHeroOrbDrift 20s ease-in-out infinite;
+}
+
+.renatus-hero-orb-1 {
+  width: 480px;
+  height: 480px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(22, 124, 128, 0.16) 0%, transparent 70%);
+}
+
+.renatus-hero-orb-2 {
+  width: 460px;
+  height: 460px;
+  bottom: -120px;
+  right: -70px;
+  background: radial-gradient(circle, rgba(198, 165, 107, 0.1) 0%, rgba(22, 124, 128, 0.08) 42%, transparent 72%);
+  animation-delay: -7s;
+}
+
+.renatus-hero-orb-3 {
+  width: 380px;
+  height: 380px;
+  top: 18%;
+  left: 40%;
+  background: radial-gradient(circle, rgba(28, 78, 118, 0.2) 0%, transparent 72%);
+  animation-delay: -13s;
+}
+
+.renatus-hero-motion-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.renatus-hero-cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 165, 107, 0.38);
+  box-shadow:
+    0 0 18px rgba(22, 124, 128, 0.22),
+    inset 0 0 10px rgba(198, 165, 107, 0.12);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 240ms ease;
+  will-change: transform;
+}
+
+.renatus-hero-cursor-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #dfc796 55%, #167c80 100%);
+  box-shadow: 0 0 10px rgba(198, 165, 107, 0.65);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 200ms ease;
+  will-change: transform;
+}
+
+/* Desktop-only Pointer Spotlight Hover Sheen (Zero Layout Impact) */
+.renatus-spotlight-card {
+  position: relative;
+}
+
+.renatus-spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(22, 124, 128, 0.065),
+    rgba(198, 165, 107, 0.04) 45%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.renatus-spotlight-card:hover::after {
+  opacity: 1;
 }

@@ -2,6 +2,7 @@ import { ArrowRight, CalendarCheck, Phone, Stethoscope } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { HOSPITAL_INFO } from '@/data/hospital';
 import { SPECIALTY_DIRECTORY_META } from '@/data/specialties';
+import { useSpotlightPointer } from '@/hooks/useSpotlight';
 import type { DoctorSpecialty } from '@/types';
 
 interface DepartmentCareCardProps {
@@ -14,9 +15,13 @@ interface DepartmentCareCardProps {
  */
 export function DepartmentCareCard({ specialty }: DepartmentCareCardProps) {
   const meta = SPECIALTY_DIRECTORY_META[specialty];
+  const { onPointerMove } = useSpotlightPointer<HTMLElement>();
 
   return (
-    <article className="flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-white p-6 editorial-shadow transition-all duration-300 hover:border-teal/35 hover:editorial-shadow-hover sm:p-7">
+    <article
+      onPointerMove={onPointerMove}
+      className="renatus-spotlight-card flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border-subtle bg-white p-6 editorial-shadow transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-teal/35 hover:editorial-shadow-hover sm:p-7"
+    >
       <div>
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-dark">

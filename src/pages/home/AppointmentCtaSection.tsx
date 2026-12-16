@@ -11,6 +11,14 @@ export function AppointmentCtaSection() {
     <section className="relative overflow-hidden bg-gradient-to-b from-navy to-navy-deep py-16 text-white lg:py-22">
       <div
         aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 65% 75% at 50% 50%, rgba(22, 124, 128, 0.14) 0%, rgba(198, 165, 107, 0.06) 42%, transparent 72%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"
       />
       <Reveal direction="up" className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">

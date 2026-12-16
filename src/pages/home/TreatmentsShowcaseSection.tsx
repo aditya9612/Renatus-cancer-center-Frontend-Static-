@@ -6,6 +6,8 @@ import { ServiceCard } from '@/components/cards/ServiceCard';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { HOSPITAL_SERVICES } from '@/data/services';
 import { TREATMENTS } from '@/data/treatments';
+import { useInView } from '@/hooks/useInView';
+import { useSpotlightPointer } from '@/hooks/useSpotlight';
 import { cn } from '@/utils/cn';
 
 type ShowcaseFilter =
@@ -45,6 +47,8 @@ function matchesFilter(serviceId: string, filter: ShowcaseFilter): boolean {
  */
 export function TreatmentsShowcaseSection() {
   const [selectedFilter, setSelectedFilter] = useState<ShowcaseFilter>('All');
+  const { ref: servicesRef, inView: servicesInView } = useInView<HTMLDivElement>();
+  const { onPointerMove: handleCardSpotlight } = useSpotlightPointer<HTMLAnchorElement>();
 
   const coreAndSurgicalPathways = useMemo(() => TREATMENTS.slice(0, 3), []);
   const preventionAndSupportivePathways = useMemo(() => TREATMENTS.slice(3, 7), []);
@@ -90,7 +94,8 @@ export function TreatmentsShowcaseSection() {
               <Reveal key={treatment.id} direction="up" delay={idx * 60}>
                 <Link
                   to={treatment.route}
-                  className="group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-white p-5 transition-all duration-200 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
+                  onPointerMove={handleCardSpotlight}
+                  className="renatus-spotlight-card group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-white p-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -125,7 +130,8 @@ export function TreatmentsShowcaseSection() {
               <Reveal key={treatment.id} direction="up" delay={(idx + 1) * 55}>
                 <Link
                   to={treatment.route}
-                  className="group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-neutral/45 p-4.5 transition-all duration-200 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
+                  onPointerMove={handleCardSpotlight}
+                  className="renatus-spotlight-card group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-neutral/45 p-4.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -187,12 +193,19 @@ export function TreatmentsShowcaseSection() {
 
         {/* Clinical & Image-Led Service Showcase */}
         <div
-          key={selectedFilter}
-          className="renatus-filter-enter mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8"
+          ref={servicesRef}
+          data-direction="up"
+          data-visible={servicesInView ? 'true' : 'false'}
+          className="renatus-reveal mt-8"
         >
-          {visibleServices.map((service) => (
-            <ServiceCard key={service.id} service={service} />
-          ))}
+          <div
+            key={selectedFilter}
+            className="renatus-filter-enter grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8"
+          >
+            {visibleServices.map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

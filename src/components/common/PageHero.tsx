@@ -24,11 +24,19 @@ export function PageHero({ eyebrow, title, description, breadcrumbs, badge }: Pa
       />
       <div
         aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full opacity-60"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(22, 124, 128, 0.22) 0%, rgba(198, 165, 107, 0.08) 45%, transparent 72%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs items={breadcrumbs} light className="mb-7" />
+        <Breadcrumbs items={breadcrumbs} light className="renatus-fade-enter mb-7" />
 
         <div className="max-w-3xl">
           <div className="renatus-hero-enter mb-3.5 flex flex-wrap items-center gap-3">

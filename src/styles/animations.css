@@ -89,11 +89,94 @@
 @keyframes renatusStorySwap {
   from {
     opacity: 0;
-    transform: translate3d(10px, 0, 0);
+    transform: translate3d(12px, 0, 0);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes renatusStorySwapPrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-12px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes renatusStoryMediaIn {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes renatusLineGrow {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes renatusAssemblyLayerDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 24px) scale(0.95) rotateX(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
+  }
+}
+
+@keyframes renatusHeroFloorGlide {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 64px;
+  }
+}
+
+@keyframes renatusHeroRingOrbit1 {
+  0%,
+  100% {
+    transform: rotateX(68deg) rotateY(-16deg) rotateZ(0deg) translateZ(12px);
+  }
+  50% {
+    transform: rotateX(62deg) rotateY(12deg) rotateZ(180deg) translateZ(34px);
+  }
+}
+
+@keyframes renatusHeroRingOrbit2 {
+  0%,
+  100% {
+    transform: rotateX(72deg) rotateY(18deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(64deg) rotateY(-14deg) rotateZ(-180deg);
+  }
+}
+
+@keyframes renatusHeroOrbDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
   }
 }
 
@@ -139,11 +222,60 @@
 }
 
 .renatus-filter-enter {
-  animation: renatusFilterSwitch 260ms var(--ease-editorial) both;
+  animation: renatusFilterSwitch 280ms var(--ease-editorial) both;
+}
+
+.renatus-filter-enter > * {
+  animation: renatusFilterSwitch 340ms var(--ease-editorial) both;
+}
+
+.renatus-filter-enter > *:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.renatus-filter-enter > *:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.renatus-filter-enter > *:nth-child(4) {
+  animation-delay: 120ms;
+}
+
+.renatus-filter-enter > *:nth-child(5) {
+  animation-delay: 160ms;
+}
+
+.renatus-filter-enter > *:nth-child(n + 6) {
+  animation-delay: 200ms;
+}
+
+.renatus-fade-enter {
+  animation: renatusFadeIn 380ms var(--ease-editorial) both;
 }
 
 .renatus-story-swap {
-  animation: renatusStorySwap 360ms var(--ease-editorial) both;
+  animation: renatusStorySwap 420ms var(--ease-editorial) both;
+}
+
+.renatus-story-swap[data-slide-dir='prev'] {
+  animation-name: renatusStorySwapPrev;
+}
+
+.renatus-story-visual-swap {
+  animation: renatusStoryMediaIn 520ms var(--ease-editorial) both;
+}
+
+.renatus-quote-rule {
+  transform-origin: left center;
+  animation: renatusLineGrow 440ms var(--ease-editorial) 90ms both;
+}
+
+.renatus-quote-fade {
+  animation: renatusFadeUp 460ms var(--ease-editorial) 110ms both;
+}
+
+.renatus-quote-author {
+  animation: renatusFadeUp 420ms var(--ease-editorial) 170ms both;
 }
 
 /* Scroll-triggered Reveal primitives */
@@ -190,13 +322,61 @@
   will-change: auto;
 }
 
+/* Zero-wrapper staggered child entrance driven by parent [data-visible] */
+.renatus-stagger-parent[data-visible='false'] .renatus-stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+.renatus-stagger-parent[data-visible='true'] .renatus-stagger-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 500ms var(--ease-editorial),
+    transform 500ms var(--ease-editorial);
+  transition-delay: calc(var(--stagger-idx, 0) * 65ms);
+}
+
+/* Connecting line progressive draw on scroll */
+.renatus-line-draw {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 620ms var(--ease-editorial);
+}
+
+.renatus-stagger-parent[data-visible='true'] .renatus-line-draw,
+.renatus-line-draw[data-visible='true'] {
+  transform: scaleX(1);
+}
+
+/* Smooth icon entrance inside progressive reveal */
+.renatus-stagger-parent[data-visible='false'] .renatus-icon-enter {
+  opacity: 0;
+  transform: scale(0.86);
+}
+
+.renatus-stagger-parent[data-visible='true'] .renatus-icon-enter {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 420ms var(--ease-editorial),
+    transform 420ms var(--ease-editorial);
+  transition-delay: calc(var(--stagger-idx, 0) * 65ms + 80ms);
+}
+
+/* Mega menu item subtle stagger */
+.renatus-dropdown-enter .renatus-menu-stagger {
+  animation: renatusFadeUp 260ms var(--ease-editorial) both;
+  animation-delay: calc(var(--stagger-idx, 0) * 28ms);
+}
+
 /* Smooth CSS Grid Accordion (Zero JS height measurements) */
 .renatus-accordion-panel {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
   transition:
-    grid-template-rows 320ms var(--ease-editorial),
+    grid-template-rows 340ms var(--ease-editorial),
     opacity 260ms ease;
 }
 
@@ -208,4 +388,10 @@
 .renatus-accordion-inner {
   overflow: hidden;
   min-height: 0;
+  transform: translate3d(0, -4px, 0);
+  transition: transform 320ms var(--ease-editorial);
+}
+
+.renatus-accordion-panel[data-open='true'] .renatus-accordion-inner {
+  transform: translate3d(0, 0, 0);
 }

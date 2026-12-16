@@ -1,6 +1,7 @@
 import { ArrowRight, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
+import { useSpotlightPointer } from '@/hooks/useSpotlight';
 import type { BlogArticle } from '@/types';
 
 interface BlogCardProps {
@@ -9,9 +10,14 @@ interface BlogCardProps {
 }
 
 export function BlogCard({ article, featured = false }: BlogCardProps) {
+  const { onPointerMove } = useSpotlightPointer<HTMLElement>();
+
   if (featured) {
     return (
-      <article className="group grid overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 hover:border-teal/40 hover:editorial-shadow-hover lg:grid-cols-12">
+      <article
+        onPointerMove={onPointerMove}
+        className="renatus-spotlight-card group grid overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-teal/40 hover:editorial-shadow-hover lg:grid-cols-12"
+      >
         <Link to={`/blogs/${article.slug}`} className="block overflow-hidden bg-soft-neutral lg:col-span-6">
           <ResponsiveImage
             src={article.image}
@@ -60,7 +66,10 @@ export function BlogCard({ article, featured = false }: BlogCardProps) {
   }
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 hover:border-teal/40 hover:editorial-shadow-hover">
+    <article
+      onPointerMove={onPointerMove}
+      className="renatus-spotlight-card group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-teal/40 hover:editorial-shadow-hover"
+    >
       <Link to={`/blogs/${article.slug}`} className="block overflow-hidden bg-soft-neutral">
         <ResponsiveImage
           src={article.image}

@@ -2,6 +2,7 @@ import { ArrowUpRight, CalendarCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
 import { SPECIALTY_DIRECTORY_META } from '@/data/specialties';
+import { useSpotlightPointer } from '@/hooks/useSpotlight';
 import type { DoctorProfile } from '@/types';
 
 interface DoctorCardProps {
@@ -9,11 +10,15 @@ interface DoctorCardProps {
 }
 
 export function DoctorCard({ doctor }: DoctorCardProps) {
+  const { onPointerMove } = useSpotlightPointer<HTMLElement>();
   const bookingDepartment =
     SPECIALTY_DIRECTORY_META[doctor.specialisation]?.bookingDepartment ?? 'Medical Oncology';
 
   return (
-    <article className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 hover:border-teal/40 hover:editorial-shadow-hover">
+    <article
+      onPointerMove={onPointerMove}
+      className="renatus-spotlight-card group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-teal/40 hover:editorial-shadow-hover"
+    >
       <div className="relative shrink-0 overflow-hidden bg-soft-neutral">
         <ResponsiveImage
           src={doctor.image}

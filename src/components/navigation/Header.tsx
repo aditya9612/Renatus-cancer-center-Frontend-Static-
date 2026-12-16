@@ -1,4 +1,5 @@
 import { ArrowRight, ChevronDown, Globe, Menu, Search } from 'lucide-react';
+import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { RenatusLogo } from '@/components/common/RenatusLogo';
@@ -335,12 +336,13 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
             </div>
 
             <div className="col-span-8 grid grid-cols-2 gap-3">
-              {activeMegaItems.map((sub) => (
+              {activeMegaItems.map((sub, idx) => (
                 <Link
                   key={sub.label}
                   to={sub.to}
                   onClick={() => setOpenMegaMenu(null)}
-                  className="group flex flex-col justify-between rounded-xl border border-transparent p-4 transition-all duration-200 hover:border-border-subtle hover:bg-soft-white"
+                  style={{ '--stagger-idx': idx } as CSSProperties}
+                  className="renatus-menu-stagger group flex flex-col justify-between rounded-xl border border-transparent p-4 transition-all duration-200 hover:border-border-subtle hover:bg-soft-white"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">

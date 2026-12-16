@@ -8,6 +8,7 @@ import {
   Phone,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Reveal } from '@/components/animations/Reveal';
 import { RenatusLogo } from '@/components/common/RenatusLogo';
 import { HOSPITAL_INFO } from '@/data/hospital';
 import { FOOTER_LINKS } from '@/data/navigation';
@@ -24,37 +25,39 @@ export function Footer() {
 
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 sm:pb-10 lg:px-8 lg:pt-16">
         {/* Institutional Appointment & Direct Care Invitation Strip */}
-        <div className="mb-12 flex flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-navy/80 p-6 sm:p-8 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
-              <span className="h-px w-6 bg-gold/75" aria-hidden="true" />
-              <span>Renatus Cancer Centre · Pune</span>
-            </span>
-            <h2 className="mt-2 font-serif text-2xl font-semibold text-white sm:text-[28px]">
-              Guidance for New Consultations &amp; Second Opinions
-            </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-white/78">
-              Speak directly with our reception desk or submit an outpatient consultation request online.
-            </p>
-          </div>
+        <Reveal direction="up" className="mb-12">
+          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-navy/80 p-6 sm:p-8 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
+                <span className="h-px w-6 bg-gold/75" aria-hidden="true" />
+                <span>Renatus Cancer Centre · Pune</span>
+              </span>
+              <h2 className="mt-2 font-serif text-2xl font-semibold text-white sm:text-[28px]">
+                Guidance for New Consultations &amp; Second Opinions
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-white/78">
+                Speak directly with our reception desk or submit an outpatient consultation request online.
+              </p>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <Link
-              to="/book-appointment"
-              className="btn-press inline-flex items-center gap-2 rounded-lg bg-teal px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white shadow-sm hover:bg-teal-dark"
-            >
-              <CalendarCheck className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span>Book Appointment</span>
-            </Link>
-            <a
-              href={HOSPITAL_INFO.phoneHref}
-              className="btn-press inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-5 py-3 text-xs font-medium text-white hover:border-gold/55 hover:bg-white/12"
-            >
-              <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-              <span>{HOSPITAL_INFO.phoneDisplay}</span>
-            </a>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                to="/book-appointment"
+                className="btn-press inline-flex items-center gap-2 rounded-lg bg-teal px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white shadow-sm hover:bg-teal-dark"
+              >
+                <CalendarCheck className="h-4 w-4 text-gold" aria-hidden="true" />
+                <span>Book Appointment</span>
+              </Link>
+              <a
+                href={HOSPITAL_INFO.phoneHref}
+                className="btn-press inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-5 py-3 text-xs font-medium text-white hover:border-gold/55 hover:bg-white/12"
+              >
+                <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                <span>{HOSPITAL_INFO.phoneDisplay}</span>
+              </a>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand & Verified Contact Column */}
