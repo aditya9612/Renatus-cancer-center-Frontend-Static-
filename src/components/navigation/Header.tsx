@@ -105,7 +105,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
           : 'border-b border-border-subtle/90 bg-white/95 text-navy shadow-[0_6px_24px_-12px_rgba(16,43,70,0.12)] backdrop-blur-md',
       )}
     >
-      <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6 lg:h-[84px] lg:gap-4 lg:px-8 xl:h-[88px]">
+      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6 lg:h-[72px] lg:gap-4 lg:px-8 xl:h-[76px]">
         <RenatusLogo surface={useTransparentHeader ? 'dark-header' : 'light'} />
 
         <nav

@@ -19,13 +19,13 @@
 
 @media (max-width: 639px) {
   .renatus-assembly-stage {
-    min-height: 205px;
+    min-height: 170px;
   }
 }
 
 @media (max-width: 479px) {
   .renatus-assembly-stage {
-    min-height: 210px;
+    min-height: 160px;
   }
 
   .renatus-assembly-primary {

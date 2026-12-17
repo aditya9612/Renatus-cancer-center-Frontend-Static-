@@ -35,10 +35,10 @@ export function EventCard({ event, featured = false }: EventCardProps) {
           />
         </Link>
 
-        <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-6">
+        <div className="flex flex-col justify-between p-6 sm:p-7 lg:col-span-6">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center rounded-md border border-border-subtle bg-soft-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-dark">
+              <span className="inline-flex items-center rounded-md border border-border-subtle bg-soft-white px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-dark">
                 {event.category}
               </span>
               {photoCount > 0 && (
@@ -52,16 +52,16 @@ export function EventCard({ event, featured = false }: EventCardProps) {
             </div>
 
             {event.subtitle && (
-              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep">
+              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep">
                 {event.subtitle}
               </p>
             )}
 
-            <h3 className="mt-2 font-serif text-2xl font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark sm:text-3xl">
+            <h3 className="mt-2 font-serif text-xl font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark sm:text-2xl">
               <Link to={`/events/${event.slug}`}>{event.title}</Link>
             </h3>
 
-            <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-muted">
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-muted">
               {event.verifiedDate && (
                 <p className="inline-flex items-center gap-1.5 text-navy/85">
                   <Calendar className="h-3.5 w-3.5 shrink-0 text-teal-dark" aria-hidden="true" />
@@ -74,12 +74,12 @@ export function EventCard({ event, featured = false }: EventCardProps) {
               </p>
             </div>
 
-            <p className="mt-4 text-sm leading-[1.72] text-ink/90 sm:text-base">
+            <p className="mt-3.5 text-sm leading-[1.7] text-ink/90">
               {event.shortDescription}
             </p>
           </div>
 
-          <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-5">
+          <div className="mt-5 flex items-center justify-between border-t border-border-subtle pt-4">
             <Link
               to={`/events/${event.slug}`}
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-navy transition-colors group-hover:text-teal-dark"
@@ -123,7 +123,7 @@ export function EventCard({ event, featured = false }: EventCardProps) {
         </Link>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center rounded-md border border-border-subtle bg-soft-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-teal-dark">
@@ -138,16 +138,16 @@ export function EventCard({ event, featured = false }: EventCardProps) {
           </div>
 
           {event.subtitle && (
-            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep">
+            <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep">
               {event.subtitle}
             </p>
           )}
 
-          <h3 className="mt-1.5 font-serif text-xl font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark sm:text-2xl">
+          <h3 className="mt-1.5 font-serif text-lg font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark sm:text-xl">
             <Link to={`/events/${event.slug}`}>{event.title}</Link>
           </h3>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-muted">
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-muted">
             {event.verifiedDate && (
               <p className="inline-flex items-center gap-1.5 text-navy/85">
                 <Calendar className="h-3.5 w-3.5 shrink-0 text-teal-dark" aria-hidden="true" />
@@ -160,12 +160,12 @@ export function EventCard({ event, featured = false }: EventCardProps) {
             </p>
           </div>
 
-          <p className="mt-3.5 line-clamp-3 text-sm leading-relaxed text-muted sm:text-[15px]">
+          <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">
             {event.shortDescription}
           </p>
         </div>
 
-        <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
+        <div className="mt-5 flex items-center justify-between border-t border-border-subtle pt-3.5">
           <Link
             to={`/events/${event.slug}`}
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-navy transition-colors group-hover:text-teal-dark"

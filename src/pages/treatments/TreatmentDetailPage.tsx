@@ -64,7 +64,7 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
 
       <section className="section-padding bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
             <Reveal direction="curtain" className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-border-subtle editorial-shadow">
                 <ResponsiveImage
@@ -173,7 +173,7 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
             data-direction="up"
             data-visible={relatedInView ? 'true' : 'false'}
             className={cn(
-              'renatus-reveal mt-10 grid grid-cols-1 gap-7',
+              'renatus-reveal mt-8 grid grid-cols-1 gap-5',
               totalPathwaysCount === 1
                 ? 'max-w-md'
                 : totalPathwaysCount === 2
@@ -189,7 +189,7 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
             ))}
           </div>
 
-          <div className="mt-14 border-t border-border-subtle pt-10">
+          <div className="mt-10 border-t border-border-subtle pt-8">
             <h3 className="font-serif text-xl font-semibold text-navy">
               Other Confirmed Services
             </h3>

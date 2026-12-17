@@ -88,14 +88,14 @@ export function TreatmentsShowcaseSection() {
         </Reveal>
 
         {/* 7 Confirmed Treatment Pathways — Balanced 3 + 4 Architectural Layout */}
-        <div aria-label="Confirmed clinical and supportive care pathways" className="mt-10 space-y-4">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div aria-label="Confirmed clinical and supportive care pathways" className="mt-8 space-y-3.5">
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
             {coreAndSurgicalPathways.map((treatment, idx) => (
               <Reveal key={treatment.id} direction="up" delay={idx * 60} className="h-full">
                 <Link
                   to={treatment.route}
                   onPointerMove={handleCardSpotlight}
-                  className="renatus-spotlight-card group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-white p-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
+                  className="renatus-spotlight-card group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-white p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -106,14 +106,14 @@ export function TreatmentsShowcaseSection() {
                         0{idx + 1}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-serif text-xl font-semibold text-navy transition-colors group-hover:text-teal-dark">
+                    <h3 className="mt-2 font-serif text-lg font-semibold text-navy transition-colors group-hover:text-teal-dark">
                       {treatment.title}
                     </h3>
                     <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
                       {treatment.shortDescription}
                     </p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy transition-colors group-hover:text-teal-dark">
+                  <span className="mt-3.5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy transition-colors group-hover:text-teal-dark">
                     <span>View Pathway</span>
                     <ArrowRight
                       className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -125,13 +125,13 @@ export function TreatmentsShowcaseSection() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-4 min-[600px]:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3.5 min-[600px]:grid-cols-2 lg:grid-cols-4">
             {preventionAndSupportivePathways.map((treatment, idx) => (
               <Reveal key={treatment.id} direction="up" delay={(idx + 1) * 55} className="h-full">
                 <Link
                   to={treatment.route}
                   onPointerMove={handleCardSpotlight}
-                  className="renatus-spotlight-card group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-neutral/45 p-4.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
+                  className="renatus-spotlight-card group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-neutral/45 p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -142,14 +142,14 @@ export function TreatmentsShowcaseSection() {
                         0{idx + 4}
                       </span>
                     </div>
-                    <h3 className="mt-1.5 font-serif text-lg font-semibold text-navy transition-colors group-hover:text-teal-dark">
+                    <h3 className="mt-1.5 font-serif text-base font-semibold text-navy transition-colors group-hover:text-teal-dark">
                       {treatment.title}
                     </h3>
                     <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
                       {treatment.shortDescription}
                     </p>
                   </div>
-                  <span className="mt-3.5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-navy transition-colors group-hover:text-teal-dark">
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-navy transition-colors group-hover:text-teal-dark">
                     <span>View Pathway</span>
                     <ArrowRight
                       className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -164,7 +164,7 @@ export function TreatmentsShowcaseSection() {
 
         {/* Service Category Filter Buttons */}
         <div
-          className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-9"
+          className="mt-10 flex flex-wrap items-center justify-between gap-3.5 border-t border-border-subtle pt-7"
           aria-label="Clinical service category filters"
         >
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter clinical services">
@@ -196,11 +196,11 @@ export function TreatmentsShowcaseSection() {
           ref={servicesRef}
           data-direction="up"
           data-visible={servicesInView ? 'true' : 'false'}
-          className="renatus-reveal mt-8"
+          className="renatus-reveal mt-6"
         >
           <div
             key={selectedFilter}
-            className="renatus-filter-enter grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8"
+            className="renatus-filter-enter grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6"
           >
             {visibleServices.map((service) => (
               <ServiceCard key={service.id} service={service} />

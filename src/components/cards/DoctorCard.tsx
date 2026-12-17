@@ -23,25 +23,25 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
         <ResponsiveImage
           src={doctor.image}
           alt={doctor.imageAlt}
-          sizes="(min-width: 1024px) 420px, (min-width: 640px) 46vw, 94vw"
-          aspectClassName="aspect-[4/5]"
+          sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 94vw"
+          aspectClassName="aspect-[4/4]"
           imgClassName="object-[50%_12%]"
         />
       </div>
 
-      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
             {doctor.specialisationLabel ?? doctor.specialisation}
           </span>
-          <h3 className="mt-1.5 font-serif text-2xl font-semibold text-navy">
+          <h3 className="mt-1 font-serif text-xl font-semibold text-navy">
             <Link to={`/experts/${doctor.slug}`} className="transition-colors hover:text-teal-dark">
               {doctor.name}
             </Link>
           </h3>
           {doctor.qualifications?.length ? (
             <ul
-              className="mt-2.5 space-y-1 text-xs font-medium text-ink/90"
+              className="mt-2 space-y-1 text-xs font-medium text-ink/90"
               aria-label="Qualifications"
             >
               {doctor.qualifications.map((item) => (
@@ -55,12 +55,12 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
               ))}
             </ul>
           ) : (
-            <p className="mt-2 text-xs font-medium text-ink/85">{doctor.qualification}</p>
+            <p className="mt-1.5 text-xs font-medium text-ink/85">{doctor.qualification}</p>
           )}
-          <p className="mt-3 text-xs font-medium text-muted">{doctor.experienceLabel}</p>
+          <p className="mt-2 text-xs font-medium text-muted">{doctor.experienceLabel}</p>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-2.5 border-t border-border-subtle pt-4 min-[360px]:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-2 border-t border-border-subtle pt-3.5 min-[360px]:grid-cols-2">
           <Link
             to={`/experts/${doctor.slug}`}
             className="btn-press inline-flex min-h-[42px] items-center justify-center gap-1 rounded-lg border border-border-subtle bg-soft-white px-3 py-2 text-xs font-medium text-navy hover:border-navy hover:bg-white"

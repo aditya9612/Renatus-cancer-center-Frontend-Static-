@@ -8,7 +8,7 @@ export function AppointmentCtaSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-navy to-navy-deep py-16 text-white lg:py-22">
+    <section className="relative overflow-hidden bg-gradient-to-b from-navy to-navy-deep py-12 text-white lg:py-16">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -28,26 +28,26 @@ export function AppointmentCtaSection() {
           <span className="h-px w-7 bg-gold/75" aria-hidden="true" />
         </span>
 
-        <h2 className="mt-4 font-serif text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.14] text-white">
+        <h2 className="mt-3.5 font-serif text-[clamp(1.7rem,3.2vw,2.65rem)] font-semibold leading-[1.14] text-white">
           {t('finalCta.headline', 'Your Journey to Better Care Starts Here.')}
         </h2>
 
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/82 sm:text-lg">
+        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/82 sm:text-base">
           Whether seeking an initial evaluation, a thoughtful second opinion, or coordinated
           supportive care, our Pune team welcomes your call.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
           <Link
             to="/book-appointment"
-            className="btn-press inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-teal px-7 py-3.5 text-sm font-medium text-white shadow-lg hover:-translate-y-0.5 hover:bg-teal-dark"
+            className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-teal px-6 py-3 text-sm font-medium text-white shadow-lg hover:-translate-y-0.5 hover:bg-teal-dark"
           >
             <CalendarCheck className="h-4 w-4 text-gold" aria-hidden="true" />
             <span>{t('cta.book', 'Book an Appointment')}</span>
           </Link>
           <a
             href={HOSPITAL_INFO.phoneHref}
-            className="btn-press inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-white/25 bg-white/[0.08] px-6 py-3.5 text-sm font-medium text-white hover:-translate-y-0.5 hover:border-gold/55 hover:bg-white/15"
+            className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/25 bg-white/[0.08] px-5 py-3 text-sm font-medium text-white hover:-translate-y-0.5 hover:border-gold/55 hover:bg-white/15"
           >
             <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
             <span>Call {HOSPITAL_INFO.phoneDisplay}</span>

@@ -57,7 +57,7 @@ export function ExpertsSection() {
           </div>
         </Reveal>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-6">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-3.5 border-b border-border-subtle pb-5">
           <div
             className="flex flex-wrap gap-2"
             role="group"
@@ -92,14 +92,14 @@ export function ExpertsSection() {
           ref={resultsRef}
           data-direction="up"
           data-visible={resultsInView ? 'true' : 'false'}
-          className="renatus-reveal mt-10"
+          className="renatus-reveal mt-8"
         >
-          <div key={selectedSpecialty} className="renatus-filter-enter space-y-10">
+          <div key={selectedSpecialty} className="renatus-filter-enter space-y-8">
             {/* Verified Individual Specialist Portraits */}
             {filteredDoctors.length > 0 && (
               <div
                 className={cn(
-                  'grid grid-cols-1 gap-7',
+                  'grid grid-cols-1 gap-5',
                   filteredDoctors.length === 1
                     ? 'max-w-md'
                     : filteredDoctors.length === 2
@@ -126,7 +126,7 @@ export function ExpertsSection() {
                 )}
                 <div
                   className={cn(
-                    'grid grid-cols-1 gap-6',
+                    'grid grid-cols-1 gap-5',
                     specialtiesWithoutIndividualProfiles.length === 1
                       ? 'max-w-xl'
                       : specialtiesWithoutIndividualProfiles.length === 2

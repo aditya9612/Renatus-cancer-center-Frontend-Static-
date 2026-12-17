@@ -3,7 +3,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  min-height: 220px;
+  min-height: 180px;
   overflow: visible;
   cursor: zoom-in;
   perspective: 1100px;

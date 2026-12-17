@@ -15,7 +15,7 @@ export function FaqSection() {
   return (
     <section aria-labelledby="home-faq-heading" className="section-padding scroll-mt-24 bg-soft-neutral/55">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <Reveal direction="up" className="lg:col-span-5">
             <SectionHeading
               headingId="home-faq-heading"
@@ -24,11 +24,11 @@ export function FaqSection() {
               description="Clear guidance on appointment requests, OPD confirmation, reports to carry, billing documentation, and urgent-care steps."
             />
 
-            <div className="mt-7 rounded-xl border border-border-subtle bg-white p-5">
+            <div className="mt-6 rounded-xl border border-border-subtle bg-white p-4">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
                 Direct Care Guidance
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted">
+              <p className="mt-1 text-xs leading-relaxed text-muted">
                 Need immediate clarification regarding consultation schedules or prior records? Call{' '}
                 <a
                   href={HOSPITAL_INFO.phoneHref}
@@ -41,7 +41,7 @@ export function FaqSection() {
               </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to="/faq"
                 className="btn-press group inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-navy px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-teal"

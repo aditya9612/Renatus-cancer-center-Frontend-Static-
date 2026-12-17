@@ -21,9 +21,9 @@ export function ContactSection() {
           />
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <Reveal direction="up" delay={60} className="renatus-stagger-parent space-y-6 lg:col-span-5">
-            <div className="space-y-5 rounded-2xl border border-border-subtle bg-soft-white p-5 editorial-shadow sm:p-7">
+        <div className="mt-8 grid grid-cols-1 gap-7 lg:grid-cols-12">
+          <Reveal direction="up" delay={60} className="renatus-stagger-parent space-y-5 lg:col-span-5">
+            <div className="space-y-4 rounded-2xl border border-border-subtle bg-soft-white p-5 editorial-shadow">
               <div
                 style={{ '--stagger-idx': 0 } as CSSProperties}
                 className="renatus-stagger-item group flex items-start gap-4"

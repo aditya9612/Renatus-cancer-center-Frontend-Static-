@@ -20,26 +20,26 @@ export function TreatmentCard({ treatment }: TreatmentCardProps) {
         <ResponsiveImage
           src={treatment.image}
           alt={treatment.imageAlt}
-          sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 95vw"
-          aspectClassName="aspect-[4/3]"
+          sizes="(min-width: 1024px) 340px, (min-width: 640px) 48vw, 95vw"
+          aspectClassName="aspect-[16/9]"
           imgClassName={treatment.id === 'breast-cancer' ? 'object-[50%_20%]' : 'object-center'}
         />
       </Link>
 
-      <div className="flex flex-1 flex-col justify-between p-6">
+      <div className="flex flex-1 flex-col justify-between p-5">
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
             {treatment.categoryGroup}
           </span>
-          <h3 className="mt-2 font-serif text-xl font-semibold text-navy transition-colors group-hover:text-teal-dark">
+          <h3 className="mt-1.5 font-serif text-lg font-semibold text-navy transition-colors group-hover:text-teal-dark">
             <Link to={treatment.route}>{treatment.title}</Link>
           </h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-muted">
+          <p className="mt-2 text-sm leading-relaxed text-muted">
             {treatment.shortDescription}
           </p>
         </div>
 
-        <div className="mt-6 border-t border-border-subtle/80 pt-4">
+        <div className="mt-4 border-t border-border-subtle/80 pt-3.5">
           <Link
             to={treatment.route}
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-navy transition-colors group-hover:text-teal-dark"

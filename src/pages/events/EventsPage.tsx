@@ -29,21 +29,21 @@ export default function EventsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border-subtle bg-gradient-to-b from-white via-[#F9FBFD] to-soft-white pb-14 pt-28 sm:pb-18 sm:pt-32 lg:pb-20 lg:pt-36">
+      <section className="relative overflow-hidden border-b border-border-subtle bg-gradient-to-b from-white via-[#F9FBFD] to-soft-white pb-10 pt-24 sm:pb-14 sm:pt-28 lg:pb-16 lg:pt-32">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs items={[{ label: 'Events & Activities' }]} className="mb-6" />
+          <Breadcrumbs items={[{ label: 'Events & Activities' }]} className="mb-5" />
 
           <div className="max-w-3xl">
-            <div className="renatus-hero-enter mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-teal-dark">
+            <div className="renatus-hero-enter mb-3.5 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-teal-dark">
               <span className="h-px w-8 bg-gold" aria-hidden="true" />
               <span>{EVENTS_PAGE_COPY.eyebrow}</span>
             </div>
 
-            <h1 className="renatus-hero-enter-delay-1 font-serif text-4xl font-semibold leading-[1.12] tracking-[-0.02em] text-navy sm:text-5xl lg:text-[54px]">
+            <h1 className="renatus-hero-enter-delay-1 font-serif text-3xl font-semibold leading-[1.12] tracking-[-0.02em] text-navy sm:text-4xl lg:text-[46px]">
               {EVENTS_PAGE_COPY.heading}
             </h1>
 
-            <p className="renatus-hero-enter-delay-2 mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg lg:text-[19px]">
+            <p className="renatus-hero-enter-delay-2 mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base lg:text-[17px]">
               {EVENTS_PAGE_COPY.subtitle}
             </p>
           </div>
@@ -99,7 +99,7 @@ export default function EventsPage() {
             </p>
           </div>
 
-          <div key={categoryFilter} className="renatus-filter-enter mt-10 space-y-8">
+          <div key={categoryFilter} className="renatus-filter-enter mt-8 space-y-6">
             {leadEvent && (
               <Reveal direction="up">
                 <EventCard event={leadEvent} featured />
@@ -109,10 +109,10 @@ export default function EventsPage() {
             {gridEvents.length > 0 && (
               <div
                 className={cn(
-                  'grid grid-cols-1 gap-8',
+                  'grid grid-cols-1 gap-6',
                   gridEvents.length >= 3
                     ? 'md:grid-cols-2 lg:grid-cols-3'
-                    : 'lg:grid-cols-2 lg:gap-10',
+                    : 'lg:grid-cols-2 lg:gap-8',
                 )}
               >
                 {gridEvents.map((event, idx) => (

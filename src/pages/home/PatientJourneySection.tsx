@@ -51,11 +51,11 @@ export function PatientJourneySection() {
         <div
           ref={journeyRef}
           data-visible={journeyInView ? 'true' : 'false'}
-          className="renatus-stagger-parent mt-12"
+          className="renatus-stagger-parent mt-9"
         >
           {/* Desktop 5-Stage Timeline with Animated Progress Track */}
           <div className="hidden lg:block">
-            <div className="relative mx-auto mb-6 px-12" aria-hidden="true">
+            <div className="relative mx-auto mb-5 px-12" aria-hidden="true">
               <div className="renatus-line-draw h-[2px] w-full rounded-full bg-border-subtle" />
               <div
                 className="absolute left-12 right-12 top-0 h-[2px] origin-left rounded-full bg-teal transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -64,7 +64,7 @@ export function PatientJourneySection() {
             </div>
 
             <div
-              className="grid grid-cols-5 gap-4"
+              className="grid grid-cols-5 gap-3.5"
               role="group"
               aria-label="Patient journey steps"
             >
@@ -81,7 +81,7 @@ export function PatientJourneySection() {
                     onClick={() => setActiveIndex(idx)}
                     style={{ '--stagger-idx': idx } as CSSProperties}
                     className={cn(
-                      'renatus-stagger-item group flex h-full flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5',
+                      'renatus-stagger-item group flex h-full flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5',
                       isActive
                         ? 'border-teal bg-soft-white editorial-shadow'
                         : 'border-border-subtle bg-white hover:border-teal/40 hover:bg-soft-white/50',
@@ -91,7 +91,7 @@ export function PatientJourneySection() {
                       <div className="flex items-center justify-between">
                         <span
                           className={cn(
-                            'renatus-icon-enter inline-flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-300 group-hover:scale-105',
+                            'renatus-icon-enter inline-flex h-8 w-8 items-center justify-center rounded-xl transition-all duration-300 group-hover:scale-105',
                             isActive
                               ? 'bg-navy text-gold shadow-sm'
                               : isCompleted
@@ -103,17 +103,17 @@ export function PatientJourneySection() {
                         </span>
                         <span
                           className={cn(
-                            'font-serif text-base font-semibold tabular-nums transition-colors duration-250',
+                            'font-serif text-sm font-semibold tabular-nums transition-colors duration-250',
                             isActive ? 'text-teal-dark' : 'text-muted',
                           )}
                         >
                           {item.step}
                         </span>
                       </div>
-                      <h3 className="mt-4 font-serif text-lg font-semibold text-navy">
+                      <h3 className="mt-3 font-serif text-base font-semibold text-navy">
                         {item.title}
                       </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.summary}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-muted">{item.summary}</p>
                     </div>
                   </button>
                 );
@@ -122,7 +122,7 @@ export function PatientJourneySection() {
           </div>
 
           {/* Mobile & Tablet Vertical Timeline Accordion */}
-          <div className="space-y-3 lg:hidden" role="group" aria-label="Patient journey steps">
+          <div className="space-y-2.5 lg:hidden" role="group" aria-label="Patient journey steps">
             {PATIENT_JOURNEY_STEPS.map((item, idx) => {
               const isActive = idx === activeIndex;
               const StepIcon = JOURNEY_ICONS[idx] ?? Stethoscope;
@@ -141,11 +141,11 @@ export function PatientJourneySection() {
                     type="button"
                     aria-expanded={isActive}
                     onClick={() => setActiveIndex(idx)}
-                    className="flex w-full items-start gap-4 p-5 text-left"
+                    className="flex w-full items-start gap-3.5 p-4 text-left"
                   >
                     <span
                       className={cn(
-                        'renatus-icon-enter flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-250',
+                        'renatus-icon-enter flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-250',
                         isActive ? 'bg-navy text-gold' : 'bg-soft-neutral text-navy',
                       )}
                     >
@@ -153,7 +153,7 @@ export function PatientJourneySection() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-serif text-lg font-semibold text-navy">{item.title}</h3>
+                        <h3 className="font-serif text-base font-semibold text-navy">{item.title}</h3>
                         <span className="font-serif text-xs font-semibold tabular-nums text-teal-dark">
                           {item.step}
                         </span>
@@ -168,7 +168,7 @@ export function PatientJourneySection() {
                     aria-hidden={!isActive}
                   >
                     <div className="renatus-accordion-inner">
-                      <p className="border-t border-border-subtle/70 px-5 pb-5 pt-3.5 text-sm leading-relaxed text-ink">
+                      <p className="border-t border-border-subtle/70 px-4 pb-4 pt-3 text-sm leading-relaxed text-ink">
                         {item.detail}
                       </p>
                     </div>
@@ -181,18 +181,18 @@ export function PatientJourneySection() {
           {/* Selected Step Detail Panel (Desktop) */}
           <div
             key={activeStep.step}
-            className="renatus-filter-enter mt-6 hidden rounded-2xl border border-border-subtle border-l-4 border-l-teal bg-soft-white p-7 lg:flex lg:items-center lg:justify-between lg:gap-10"
+            className="renatus-filter-enter mt-5 hidden rounded-2xl border border-border-subtle border-l-4 border-l-teal bg-soft-white p-5 lg:flex lg:items-center lg:justify-between lg:gap-8"
           >
             <div className="max-w-3xl" aria-live="polite">
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-dark">
                 Stage {activeStep.step} · {activeStep.title}
               </span>
-              <p className="mt-2 text-base leading-relaxed text-navy">{activeStep.detail}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-navy">{activeStep.detail}</p>
             </div>
 
             <Link
               to="/book-appointment"
-              className="btn-press inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg bg-navy px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-teal"
+              className="btn-press inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-teal"
             >
               <span>Request Consultation</span>
               <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
@@ -200,30 +200,30 @@ export function PatientJourneySection() {
           </div>
 
           {/* Practical Visit Preparation & Billing Transparency Cards */}
-          <Reveal direction="up" delay={80} className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-border-subtle bg-soft-neutral/55 p-6 sm:p-7">
+          <Reveal direction="up" delay={80} className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="rounded-2xl border border-border-subtle bg-soft-neutral/55 p-5 sm:p-6">
               <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-teal-dark">
                 <ClipboardList className="h-4 w-4" aria-hidden="true" />
                 <span>What to Bring for Your First Visit</span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-ink">
+              <p className="mt-2.5 text-sm leading-relaxed text-ink">
                 Carry prior blood reports, imaging films/CDs (ultrasound, mammography, CT, PET, or
                 MRI), biopsy/pathology summaries, and your current medication list so specialists
                 can evaluate everything thoroughly.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border-subtle bg-soft-neutral/55 p-6 sm:p-7">
+            <div className="rounded-2xl border border-border-subtle bg-soft-neutral/55 p-5 sm:p-6">
               <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-teal-dark">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 <span>{FINANCIAL_GUIDANCE.title}</span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-ink">
+              <p className="mt-2.5 text-sm leading-relaxed text-ink">
                 {FINANCIAL_GUIDANCE.summary}
               </p>
               <a
                 href={HOSPITAL_INFO.phoneHref}
-                className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-semibold text-navy underline transition-colors hover:text-teal-dark"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-navy underline transition-colors hover:text-teal-dark"
               >
                 <Phone className="h-3.5 w-3.5 text-teal-dark" aria-hidden="true" />
                 <span>Call Reception: {HOSPITAL_INFO.phoneDisplay}</span>

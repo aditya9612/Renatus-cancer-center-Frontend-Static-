@@ -35,7 +35,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
         />
       </div>
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
             <span className="tabular-nums">{service.numberLabel}</span>
@@ -45,32 +45,32 @@ export function ServiceCard({ service }: ServiceCardProps) {
             <span>{service.disciplineTag}</span>
           </p>
 
-          <h3 className="mt-2 font-serif text-[22px] font-semibold leading-[1.26] text-navy transition-colors group-hover:text-teal-dark sm:text-2xl">
+          <h3 className="mt-1.5 font-serif text-xl font-semibold leading-[1.26] text-navy transition-colors group-hover:text-teal-dark sm:text-[22px]">
             {service.title}
           </h3>
 
           <div
-            className="mt-3.5 h-px w-12 bg-gold/70 transition-all duration-300 group-hover:w-20 group-hover:bg-teal"
+            className="mt-3 h-px w-10 bg-gold/70 transition-all duration-300 group-hover:w-16 group-hover:bg-teal"
             aria-hidden="true"
           />
 
-          <p className="mt-4 text-[15px] leading-[1.68] text-ink/90">
+          <p className="mt-3 text-sm leading-[1.65] text-ink/90">
             {service.description}
           </p>
         </div>
 
-        <div className="mt-5 border-t border-border-subtle pt-4">
+        <div className="mt-4 border-t border-border-subtle pt-3.5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-navy">
             Key Highlights
           </p>
-          <ul className="mt-2.5 space-y-2">
+          <ul className="mt-2 space-y-1.5">
             {service.highlights.map((highlight) => (
               <li
                 key={highlight}
-                className="flex items-start gap-2.5 text-sm leading-[1.58] text-muted"
+                className="flex items-start gap-2 text-sm leading-[1.55] text-muted"
               >
                 <span
-                  className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-teal"
+                  className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-teal"
                   aria-hidden="true"
                 />
                 <span>{highlight}</span>
@@ -79,7 +79,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
           </ul>
         </div>
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-3.5">
           <Link
             to={bookingPath}
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy transition-colors hover:text-teal-dark"

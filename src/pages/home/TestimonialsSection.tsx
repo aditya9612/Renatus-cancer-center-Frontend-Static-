@@ -171,7 +171,7 @@ export function TestimonialsSection() {
             aria-roledescription="carousel"
             aria-label="Patient Stories and Testimonials"
             onKeyDown={handleKeyDown}
-            className="mt-11"
+            className="mt-8"
           >
             <p className="sr-only" aria-live="polite">
               Showing story {safeIndex + 1} of {total}: {activeName}
@@ -184,7 +184,7 @@ export function TestimonialsSection() {
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
               className={cn(
-                'grid touch-pan-y grid-cols-1 items-center gap-8 rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-gold/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0B1F33] lg:grid-cols-12 lg:gap-12 xl:gap-16',
+                'grid touch-pan-y grid-cols-1 items-center gap-6 rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-gold/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0B1F33] lg:grid-cols-12 lg:gap-10 xl:gap-12',
                 !isDraggingTouch && 'transition-transform duration-200 ease-out',
               )}
               style={

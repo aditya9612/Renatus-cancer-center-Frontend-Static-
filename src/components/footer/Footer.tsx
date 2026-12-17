@@ -23,16 +23,16 @@ export function Footer() {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent"
       />
 
-      <div className="mx-auto max-w-7xl px-4 pb-32 pt-12 sm:px-6 sm:pb-24 lg:px-8 lg:pb-12 lg:pt-16">
+      <div className="mx-auto max-w-7xl px-4 pb-28 pt-10 sm:px-6 sm:pb-20 lg:px-8 lg:pb-10 lg:pt-14">
         {/* Institutional Appointment & Direct Care Invitation Strip */}
-        <Reveal direction="up" className="mb-12">
-          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-navy/80 p-6 sm:p-8 lg:flex-row lg:items-center">
+        <Reveal direction="up" className="mb-10">
+          <div className="flex flex-col justify-between gap-5 rounded-2xl border border-white/12 bg-navy/80 p-5 sm:p-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
                 <span className="h-px w-6 bg-gold/75" aria-hidden="true" />
                 <span>Renatus Cancer Centre · Pune</span>
               </span>
-              <h2 className="mt-2 font-serif text-2xl font-semibold text-white sm:text-[28px]">
+              <h2 className="mt-1.5 font-serif text-xl font-semibold text-white sm:text-2xl">
                 Guidance for New Consultations &amp; Second Opinions
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-white/78">
@@ -59,7 +59,7 @@ export function Footer() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 min-[600px]:grid-cols-2 lg:grid-cols-12 lg:gap-7 xl:gap-10">
+        <div className="grid grid-cols-1 gap-8 border-b border-white/10 pb-10 min-[600px]:grid-cols-2 lg:grid-cols-12 lg:gap-6 xl:gap-8">
           {/* Brand & Verified Contact Column */}
           <div className="min-[600px]:col-span-2 min-[600px]:grid min-[600px]:grid-cols-2 min-[600px]:items-start min-[600px]:gap-8 lg:col-span-4 lg:block lg:space-y-5">
             <div className="space-y-4 lg:space-y-5">
@@ -199,7 +199,7 @@ export function Footer() {
         </div>
 
         {/* Legal & Bottom Bar */}
-        <div className="flex flex-col items-start justify-between gap-4 pt-8 text-xs text-white/70 sm:flex-row sm:items-center lg:pr-76">
+        <div className="flex flex-col items-start justify-between gap-3.5 pt-6 text-xs text-white/70 sm:flex-row sm:items-center lg:pr-76">
           <p>
             © {CURRENT_YEAR} {HOSPITAL_INFO.name}, Pune. All rights reserved. Medical content on
             this site is informational and does not replace direct physician evaluation.

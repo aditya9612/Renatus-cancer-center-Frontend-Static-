@@ -46,7 +46,7 @@ export default function BlogsPage() {
       <section className="section-padding bg-soft-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {featured && category === 'All' && !searchTerm && (
-            <Reveal direction="up" className="mb-12">
+            <Reveal direction="up" className="mb-9">
               <BlogCard article={featured} featured />
             </Reveal>
           )}
@@ -88,7 +88,7 @@ export default function BlogsPage() {
             <div
               key={`${category}-${searchTerm}`}
               className={cn(
-                'renatus-filter-enter mt-10 grid grid-cols-1 gap-7',
+                'renatus-filter-enter mt-8 grid grid-cols-1 gap-5',
                 filteredBlogs.length === 1
                   ? 'max-w-md'
                   : filteredBlogs.length === 2

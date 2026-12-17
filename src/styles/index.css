@@ -53,8 +53,8 @@
 
 @layer utilities {
   .section-padding {
-    padding-top: clamp(3.75rem, 6.5vw, 5.75rem);
-    padding-bottom: clamp(3.75rem, 6.5vw, 5.75rem);
+    padding-top: clamp(2.75rem, 5vw, 4.5rem);
+    padding-bottom: clamp(2.75rem, 5vw, 4.5rem);
   }
 
   .editorial-shadow {

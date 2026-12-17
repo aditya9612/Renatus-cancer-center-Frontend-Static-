@@ -26,7 +26,7 @@ export function EventsSection() {
     <section id="events-activities" aria-labelledby="home-events-heading" className="section-padding scroll-mt-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="up">
-          <div className="flex flex-col justify-between gap-6 border-b border-border-subtle pb-7 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-5 border-b border-border-subtle pb-6 lg:flex-row lg:items-end">
             <SectionHeading
               headingId="home-events-heading"
               eyebrow="Community & Medical Education"
@@ -72,18 +72,18 @@ export function EventsSection() {
           ref={eventsRef}
           data-direction="up"
           data-visible={eventsInView ? 'true' : 'false'}
-          className="renatus-reveal mt-10"
+          className="renatus-reveal mt-8"
         >
-          <div key={categoryFilter} className="renatus-filter-enter space-y-8">
+          <div key={categoryFilter} className="renatus-filter-enter space-y-6">
             {leadEvent && <EventCard event={leadEvent} featured />}
 
             {gridEvents.length > 0 && (
               <div
                 className={cn(
-                  'grid grid-cols-1 gap-8',
+                  'grid grid-cols-1 gap-6',
                   gridEvents.length >= 3
                     ? 'md:grid-cols-2 lg:grid-cols-3'
-                    : 'lg:grid-cols-2 lg:gap-10',
+                    : 'lg:grid-cols-2 lg:gap-8',
                 )}
               >
                 {gridEvents.map((event) => (

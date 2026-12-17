@@ -92,7 +92,7 @@ export function HeroSection() {
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-[700px] max-w-7xl flex-col justify-between px-4 pb-14 pt-28 sm:px-6 sm:pb-16 sm:pt-34 lg:min-h-[820px] lg:px-8">
-        <div className="my-auto grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="my-auto grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Editorial Narrative Column */}
           <div className="min-w-0 lg:col-span-6 xl:col-span-7">
             <div className="renatus-hero-enter inline-flex items-start gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold sm:text-xs">
@@ -100,25 +100,25 @@ export function HeroSection() {
               <span>{t('hero.eyebrow', HERO_CONTENT.eyebrow)}</span>
             </div>
 
-            <h1 className="renatus-hero-enter-delay-1 mt-5 font-serif text-[clamp(2.15rem,4.3vw,3.65rem)] font-semibold leading-[1.09] tracking-[-0.02em] text-white">
+            <h1 className="renatus-hero-enter-delay-1 mt-4 font-serif text-[clamp(1.9rem,3.8vw,3.2rem)] font-semibold leading-[1.09] tracking-[-0.02em] text-white">
               {t('hero.headline', HERO_CONTENT.headline)}
             </h1>
 
-            <p className="renatus-hero-enter-delay-2 mt-5 max-w-xl text-base leading-[1.72] text-white/85 sm:text-[17.5px]">
+            <p className="renatus-hero-enter-delay-2 mt-4 max-w-xl text-sm leading-[1.7] text-white/85 sm:text-base">
               {t('hero.description', HERO_CONTENT.description)}
             </p>
 
-            <div className="renatus-hero-enter-delay-3 mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="renatus-hero-enter-delay-3 mt-6 flex flex-wrap items-center gap-3">
               <Link
                 to="/book-appointment"
-                className="btn-press inline-flex min-h-[48px] items-center gap-2.5 rounded-lg bg-teal px-6 py-3.5 text-sm font-medium text-white shadow-lg hover:-translate-y-0.5 hover:bg-teal-dark"
+                className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-teal px-5 py-3 text-sm font-medium text-white shadow-lg hover:-translate-y-0.5 hover:bg-teal-dark"
               >
                 <CalendarCheck className="h-4 w-4 text-gold" aria-hidden="true" />
                 <span>{t('cta.book', HERO_CONTENT.primaryCta)}</span>
               </Link>
               <Link
                 to="/treatments"
-                className="btn-press group inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-white/30 bg-white/[0.06] px-6 py-3.5 text-sm font-medium text-white backdrop-blur-xs hover:-translate-y-0.5 hover:border-gold/60 hover:bg-white/14"
+                className="btn-press group inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/30 bg-white/[0.06] px-5 py-3 text-sm font-medium text-white backdrop-blur-xs hover:-translate-y-0.5 hover:border-gold/60 hover:bg-white/14"
               >
                 <span>{t('cta.explore', HERO_CONTENT.secondaryCta)}</span>
                 <ArrowRight
@@ -128,7 +128,7 @@ export function HeroSection() {
               </Link>
             </div>
 
-            <div className="renatus-hero-enter-delay-3 mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/85">
+            <div className="renatus-hero-enter-delay-3 mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/85">
               <a
                 href={HOSPITAL_INFO.phoneHref}
                 className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-gold"
@@ -144,25 +144,25 @@ export function HeroSection() {
             </div>
 
             {/* Verified Clinical Architecture Metrics */}
-            <div className="mt-8 grid max-w-xl grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-6">
-              <div className="pr-3 sm:pr-5">
-                <p className="font-serif text-2xl font-semibold tabular-nums text-white sm:text-[30px]">
+            <div className="mt-6 grid max-w-xl grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-5">
+              <div className="pr-3 sm:pr-4">
+                <p className="font-serif text-xl font-semibold tabular-nums text-white sm:text-2xl">
                   <AnimatedMetric value={TREATMENTS.length} />
                 </p>
                 <p className="mt-1 text-[11px] leading-snug text-white/78 sm:text-xs">
                   Confirmed Care Pathways
                 </p>
               </div>
-              <div className="px-3 sm:px-5">
-                <p className="font-serif text-2xl font-semibold tabular-nums text-gold sm:text-[30px]">
+              <div className="px-3 sm:px-4">
+                <p className="font-serif text-xl font-semibold tabular-nums text-gold sm:text-2xl">
                   <AnimatedMetric value={PATIENT_JOURNEY_STEPS.length} />
                 </p>
                 <p className="mt-1 text-[11px] leading-snug text-white/78 sm:text-xs">
                   Guided Journey Stages
                 </p>
               </div>
-              <div className="pl-3 sm:pl-5">
-                <p className="font-serif text-2xl font-semibold tabular-nums text-white sm:text-[30px]">
+              <div className="pl-3 sm:pl-4">
+                <p className="font-serif text-xl font-semibold tabular-nums text-white sm:text-2xl">
                   <AnimatedMetric value={3} />
                 </p>
                 <p className="mt-1 text-[11px] leading-snug text-white/78 sm:text-xs">
@@ -173,26 +173,26 @@ export function HeroSection() {
           </div>
 
           {/* Sanctuary Showcase & Consultation Planner */}
-          <div className="min-w-0 space-y-5 lg:col-span-6 xl:col-span-5">
+          <div className="min-w-0 space-y-4 lg:col-span-6 xl:col-span-5">
             <HeroVisualAssembly onOpenLightbox={(idx) => setLightboxIndex(idx ?? 0)} />
 
             <form
               onSubmit={handleQuickWidgetSubmit}
-              className="renatus-hero-enter-delay-2 rounded-2xl border border-white/20 bg-white/[0.97] p-5 text-navy shadow-[0_24px_48px_-16px_rgba(7,20,34,0.45)] sm:p-6"
+              className="renatus-hero-enter-delay-2 rounded-2xl border border-white/20 bg-white/[0.97] p-4 text-navy shadow-[0_24px_48px_-16px_rgba(7,20,34,0.45)] sm:p-5"
             >
-              <div className="flex items-center justify-between border-b border-border-subtle pb-3.5">
+              <div className="flex items-center justify-between border-b border-border-subtle pb-3">
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-teal-dark">
                     Outpatient Consultation Planner
                   </p>
-                  <h2 className="mt-0.5 font-serif text-lg font-semibold text-navy sm:text-xl">
+                  <h2 className="mt-0.5 font-serif text-base font-semibold text-navy sm:text-lg">
                     Plan Your Visit
                   </h2>
                 </div>
                 <span className="hidden h-2 w-2 rounded-full bg-gold sm:inline-block" aria-hidden="true" />
               </div>
 
-              <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="min-w-0">
                   <label
                     htmlFor="hero-quick-department"
@@ -204,7 +204,7 @@ export function HeroSection() {
                     id="hero-quick-department"
                     value={quickDepartment}
                     onChange={(e) => setQuickDepartment(e.target.value)}
-                    className="mt-1.5 min-h-[42px] w-full min-w-0 rounded-lg border border-border-subtle bg-soft-white px-3 py-2 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal/15"
+                    className="mt-1 min-h-[38px] w-full min-w-0 rounded-lg border border-border-subtle bg-soft-white px-3 py-1.5 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal/15"
                   >
                     {DEPARTMENT_BOOKING_CONFIGS.map((cfg) => (
                       <option key={cfg.department} value={cfg.department}>
@@ -228,19 +228,19 @@ export function HeroSection() {
                     max={maxIso}
                     value={quickDate}
                     onChange={(e) => setQuickDate(e.target.value)}
-                    className="mt-1.5 min-h-[42px] w-full min-w-0 rounded-lg border border-border-subtle bg-soft-white px-3 py-2 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal/15"
+                    className="mt-1 min-h-[38px] w-full min-w-0 rounded-lg border border-border-subtle bg-soft-white px-3 py-1.5 text-sm text-navy transition focus:border-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal/15"
                   />
                 </div>
               </div>
 
-              <p className="mt-3 text-[11px] leading-relaxed text-muted">
+              <p className="mt-2.5 text-[11px] leading-relaxed text-muted">
                 All requested dates are coordinated and confirmed by reception on{' '}
                 <strong className="font-semibold text-navy">{HOSPITAL_INFO.phoneDisplay}</strong>.
               </p>
 
               <button
                 type="submit"
-                className="btn-press mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-white hover:bg-teal"
+                className="btn-press mt-3.5 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white hover:bg-teal"
               >
                 <span>Continue to Appointment Request</span>
                 <ChevronRight className="h-4 w-4 text-gold" aria-hidden="true" />

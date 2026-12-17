@@ -12,7 +12,7 @@ interface PageHeroProps {
 
 export function PageHero({ eyebrow, title, description, breadcrumbs, badge }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-navy-deep via-navy to-[#133353] pb-14 pt-28 text-white sm:pb-20 sm:pt-34">
+    <section className="relative overflow-hidden bg-gradient-to-b from-navy-deep via-navy to-[#133353] pb-10 pt-24 text-white sm:pb-14 sm:pt-28">
       {/* Subtle architectural hairline accents */}
       <div
         aria-hidden="true"
@@ -47,10 +47,10 @@ export function PageHero({ eyebrow, title, description, breadcrumbs, badge }: Pa
             {badge}
           </div>
 
-          <h1 className="renatus-hero-enter-delay-1 font-serif text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-white">
+          <h1 className="renatus-hero-enter-delay-1 font-serif text-[clamp(1.75rem,3.6vw,2.9rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-white">
             {title}
           </h1>
-          <p className="renatus-hero-enter-delay-2 mt-5 max-w-2xl text-[15px] leading-[1.72] text-white/82 sm:text-lg">
+          <p className="renatus-hero-enter-delay-2 mt-4 max-w-2xl text-sm leading-[1.7] text-white/82 sm:text-base">
             {description}
           </p>
         </div>

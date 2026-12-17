@@ -40,7 +40,7 @@ export function AboutRenatusSection() {
       className="section-padding relative scroll-mt-24 overflow-x-clip bg-soft-white text-ink"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14">
           <Reveal direction="up" className="renatus-stagger-parent lg:col-span-6">
             <div className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-teal-dark sm:text-xs">
               <span className="h-px w-8 bg-gold" aria-hidden="true" />
@@ -49,7 +49,7 @@ export function AboutRenatusSection() {
 
             <h2
               id="about-renatus-heading"
-              className="mt-5 font-serif text-[clamp(2.1rem,3.6vw,3.2rem)] font-semibold leading-[1.11] tracking-[-0.02em] text-navy"
+              className="mt-4 font-serif text-[clamp(1.85rem,3.2vw,2.85rem)] font-semibold leading-[1.11] tracking-[-0.02em] text-navy"
             >
               Care Beyond Treatment.
               <br />
@@ -57,35 +57,35 @@ export function AboutRenatusSection() {
               <span className="font-medium italic text-gold-deep">People.</span>
             </h2>
 
-            <p className="mt-6 max-w-[54ch] text-base leading-[1.78] text-ink/90 sm:text-[17px]">
+            <p className="mt-4 max-w-[54ch] text-sm leading-[1.75] text-ink/90 sm:text-[15px]">
               At Renatus Cancer Centre in Pune, we bring together medical oncology, dedicated breast
               cancer and breast surgery pathways, preventive screening guidance, and
               multidisciplinary supportive care in a calm, accessible environment.
             </p>
 
             {/* Editorial Hairline Commitments */}
-            <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+            <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
               {WHY_CHOOSE_FEATURES.slice(0, 4).map((pillar, idx) => (
                 <li
                   key={pillar.id}
                   style={{ '--stagger-idx': idx } as CSSProperties}
-                  className="renatus-stagger-item border-t border-border-subtle pt-4"
+                  className="renatus-stagger-item border-t border-border-subtle pt-3.5"
                 >
                   <div className="flex items-center gap-2">
                     <Check className="h-3.5 w-3.5 shrink-0 text-teal-dark" aria-hidden="true" />
-                    <p className="font-serif text-base font-semibold text-navy">{pillar.title}</p>
+                    <p className="font-serif text-sm font-semibold text-navy">{pillar.title}</p>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                  <p className="mt-1 text-xs leading-relaxed text-muted">
                     {pillar.description}
                   </p>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <Link
                 to="/about"
-                className="btn-press group inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg bg-navy px-6 py-3.5 text-sm font-medium tracking-wide text-white hover:bg-teal sm:w-auto"
+                className="btn-press group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-navy px-5 py-3 text-sm font-medium tracking-wide text-white hover:bg-teal sm:w-auto"
               >
                 <span>Discover Renatus</span>
                 <ArrowRight
@@ -96,7 +96,7 @@ export function AboutRenatusSection() {
 
               <Link
                 to="/mission-and-vision"
-                className="btn-press inline-flex min-h-[48px] w-full items-center justify-center rounded-lg border border-border-subtle bg-white px-6 py-3.5 text-sm font-medium tracking-wide text-navy hover:border-teal/50 hover:text-teal-dark sm:w-auto"
+                className="btn-press inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-border-subtle bg-white px-5 py-3 text-sm font-medium tracking-wide text-navy hover:border-teal/50 hover:text-teal-dark sm:w-auto"
               >
                 <span>Explore Our Mission &amp; Vision</span>
               </Link>
@@ -104,7 +104,7 @@ export function AboutRenatusSection() {
           </Reveal>
 
           <Reveal direction="curtain" delay={120} className="renatus-stagger-parent lg:col-span-6">
-            <div className="relative sm:pb-16 lg:pb-20">
+            <div className="relative sm:pb-14 lg:pb-16">
               <div className="w-full sm:mr-auto sm:w-[88%]">
                 <button
                   type="button"
