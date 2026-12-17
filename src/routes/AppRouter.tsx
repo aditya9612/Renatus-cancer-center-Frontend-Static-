@@ -25,7 +25,7 @@ const EventDetailPage = lazy(() => import('@/pages/events/EventDetailPage'));
 const PatientStoriesPage = lazy(() => import('@/pages/stories/PatientStoriesPage'));
 
 const ContactPage = lazy(() => import('@/pages/contact/ContactPage'));
-const BookAppointmentPage = lazy(() => import('@/pages/contact/BookAppointmentPage'));
+const BookAppointmentPage = lazy(() => import('@/pages/contact/NewBookAppointmentPage'));
 const FaqPage = lazy(() => import('@/pages/contact/FaqPage'));
 const SearchPage = lazy(() => import('@/pages/contact/SearchPage'));
 

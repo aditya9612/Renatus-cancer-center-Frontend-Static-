@@ -79,13 +79,15 @@
   .renatus-story-visual-swap,
   .renatus-assembly-primary,
   .renatus-assembly-secondary,
-  .renatus-assembly-tertiary {
+  .renatus-assembly-tertiary,
+  .journey-connector-line,
+  .journey-connector-arrow,
+  .journey-connector-mobile {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
   }
 
-  .renatus-hero-3d-floor,
   .renatus-hero-3d-ring,
   .renatus-hero-orb {
     animation: none !important;

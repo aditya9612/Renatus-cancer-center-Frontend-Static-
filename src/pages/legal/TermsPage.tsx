@@ -1,4 +1,3 @@
-import { EmergencyNotice } from '@/components/common/EmergencyNotice';
 import { PageHero } from '@/components/common/PageHero';
 import { HOSPITAL_INFO, OPD_SCHEDULE_POLICY } from '@/data/hospital';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -50,7 +49,10 @@ export default function TermsPage() {
             <h2 className="font-serif text-2xl font-semibold text-navy">
               3. Emergency &amp; Urgent Guidance
             </h2>
-            <EmergencyNotice className="mt-3" />
+            <p className="mt-2 text-muted">
+              For life-threatening emergencies, call national helplines <strong>108</strong> or{' '}
+              <strong>112</strong> or proceed to the nearest emergency hospital immediately.
+            </p>
           </div>
         </div>
       </section>

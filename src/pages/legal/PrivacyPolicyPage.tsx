@@ -1,4 +1,3 @@
-import { EmergencyNotice } from '@/components/common/EmergencyNotice';
 import { PageHero } from '@/components/common/PageHero';
 import { ENV } from '@/config/environment';
 import { HOSPITAL_INFO } from '@/data/hospital';
@@ -67,8 +66,6 @@ export default function PrivacyPolicyPage() {
             <h2 className="font-serif text-2xl font-semibold text-navy">3. Hospital Address</h2>
             <p className="mt-2 text-muted">{HOSPITAL_INFO.fullAddress}</p>
           </div>
-
-          <EmergencyNotice />
         </div>
       </section>
     </>

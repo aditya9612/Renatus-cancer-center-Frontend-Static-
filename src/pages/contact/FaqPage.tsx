@@ -1,7 +1,5 @@
 import { ChevronDown, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Reveal } from '@/components/animations/Reveal';
-import { EmergencyNotice } from '@/components/common/EmergencyNotice';
 import { PageHero } from '@/components/common/PageHero';
 import { FAQ_CATEGORIES, FAQS } from '@/data/faq';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -44,10 +42,6 @@ export default function FaqPage() {
 
       <section className="section-padding bg-soft-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <Reveal direction="up">
-            <EmergencyNotice className="mb-8" />
-          </Reveal>
-
           <div className="flex flex-col gap-4 border-b border-border-subtle pb-6 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter FAQs by category">
               {FAQ_CATEGORIES.map((cat) => (

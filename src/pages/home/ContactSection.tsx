@@ -1,7 +1,6 @@
 import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { Reveal } from '@/components/animations/Reveal';
-import { EmergencyNotice } from '@/components/common/EmergencyNotice';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { HOSPITAL_INFO } from '@/data/hospital';
@@ -110,8 +109,6 @@ export function ContactSection() {
                 </div>
               </div>
             </div>
-
-            <EmergencyNotice compact />
 
             <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow">
               <div className="flex items-center justify-between border-b border-border-subtle bg-soft-white px-5 py-3">

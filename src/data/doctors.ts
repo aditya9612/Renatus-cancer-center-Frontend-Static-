@@ -115,6 +115,33 @@ export const VERIFIED_DOCTORS: DoctorProfile[] = [
     imageAlt: 'Portrait of Dr. Reena Anto Johnson, Consultant Breast Surgeon at Renatus Cancer Centre',
     isVerified: true,
   },
+  {
+    id: 'doc-purva-sharma',
+    slug: 'purva-sharma',
+    name: 'Purva Sharma',
+    qualification: 'Clinical Dietitian | Onco Nutrition',
+    qualifications: [
+      'Master\'s Degree – Symbiosis International University',
+      'Specialisation in Onco Nutrition',
+    ],
+    specialisation: 'Nutritionists',
+    specialisationLabel: 'Onco Nutrition',
+    roleTitle: 'Clinical Dietitian',
+    experienceLabel: 'Clinical Dietitian | Onco Nutrition',
+    languages: [],
+    clinicalFocus: [
+      'Onco Nutrition & Cancer Dietary Management',
+      'Nutritional Support During Treatment',
+      'Immunity & Stamina Through Diet',
+      'Sustainable & Food-Based Health Strategies',
+    ],
+    consultationDays: 'By Appointment · Call 9403319191 for OPD Schedule',
+    bio: 'Purva Sharma is a clinical dietitian with master\'s degree from Symbiosis International University. She specializes in onco nutrition. On the Scientific front she has published a paper in the Indian Journal of Public Health Research and Development, July 2019 issue. She believes that food is the cheapest and most sustainable health investment.',
+    approachQuote: 'Food is the cheapest and most sustainable health investment.',
+    image: '/images/purva-sharma.jpg',
+    imageAlt: 'Portrait of Purva Sharma, Clinical Dietitian – Onco Nutrition at Renatus Cancer Centre',
+    isVerified: true,
+  },
 ];
 
 /**

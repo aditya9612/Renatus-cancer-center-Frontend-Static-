@@ -1,7 +1,6 @@
 import { Clock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { Reveal } from '@/components/animations/Reveal';
-import { EmergencyNotice } from '@/components/common/EmergencyNotice';
 import { PageHero } from '@/components/common/PageHero';
 import { AppointmentForm } from '@/components/forms/AppointmentForm';
 import { FINANCIAL_GUIDANCE, HOSPITAL_INFO, OPD_SCHEDULE_POLICY } from '@/data/hospital';
@@ -32,10 +31,6 @@ export default function BookAppointmentPage() {
 
       <section className="section-padding bg-soft-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal direction="up">
-            <EmergencyNotice className="mb-8" />
-          </Reveal>
-
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <Reveal direction="up" delay={50} className="lg:col-span-8">
               <AppointmentForm

@@ -242,6 +242,115 @@
   will-change: transform;
 }
 
+/* ── Patient Journey Step + Connector Layout ───────────────────────────── */
+
+/*
+ * Each slot holds one card and one connector (except the last slot).
+ * The card fills its slot's available width; the connector is a fixed-width
+ * bridge that sits vertically centred at the card's icon row (~28px from top).
+ */
+.journey-step-slot {
+  display: flex;
+  align-items: flex-start;
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+/* The card itself stretches to fill the slot */
+.journey-step-slot > button {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+/* ── Teal Arrow Connector (Desktop) ─────────────────────────────────────── */
+.journey-connector-wrap {
+  flex: 0 0 auto;
+  /* Width of the bridge between cards */
+  width: 28px;
+  /* Align connector vertically to the icon row: icon is 36px (h-9),
+     with 16px top padding inside the card, so centre = 16 + 18 = 34px */
+  margin-top: 34px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Pull connector flush against adjacent cards */
+  margin-left: -1px;
+  margin-right: -1px;
+  z-index: 10;
+}
+
+/* Horizontal track */
+.journey-connector-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--brand-secondary-dark) 0%,
+    var(--brand-secondary) 60%,
+    rgba(22, 124, 128, 0.55) 100%
+  );
+  border-radius: 9999px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 480ms var(--ease-editorial);
+  transition-delay: var(--connector-delay, 300ms);
+}
+
+/* Arrowhead — a pure-CSS right-pointing triangle */
+.journey-connector-arrow {
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  /* Triangle: left border = teal body; top/bottom borders = transparent */
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid var(--brand-secondary);
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-editorial);
+  transition-delay: calc(var(--connector-delay, 300ms) + 360ms);
+}
+
+/* Animate in when section enters viewport */
+.renatus-stagger-parent[data-visible='true'] .journey-connector-line {
+  transform: scaleX(1);
+}
+
+.renatus-stagger-parent[data-visible='true'] .journey-connector-arrow {
+  transform: translateY(-50%) scaleX(1);
+}
+
+/* ── Mobile Vertical Connector ───────────────────────────────────────────── */
+.journey-connector-mobile {
+  width: 2px;
+  height: 20px;
+  margin: 0 auto;
+  background: linear-gradient(
+    to bottom,
+    var(--brand-secondary) 0%,
+    rgba(22, 124, 128, 0.35) 100%
+  );
+  border-radius: 9999px;
+  transform-origin: top center;
+  transform: scaleY(0);
+  opacity: 0;
+  transition:
+    transform 360ms var(--ease-editorial),
+    opacity 280ms ease;
+  transition-delay: var(--connector-delay, 300ms);
+}
+
+[data-visible='true'].journey-connector-mobile {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
 /* Desktop-only Pointer Spotlight Hover Sheen (Zero Layout Impact) */
 .renatus-spotlight-card {
   position: relative;
