@@ -1,4 +1,14 @@
-import { ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Brain,
+  Dumbbell,
+  Ribbon,
+  Salad,
+  Scissors,
+  ShieldCheck,
+  Syringe,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
 import { useSpotlightPointer } from '@/hooks/useSpotlight';
@@ -8,8 +18,20 @@ interface TreatmentCardProps {
   treatment: TreatmentItem;
 }
 
+/** Maps each confirmed treatment pathway to a small, meaningful medical icon. */
+const PATHWAY_ICONS: Record<TreatmentItem['id'], LucideIcon> = {
+  'medical-oncology': Syringe,
+  'breast-cancer': Ribbon,
+  'breast-surgery': Scissors,
+  'cancer-prevention': ShieldCheck,
+  nutrition: Salad,
+  'mental-health': Brain,
+  physiotherapy: Dumbbell,
+};
+
 export function TreatmentCard({ treatment }: TreatmentCardProps) {
   const { onPointerMove } = useSpotlightPointer<HTMLElement>();
+  const PathwayIcon = PATHWAY_ICONS[treatment.id];
 
   return (
     <article
@@ -28,10 +50,20 @@ export function TreatmentCard({ treatment }: TreatmentCardProps) {
 
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
-            {treatment.categoryGroup}
-          </span>
-          <h3 className="mt-1.5 font-serif text-lg font-semibold text-navy transition-colors group-hover:text-teal-dark">
+          <div className="flex items-start justify-between gap-3">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
+              {treatment.categoryGroup}
+            </span>
+            {PathwayIcon && (
+              <span
+                aria-hidden="true"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal/10 text-teal transition-colors duration-300 group-hover:bg-teal/18 group-hover:text-teal-dark"
+              >
+                <PathwayIcon className="h-[22px] w-[22px]" strokeWidth={1.6} />
+              </span>
+            )}
+          </div>
+          <h3 className="mt-2 font-serif text-lg font-semibold text-navy transition-colors group-hover:text-teal-dark">
             <Link to={treatment.route}>{treatment.title}</Link>
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-muted">

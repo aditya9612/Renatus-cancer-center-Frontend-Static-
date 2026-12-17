@@ -1,4 +1,14 @@
-import { ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Brain,
+  Dumbbell,
+  Ribbon,
+  Salad,
+  Scissors,
+  ShieldCheck,
+  Syringe,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/animations/Reveal';
@@ -8,7 +18,19 @@ import { HOSPITAL_SERVICES } from '@/data/services';
 import { TREATMENTS } from '@/data/treatments';
 import { useInView } from '@/hooks/useInView';
 import { useSpotlightPointer } from '@/hooks/useSpotlight';
+import type { TreatmentItem } from '@/types';
 import { cn } from '@/utils/cn';
+
+/** Medical icon per confirmed care pathway — same mapping used in TreatmentCard */
+const PATHWAY_ICONS: Record<TreatmentItem['id'], LucideIcon> = {
+  'medical-oncology': Syringe,
+  'breast-cancer': Ribbon,
+  'breast-surgery': Scissors,
+  'cancer-prevention': ShieldCheck,
+  nutrition: Salad,
+  'mental-health': Brain,
+  physiotherapy: Dumbbell,
+};
 
 type ShowcaseFilter =
   | 'All'
@@ -90,75 +112,101 @@ export function TreatmentsShowcaseSection() {
         {/* 7 Confirmed Treatment Pathways — Balanced 3 + 4 Architectural Layout */}
         <div aria-label="Confirmed clinical and supportive care pathways" className="mt-8 space-y-3.5">
           <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
-            {coreAndSurgicalPathways.map((treatment, idx) => (
-              <Reveal key={treatment.id} direction="up" delay={idx * 60} className="h-full">
-                <Link
-                  to={treatment.route}
-                  onPointerMove={handleCardSpotlight}
-                  className="renatus-spotlight-card group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-white p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
-                        {treatment.categoryGroup}
-                      </span>
-                      <span className="shrink-0 text-[11px] font-medium tabular-nums text-gold-deep">
-                        0{idx + 1}
-                      </span>
+            {coreAndSurgicalPathways.map((treatment, idx) => {
+              const PathwayIcon = PATHWAY_ICONS[treatment.id];
+              return (
+                <Reveal key={treatment.id} direction="up" delay={idx * 60} className="h-full">
+                  <Link
+                    to={treatment.route}
+                    onPointerMove={handleCardSpotlight}
+                    className="renatus-spotlight-card group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-white p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
+                          {treatment.categoryGroup}
+                        </span>
+                        <div className="flex shrink-0 items-center gap-2">
+                          {PathwayIcon && (
+                            <span
+                              aria-hidden="true"
+                              className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal/10 text-teal transition-colors duration-300 group-hover:bg-teal/18 group-hover:text-teal-dark"
+                            >
+                              <PathwayIcon className="h-[19px] w-[19px]" strokeWidth={1.6} />
+                            </span>
+                          )}
+                          <span className="text-[11px] font-medium tabular-nums text-gold-deep">
+                            0{idx + 1}
+                          </span>
+                        </div>
+                      </div>
+                      <h3 className="mt-2 font-serif text-lg font-semibold text-navy transition-colors group-hover:text-teal-dark">
+                        {treatment.title}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
+                        {treatment.shortDescription}
+                      </p>
                     </div>
-                    <h3 className="mt-2 font-serif text-lg font-semibold text-navy transition-colors group-hover:text-teal-dark">
-                      {treatment.title}
-                    </h3>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
-                      {treatment.shortDescription}
-                    </p>
-                  </div>
-                  <span className="mt-3.5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy transition-colors group-hover:text-teal-dark">
-                    <span>View Pathway</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
+                    <span className="mt-3.5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy transition-colors group-hover:text-teal-dark">
+                      <span>View Pathway</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
 
           <div className="grid grid-cols-1 gap-3.5 min-[600px]:grid-cols-2 lg:grid-cols-4">
-            {preventionAndSupportivePathways.map((treatment, idx) => (
-              <Reveal key={treatment.id} direction="up" delay={(idx + 1) * 55} className="h-full">
-                <Link
-                  to={treatment.route}
-                  onPointerMove={handleCardSpotlight}
-                  className="renatus-spotlight-card group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-neutral/45 p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
-                        {treatment.categoryGroup}
-                      </span>
-                      <span className="shrink-0 text-[11px] font-medium tabular-nums text-gold-deep">
-                        0{idx + 4}
-                      </span>
+            {preventionAndSupportivePathways.map((treatment, idx) => {
+              const PathwayIcon = PATHWAY_ICONS[treatment.id];
+              return (
+                <Reveal key={treatment.id} direction="up" delay={(idx + 1) * 55} className="h-full">
+                  <Link
+                    to={treatment.route}
+                    onPointerMove={handleCardSpotlight}
+                    className="renatus-spotlight-card group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-soft-neutral/45 p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-teal/45 hover:bg-white hover:editorial-shadow"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
+                          {treatment.categoryGroup}
+                        </span>
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          {PathwayIcon && (
+                            <span
+                              aria-hidden="true"
+                              className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal/10 text-teal transition-colors duration-300 group-hover:bg-teal/18 group-hover:text-teal-dark"
+                            >
+                              <PathwayIcon className="h-[18px] w-[18px]" strokeWidth={1.6} />
+                            </span>
+                          )}
+                          <span className="text-[11px] font-medium tabular-nums text-gold-deep">
+                            0{idx + 4}
+                          </span>
+                        </div>
+                      </div>
+                      <h3 className="mt-1.5 font-serif text-base font-semibold text-navy transition-colors group-hover:text-teal-dark">
+                        {treatment.title}
+                      </h3>
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
+                        {treatment.shortDescription}
+                      </p>
                     </div>
-                    <h3 className="mt-1.5 font-serif text-base font-semibold text-navy transition-colors group-hover:text-teal-dark">
-                      {treatment.title}
-                    </h3>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
-                      {treatment.shortDescription}
-                    </p>
-                  </div>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-navy transition-colors group-hover:text-teal-dark">
-                    <span>View Pathway</span>
-                    <ArrowRight
-                      className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-navy transition-colors group-hover:text-teal-dark">
+                      <span>View Pathway</span>
+                      <ArrowRight
+                        className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
 

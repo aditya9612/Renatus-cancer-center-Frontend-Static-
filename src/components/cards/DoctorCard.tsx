@@ -19,12 +19,12 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
       onPointerMove={onPointerMove}
       className="renatus-spotlight-card group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white editorial-shadow transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-teal/40 hover:editorial-shadow-hover"
     >
-      <div className="relative shrink-0 overflow-hidden bg-soft-neutral">
+      <div className="relative shrink-0 bg-soft-neutral px-[6%] pt-[6%]">
         <ResponsiveImage
           src={doctor.image}
           alt={doctor.imageAlt}
           sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 94vw"
-          aspectClassName="aspect-[4/4]"
+          aspectClassName="aspect-[4/4] rounded-xl"
           imgClassName="object-[50%_12%]"
         />
       </div>
