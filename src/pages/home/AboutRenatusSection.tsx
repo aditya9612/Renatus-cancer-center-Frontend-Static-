@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Eye } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -6,7 +6,7 @@ import { Reveal } from '@/components/animations/Reveal';
 import type { LightboxSlide } from '@/components/common/LightboxModal';
 import { LightboxModal } from '@/components/common/LightboxModal';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
-import { WHY_CHOOSE_FEATURES } from '@/data/hospital';
+import { ABOUT_CONTENT, WHY_CHOOSE_FEATURES } from '@/data/hospital';
 
 const ABOUT_SLIDES: LightboxSlide[] = [
   {
@@ -157,6 +157,39 @@ export function AboutRenatusSection() {
             </div>
           </Reveal>
         </div>
+
+        {/* Our Vision subsection */}
+        <Reveal direction="up" delay={80}>
+          <div className="mt-12 flex flex-col items-start gap-5 rounded-2xl border border-navy/12 bg-navy px-7 py-8 sm:flex-row sm:items-center sm:gap-8 sm:px-10 sm:py-9">
+            <div
+              aria-hidden="true"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal text-white"
+            >
+              <Eye className="h-5 w-5" />
+            </div>
+
+            <div className="flex-1">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
+                Our Vision
+              </span>
+              <p className="mt-2 font-serif text-base font-medium leading-[1.65] text-white sm:text-[17px]">
+                {ABOUT_CONTENT.vision}
+              </p>
+            </div>
+
+            <Link
+              to="/mission-and-vision"
+              aria-label="Read our full mission and vision"
+              className="btn-press group inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold hover:text-gold-deep"
+            >
+              <span>Full Vision</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </Reveal>
       </div>
 
       <LightboxModal

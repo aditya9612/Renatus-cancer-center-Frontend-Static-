@@ -57,7 +57,15 @@ export function ExpertsSection() {
           </div>
         </Reveal>
 
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-3.5 border-b border-border-subtle pb-5">
+        <Reveal direction="up" delay={60}>
+          <p className="mt-7 max-w-[72ch] text-sm leading-[1.74] text-muted sm:text-[15px]">
+            Our team brings together verified specialists and coordinated department pathways across
+            Medical Oncology, Breast Surgery, Psychology, Nutrition, and Physiotherapy—each focused
+            on guiding patients and families with clarity at every step of care.
+          </p>
+        </Reveal>
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3.5 border-b border-border-subtle pb-5">
           <div
             className="flex flex-wrap gap-2"
             role="group"
