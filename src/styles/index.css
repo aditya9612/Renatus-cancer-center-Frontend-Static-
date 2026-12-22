@@ -61,7 +61,7 @@
   }
 
   .text-fluid-hero-home {
-    font-size: var(--text-hero-home, clamp(1.85rem, 1.45rem + 1.9vw, 3.05rem));
+    font-size: var(--text-hero-home, clamp(1.65rem, 1.28rem + 1.85vw, 3.05rem));
   }
 
   .text-fluid-hero-page {

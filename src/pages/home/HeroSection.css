@@ -1,0 +1,204 @@
+/* Renatus Cancer Centre — Scoped Homepage Hero Background & Focal Composition */
+
+.renatus-hero-photo-stage {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 204px;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #071524;
+}
+
+.renatus-hero-slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transform: scale(1);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.renatus-hero-slide[data-slide-state='previous'] {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1.04);
+  transition: transform 6800ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.renatus-hero-slide[data-slide-state='active'] {
+  z-index: 2;
+  opacity: 1;
+  transform: scale(1.04);
+  transition:
+    opacity 1350ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 6800ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.renatus-hero-photo-img {
+  object-fit: cover;
+  object-position: var(--hero-slide-pos-mobile, 54% 36%);
+}
+
+.renatus-hero-photo-top-scrim {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 88px;
+  z-index: 3;
+  background: linear-gradient(to bottom,
+      rgba(7, 21, 36, 0.84) 0%,
+      rgba(7, 21, 36, 0.42) 52%,
+      transparent 100%);
+  pointer-events: none;
+}
+
+.renatus-hero-photo-bottom-scrim {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 108px;
+  z-index: 3;
+  background: linear-gradient(to top,
+      #08182a 0%,
+      rgba(8, 24, 42, 0.92) 22%,
+      rgba(8, 24, 42, 0.52) 56%,
+      transparent 100%);
+  pointer-events: none;
+}
+
+.renatus-hero-photo-side-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(115% 95% at 52% 35%,
+      transparent 45%,
+      rgba(7, 21, 36, 0.44) 100%);
+  pointer-events: none;
+}
+
+@media (min-width: 375px) {
+  .renatus-hero-photo-stage {
+    height: 224px;
+  }
+}
+
+@media (min-width: 430px) {
+  .renatus-hero-photo-stage {
+    height: 244px;
+  }
+}
+
+@media (min-width: 600px) {
+  .renatus-hero-photo-stage {
+    height: 308px;
+  }
+
+  .renatus-hero-photo-img {
+    object-position: var(--hero-slide-pos-mobile, 54% 34%);
+  }
+}
+
+@media (min-width: 768px) {
+  .renatus-hero-photo-stage {
+    height: 364px;
+  }
+
+  .renatus-hero-photo-bottom-scrim {
+    height: 138px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .renatus-hero-photo-stage {
+    left: 200px;
+    right: 0;
+    top: 0;
+    bottom: 64px;
+    height: auto;
+    -webkit-mask-image: linear-gradient(to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.48) 14%,
+        #000 32%,
+        #000 100%);
+    mask-image: linear-gradient(to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.48) 14%,
+        #000 32%,
+        #000 100%);
+  }
+
+  .renatus-hero-photo-img {
+    object-position: var(--hero-slide-pos-desktop, 56% 32%);
+  }
+
+  .renatus-hero-photo-top-scrim {
+    height: 108px;
+    background: linear-gradient(to bottom,
+        rgba(7, 21, 36, 0.8) 0%,
+        rgba(7, 21, 36, 0.28) 55%,
+        transparent 100%);
+  }
+
+  .renatus-hero-photo-bottom-scrim {
+    height: 196px;
+    background: linear-gradient(to top,
+        #0d243c 0%,
+        rgba(11, 31, 51, 0.86) 36%,
+        rgba(11, 31, 51, 0.38) 70%,
+        transparent 100%);
+  }
+
+  .renatus-hero-photo-side-scrim {
+    background: linear-gradient(90deg,
+        rgba(7, 21, 36, 0.96) 0%,
+        rgba(8, 24, 42, 0.84) 24%,
+        rgba(11, 31, 51, 0.38) 48%,
+        rgba(11, 31, 51, 0.1) 76%,
+        rgba(7, 21, 36, 0.22) 100%);
+  }
+}
+
+@media (min-width: 1280px) {
+  .renatus-hero-photo-stage {
+    left: calc(50% - 310px);
+  }
+
+  .renatus-hero-photo-img {
+    object-position: var(--hero-slide-pos-desktop, 56% 32%);
+  }
+
+  .renatus-hero-photo-side-scrim {
+    background: linear-gradient(90deg,
+        rgba(7, 21, 36, 0.95) 0%,
+        rgba(8, 24, 42, 0.8) 20%,
+        rgba(11, 31, 51, 0.32) 42%,
+        rgba(11, 31, 51, 0.08) 75%,
+        rgba(7, 21, 36, 0.18) 100%);
+  }
+}
+
+@media (min-width: 1921px) {
+  .renatus-hero-photo-stage {
+    left: calc(50% - 360px);
+  }
+
+  .renatus-hero-photo-side-scrim {
+    background: linear-gradient(90deg,
+        rgba(7, 21, 36, 0.95) 0%,
+        rgba(8, 24, 42, 0.8) 18%,
+        rgba(11, 31, 51, 0.3) 38%,
+        rgba(11, 31, 51, 0.08) 76%,
+        rgba(7, 21, 36, 0.22) 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .renatus-hero-slide,
+  .renatus-hero-slide[data-slide-state='previous'],
+  .renatus-hero-slide[data-slide-state='active'] {
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -49,9 +49,9 @@ export const FINANCIAL_GUIDANCE = {
 
 export const HERO_CONTENT = {
   eyebrow: 'Comprehensive Oncology & Supportive Care · Pune',
-  headline: 'Compassionate Cancer Care. Advanced Treatment. Hope for Every Journey.',
+  headline: 'Comprehensive Cancer Treatment & Care in Pune',
   description:
-    'At Renatus Cancer Centre, we bring together medical expertise, personalised care and compassionate support to help patients and families navigate their cancer journey.',
+    'Expertise with Compassion. Care at Every Step. From cancer prevention and medical oncology to breast surgery, chemotherapy, immunotherapy, and supportive care, we guide patients and families with clarity.',
   primaryCta: 'Book an Appointment',
   secondaryCta: 'Explore Our Treatments',
 } as const;

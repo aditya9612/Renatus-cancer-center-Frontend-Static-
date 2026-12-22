@@ -1,3 +1,4 @@
+import { HERO_CONTENT } from '@/data/hospital';
 import type { LanguageCode } from '@/types';
 
 export interface LanguagePack {
@@ -26,9 +27,8 @@ export const LANGUAGE_PACKS: Record<LanguageCode, LanguagePack> = {
       'cta.book': 'Book Appointment',
       'cta.explore': 'Explore Our Treatments',
       'hero.eyebrow': 'Comprehensive Oncology & Supportive Care · Pune',
-      'hero.headline': 'Compassionate Cancer Care. Advanced Treatment. Hope for Every Journey.',
-      'hero.description':
-        'At Renatus Cancer Centre, we bring together medical expertise, personalised care and compassionate support to help patients and families navigate their cancer journey.',
+      'hero.headline': HERO_CONTENT.headline,
+      'hero.description': HERO_CONTENT.description,
       'finalCta.headline': 'Your Journey to Better Care Starts Here.',
     },
   },

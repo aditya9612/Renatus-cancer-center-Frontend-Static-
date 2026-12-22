@@ -511,8 +511,8 @@ export function TreatmentsShowcaseSection() {
             <SectionHeading
               headingId="treatments-services-heading"
               eyebrow="Treatments & Clinical Services"
-              title="Integrated Oncology & Supportive Care"
-              description="Explore our confirmed treatment pathways alongside the dedicated clinical, daycare, diagnostic, surgical, and rehabilitation services supporting every patient."
+              title="Advanced Cancer Treatments & Comprehensive Care"
+              description="Discover personalised cancer treatment, advanced medical oncology, breast surgery, diagnostics and supportive care—all focused on your well-being."
             />
 
             <Link
