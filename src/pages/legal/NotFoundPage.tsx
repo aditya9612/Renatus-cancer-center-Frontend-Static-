@@ -16,10 +16,10 @@ export default function NotFoundPage() {
         <span className="inline-block rounded-full bg-teal/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-teal-dark">
           404 · Page Not Found
         </span>
-        <h1 className="mt-4 font-serif text-3xl font-semibold text-navy sm:text-4xl">
+        <h1 className="text-fluid-hero-page mt-4 font-serif font-semibold leading-tight text-navy">
           We Couldn’t Find That Page
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+        <p className="text-fluid-lead mt-3 leading-relaxed text-muted">
           The page you visited may have been moved or does not exist. Explore our treatments,
           search the site, or return to the Renatus Cancer Centre homepage.
         </p>

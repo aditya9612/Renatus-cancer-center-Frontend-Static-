@@ -77,7 +77,7 @@ export default function ExpertsPage() {
                   aria-pressed={selectedSpecialty === spec}
                   onClick={() => handleSelectSpecialty(spec)}
                   className={cn(
-                    'btn-press min-h-[38px] rounded-lg px-4 py-2 text-xs font-medium',
+                    'btn-press min-h-[40px] rounded-lg px-4 py-2 text-xs font-medium',
                     selectedSpecialty === spec
                       ? 'bg-navy text-white shadow-sm'
                       : 'border border-border-subtle bg-white text-muted hover:border-teal/45 hover:text-navy',
@@ -99,11 +99,11 @@ export default function ExpertsPage() {
             </p>
           </div>
 
-          <div key={selectedSpecialty} className="renatus-filter-enter mt-10 space-y-12">
+          <div key={selectedSpecialty} className="renatus-filter-enter mt-8 space-y-10 sm:mt-10 sm:space-y-12">
             {filteredDoctors.length > 0 && (
               <div
                 className={cn(
-                  'grid grid-cols-1 gap-7',
+                  'grid grid-cols-1 gap-6 lg:gap-7',
                   filteredDoctors.length === 1
                     ? 'max-w-md'
                     : filteredDoctors.length === 2
@@ -132,7 +132,7 @@ export default function ExpertsPage() {
 
                 <div
                   className={cn(
-                    'grid grid-cols-1 gap-7',
+                    'grid grid-cols-1 gap-6 lg:gap-7',
                     departmentFallbackCards.length === 1
                       ? 'max-w-xl'
                       : departmentFallbackCards.length === 2

@@ -28,11 +28,11 @@ export function AppointmentCtaSection() {
           <span className="h-px w-7 bg-gold/75" aria-hidden="true" />
         </span>
 
-        <h2 className="mt-3.5 font-serif text-[clamp(1.7rem,3.2vw,2.65rem)] font-semibold leading-[1.14] text-white">
+        <h2 className="text-fluid-section-h2 mt-3.5 font-serif font-semibold leading-[1.15] text-white">
           {t('finalCta.headline', 'Your Journey to Better Care Starts Here.')}
         </h2>
 
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/82 sm:text-base">
+        <p className="text-fluid-lead mx-auto mt-3.5 max-w-[58ch] leading-relaxed text-white/82">
           Whether seeking an initial evaluation, a thoughtful second opinion, or coordinated
           supportive care, our Pune team welcomes your call.
         </p>

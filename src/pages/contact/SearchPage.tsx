@@ -104,13 +104,13 @@ export default function SearchPage() {
                         className="flex items-start justify-between gap-4 rounded-2xl border border-border-subtle bg-white p-5 editorial-shadow transition hover:border-teal/40"
                       >
                         <div>
-                          <span className="rounded-full bg-teal/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-teal-dark">
+                          <span className="rounded-full bg-teal/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-teal-dark">
                             {item.category}
                           </span>
-                          <h2 className="mt-2 font-serif text-xl font-semibold text-navy">
+                          <h2 className="mt-2 font-serif text-[clamp(1.1rem,1.02rem+0.35vw,1.25rem)] font-semibold text-navy">
                             {item.title}
                           </h2>
-                          <p className="mt-1 text-sm text-muted">{item.snippet}</p>
+                          <p className="text-fluid-body mt-1 leading-relaxed text-muted">{item.snippet}</p>
                         </div>
                         <ArrowRight className="mt-2 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                       </Link>

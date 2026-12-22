@@ -25,10 +25,10 @@ export function EmergencyNotice({ compact = false, className }: EmergencyNoticeP
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-900">
             {EMERGENCY_GUIDANCE.eyebrow}
           </p>
-          <h3 className="mt-1 font-serif text-base font-semibold text-navy sm:text-lg">
+          <h3 className="mt-1 font-serif text-[clamp(1.02rem,0.96rem+0.25vw,1.15rem)] font-semibold text-navy">
             {EMERGENCY_GUIDANCE.title}
           </h3>
-          <p className="mt-1.5 leading-relaxed text-ink/90">{EMERGENCY_GUIDANCE.summary}</p>
+          <p className="mt-1.5 max-w-[66ch] leading-relaxed text-ink/90">{EMERGENCY_GUIDANCE.summary}</p>
           {!compact && (
             <ul className="mt-2.5 space-y-1.5 leading-relaxed text-ink/90">
               {EMERGENCY_GUIDANCE.actionPoints.map((point) => (

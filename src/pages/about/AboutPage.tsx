@@ -1,12 +1,29 @@
-import { ArrowRight, CheckCircle2, Compass, HeartHandshake, ShieldCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Compass,
+  HeartHandshake,
+  ShieldCheck,
+  Sparkles,
+  Stethoscope,
+  Users,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/animations/Reveal';
 import { PageHero } from '@/components/common/PageHero';
 import { ResponsiveImage } from '@/components/common/ResponsiveImage';
 import { SectionHeading } from '@/components/common/SectionHeading';
-import { ABOUT_CONTENT } from '@/data/hospital';
+import { ABOUT_CONTENT, WHY_CHOOSE_FEATURES } from '@/data/hospital';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { AppointmentCtaSection } from '@/pages/home/AppointmentCtaSection';
+
+const PILLAR_ICONS = {
+  ShieldCheck,
+  HeartHandshake,
+  Stethoscope,
+  Users,
+  Sparkles,
+} as const;
 
 export default function AboutPage() {
   useDocumentMeta({
@@ -27,7 +44,7 @@ export default function AboutPage() {
 
       <section className="section-padding bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <Reveal direction="curtain" className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-border-subtle editorial-shadow">
                 <ResponsiveImage
@@ -79,7 +96,39 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-soft-neutral/55">
+      <section className="section-padding border-t border-border-subtle bg-soft-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal direction="up">
+            <SectionHeading
+              eyebrow="Pillars of Care"
+              title="Care Beyond Treatment. Designed Around People."
+              description="At Renatus Cancer Centre in Pune, we bring together medical oncology, dedicated breast cancer and breast surgery pathways, preventive screening guidance, and multidisciplinary supportive care in a calm, accessible environment."
+              align="center"
+            />
+          </Reveal>
+
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 md:grid-cols-2 lg:gap-6">
+            {WHY_CHOOSE_FEATURES.slice(0, 4).map((pillar, idx) => {
+              const PillarIcon = PILLAR_ICONS[pillar.iconName];
+              return (
+                <Reveal key={pillar.id} direction="up" delay={idx * 65} className="h-full">
+                  <div className="flex h-full items-start gap-4 rounded-2xl border border-border-subtle bg-white p-5 editorial-shadow transition-all duration-300 hover:border-teal/35 hover:editorial-shadow-hover sm:p-7">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-teal/20 bg-soft-white text-teal-dark">
+                      <PillarIcon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-[clamp(1.1rem,1.02rem+0.35vw,1.25rem)] font-semibold text-navy">{pillar.title}</h3>
+                      <p className="text-fluid-body mt-2 leading-relaxed text-muted">{pillar.description}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding border-t border-border-subtle bg-soft-neutral/55">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal direction="up">
             <SectionHeading
@@ -89,7 +138,7 @@ export default function AboutPage() {
             />
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 md:grid-cols-3 lg:gap-7">
             {[
               {
                 icon: ShieldCheck,
@@ -108,12 +157,12 @@ export default function AboutPage() {
               },
             ].map((card, idx) => (
               <Reveal key={card.title} direction="up" delay={idx * 70} className="h-full">
-                <div className="h-full rounded-2xl border border-border-subtle bg-white p-7 editorial-shadow transition-all duration-300 hover:border-teal/35 hover:editorial-shadow-hover">
+                <div className="h-full rounded-2xl border border-border-subtle bg-white p-5 editorial-shadow transition-all duration-300 hover:border-teal/35 hover:editorial-shadow-hover sm:p-7">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-teal/20 bg-soft-white text-teal-dark">
                     <card.icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 font-serif text-xl font-semibold text-navy">{card.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{card.body}</p>
+                  <h3 className="mt-4 font-serif text-[clamp(1.1rem,1.02rem+0.35vw,1.25rem)] font-semibold text-navy sm:mt-5">{card.title}</h3>
+                  <p className="text-fluid-body mt-2 leading-relaxed text-muted">{card.body}</p>
                 </div>
               </Reveal>
             ))}

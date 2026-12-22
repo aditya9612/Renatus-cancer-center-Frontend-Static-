@@ -84,6 +84,8 @@ export interface DoctorProfile {
   approachQuote?: string;
   image: string;
   imageAlt: string;
+  focalPointClass?: string;
+  profileFocalPointClass?: string;
   isVerified: true;
 }
 

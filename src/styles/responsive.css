@@ -68,6 +68,11 @@
     transition-delay: 0ms !important;
   }
 
+  .renatus-hero-enter,
+  .renatus-hero-enter-delay-1,
+  .renatus-hero-enter-delay-2,
+  .renatus-hero-enter-delay-3,
+  .renatus-hero-visual-enter,
   .renatus-reveal,
   .renatus-stagger-parent[data-visible] .renatus-stagger-item,
   .renatus-stagger-parent[data-visible] .renatus-icon-enter,

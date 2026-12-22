@@ -153,7 +153,7 @@ export function EditorialTestimonialNarrative({
         )}
       </div>
 
-      <h3 className="mt-4 font-serif text-[23px] font-medium leading-[1.26] tracking-[-0.01em] text-white sm:text-[28px] lg:text-[31px] xl:text-[33px]">
+      <h3 className="mt-4 font-serif text-[clamp(1.35rem,1.1rem+1vw,1.9rem)] font-medium leading-[1.28] tracking-[-0.01em] text-white">
         {item.headline}
       </h3>
 
@@ -169,7 +169,7 @@ export function EditorialTestimonialNarrative({
         >
           “
         </span>
-        <blockquote className="mt-2 font-serif text-[17px] font-normal leading-[1.76] text-white/92 sm:text-[18.5px] lg:text-[19.5px]">
+        <blockquote className="mt-2 max-w-[54ch] font-serif text-[clamp(1.02rem,0.96rem+0.35vw,1.2rem)] font-normal leading-[1.74] text-white/92">
           {item.quote}
         </blockquote>
       </div>

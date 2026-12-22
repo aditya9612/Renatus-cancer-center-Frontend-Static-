@@ -60,7 +60,7 @@ export default function BlogsPage() {
                   aria-pressed={category === cat}
                   onClick={() => setCategory(cat)}
                   className={cn(
-                    'btn-press min-h-[38px] rounded-lg px-4 py-2 text-xs font-medium',
+                    'btn-press min-h-[40px] rounded-lg px-4 py-2 text-xs font-medium',
                     category === cat
                       ? 'bg-navy text-white shadow-sm'
                       : 'border border-border-subtle bg-white text-muted hover:border-teal/45 hover:text-navy',
@@ -79,7 +79,7 @@ export default function BlogsPage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Filter articles..."
                 aria-label="Filter articles by keyword"
-                className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-white py-2.5 pl-10 pr-4 text-xs text-navy transition focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/15"
+                className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-white py-2.5 pl-10 pr-4 text-[13px] text-navy transition focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/15"
               />
             </div>
           </div>

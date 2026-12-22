@@ -102,8 +102,8 @@ function StepCard({ item, idx, isActive, isCompleted, onClick }: StepCardProps) 
         </div>
 
         {/* Step label */}
-        <h3 className="mt-3 font-serif text-base font-semibold text-navy">{item.title}</h3>
-        <p className="mt-1 text-xs leading-relaxed text-muted">{item.summary}</p>
+        <h3 className="mt-3 font-serif text-[clamp(0.98rem,0.92rem+0.25vw,1.08rem)] font-semibold leading-snug text-navy">{item.title}</h3>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{item.summary}</p>
       </div>
 
       {/* Active indicator pip */}
@@ -225,7 +225,7 @@ export function PatientJourneySection() {
                             {item.step}
                           </span>
                         </div>
-                        <p className="mt-1 text-xs leading-relaxed text-muted">{item.summary}</p>
+                        <p className="mt-1 text-[13px] leading-relaxed text-muted">{item.summary}</p>
                       </div>
                     </button>
 
@@ -235,7 +235,7 @@ export function PatientJourneySection() {
                       aria-hidden={!isActive}
                     >
                       <div className="renatus-accordion-inner">
-                        <p className="border-t border-border-subtle/70 px-4 pb-4 pt-3 text-sm leading-relaxed text-ink">
+                        <p className="border-t border-border-subtle/70 px-4 pb-4 pt-3 text-[14.5px] leading-[1.68] text-ink">
                           {item.detail}
                         </p>
                       </div>
@@ -267,7 +267,7 @@ export function PatientJourneySection() {
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-dark">
                 Stage {activeStep.step} · {activeStep.title}
               </span>
-              <p className="mt-1.5 text-sm leading-relaxed text-navy">{activeStep.detail}</p>
+              <p className="text-fluid-body mt-1.5 leading-relaxed text-navy">{activeStep.detail}</p>
             </div>
 
             <Link
@@ -287,10 +287,10 @@ export function PatientJourneySection() {
           >
             <div className="rounded-2xl border border-border-subtle bg-soft-neutral/55 p-5 sm:p-6">
               <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-teal-dark">
-                <ClipboardList className="h-4 w-4" aria-hidden="true" />
+                <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>What to Bring for Your First Visit</span>
               </div>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink">
+              <p className="text-fluid-body mt-2.5 leading-relaxed text-ink">
                 Carry prior blood reports, imaging films/CDs (ultrasound, mammography, CT, PET, or
                 MRI), biopsy/pathology summaries, and your current medication list so specialists
                 can evaluate everything thoroughly.
@@ -299,15 +299,15 @@ export function PatientJourneySection() {
 
             <div className="rounded-2xl border border-border-subtle bg-soft-neutral/55 p-5 sm:p-6">
               <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-teal-dark">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{FINANCIAL_GUIDANCE.title}</span>
               </div>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink">
+              <p className="text-fluid-body mt-2.5 leading-relaxed text-ink">
                 {FINANCIAL_GUIDANCE.summary}
               </p>
               <a
                 href={HOSPITAL_INFO.phoneHref}
-                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-navy underline transition-colors hover:text-teal-dark"
+                className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-navy underline transition-colors hover:text-teal-dark"
               >
                 <Phone className="h-3.5 w-3.5 text-teal-dark" aria-hidden="true" />
                 <span>Call Reception: {HOSPITAL_INFO.phoneDisplay}</span>

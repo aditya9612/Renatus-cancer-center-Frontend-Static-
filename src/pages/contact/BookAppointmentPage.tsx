@@ -42,11 +42,11 @@ export default function BookAppointmentPage() {
 
             <Reveal direction="up" delay={110} className="lg:col-span-4">
               <aside className="space-y-6">
-                <div className="space-y-5 rounded-2xl border border-border-subtle bg-white p-6 editorial-shadow">
+                <div className="space-y-4 rounded-2xl border border-border-subtle bg-white p-5 editorial-shadow sm:p-6">
                   <h2 className="font-serif text-xl font-semibold text-navy">
                     Direct Reception Desk
                   </h2>
-                  <p className="text-xs leading-relaxed text-muted">
+                  <p className="text-[13px] leading-relaxed text-muted">
                     For immediate appointment confirmation or urgent outpatient coordination in Pune,
                     reach our care desk directly:
                   </p>

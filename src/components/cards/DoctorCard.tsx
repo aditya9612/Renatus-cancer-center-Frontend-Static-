@@ -25,29 +25,29 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
           alt={doctor.imageAlt}
           sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 94vw"
           aspectClassName="aspect-[4/4] rounded-xl"
-          imgClassName="object-[50%_12%]"
+          imgClassName={doctor.focalPointClass ?? 'object-[50%_12%]'}
         />
       </div>
 
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
             {doctor.specialisationLabel ?? doctor.specialisation}
           </span>
-          <h3 className="mt-1 font-serif text-xl font-semibold text-navy">
+          <h3 className="mt-1.5 font-serif text-[clamp(1.15rem,1.05rem+0.35vw,1.3rem)] font-semibold leading-snug text-navy">
             <Link to={`/experts/${doctor.slug}`} className="transition-colors hover:text-teal-dark">
               {doctor.name}
             </Link>
           </h3>
           {doctor.qualifications?.length ? (
             <ul
-              className="mt-2 space-y-1 text-xs font-medium text-ink/90"
+              className="mt-2 space-y-1 text-[13px] font-medium leading-snug text-ink/90"
               aria-label="Qualifications"
             >
               {doctor.qualifications.map((item) => (
-                <li key={item} className="flex items-center gap-2">
+                <li key={item} className="flex items-start gap-2">
                   <span
-                    className="h-1 w-1 shrink-0 rounded-full bg-teal"
+                    className="mt-[0.45em] h-1 w-1 shrink-0 rounded-full bg-teal"
                     aria-hidden="true"
                   />
                   <span>{item}</span>
@@ -55,9 +55,9 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
               ))}
             </ul>
           ) : (
-            <p className="mt-1.5 text-xs font-medium text-ink/85">{doctor.qualification}</p>
+            <p className="mt-1.5 text-[13px] font-medium leading-snug text-ink/85">{doctor.qualification}</p>
           )}
-          <p className="mt-2 text-xs font-medium text-muted">{doctor.experienceLabel}</p>
+          <p className="mt-2 text-[13px] font-medium text-muted">{doctor.experienceLabel}</p>
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-2 border-t border-border-subtle pt-3.5 min-[360px]:grid-cols-2">

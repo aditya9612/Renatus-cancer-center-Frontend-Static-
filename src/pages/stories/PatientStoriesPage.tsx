@@ -52,7 +52,7 @@ export default function PatientStoriesPage() {
                   aria-pressed={selectedLabel === label}
                   onClick={() => setSelectedLabel(label)}
                   className={cn(
-                    'btn-press min-h-[38px] rounded-lg px-4 py-2 text-xs font-medium',
+                    'btn-press min-h-[40px] rounded-lg px-4 py-2 text-xs font-medium',
                     selectedLabel === label
                       ? 'bg-navy text-white shadow-sm'
                       : 'border border-border-subtle bg-white text-muted hover:border-teal/45 hover:text-navy',
@@ -101,10 +101,10 @@ export default function PatientStoriesPage() {
                       />
                     </div>
 
-                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                    <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
                       <div>
                         <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                          <span className="rounded-md border border-border-subtle bg-soft-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-deep">
+                          <span className="rounded-md border border-border-subtle bg-soft-white px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-deep">
                             {story.storyLabel ?? 'PATIENT STORY'}
                           </span>
                           {consentedCategory && (
@@ -120,12 +120,12 @@ export default function PatientStoriesPage() {
                           )}
                         </div>
 
-                        <h2 className="mt-4 font-serif text-2xl font-semibold leading-snug text-navy">
+                        <h2 className="mt-4 font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.5rem)] font-semibold leading-snug text-navy">
                           {story.headline}
                         </h2>
 
                         <Quote className="mt-4 h-5 w-5 text-gold-deep" aria-hidden="true" />
-                        <blockquote className="mt-2 font-serif text-base italic leading-[1.74] text-ink sm:text-lg">
+                        <blockquote className="mt-2 font-serif text-[clamp(1rem,0.95rem+0.3vw,1.15rem)] italic leading-[1.74] text-ink">
                           “{story.quote}”
                         </blockquote>
                       </div>

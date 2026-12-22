@@ -46,7 +46,7 @@ export default function FacilitiesPage() {
                   aria-pressed={category === cat}
                   onClick={() => setCategory(cat)}
                   className={cn(
-                    'btn-press min-h-[38px] rounded-lg px-4 py-2 text-xs font-medium',
+                    'btn-press min-h-[40px] rounded-lg px-4 py-2 text-xs font-medium',
                     category === cat
                       ? 'bg-navy text-white shadow-sm'
                       : 'border border-border-subtle bg-white text-muted hover:border-teal/45 hover:text-navy',
@@ -64,7 +64,7 @@ export default function FacilitiesPage() {
           <div
             key={category}
             className={cn(
-              'renatus-filter-enter mt-10 grid grid-cols-1 gap-7',
+              'renatus-filter-enter mt-8 grid grid-cols-1 gap-6 sm:mt-10 lg:gap-7',
               filtered.length === 2
                 ? 'min-[600px]:grid-cols-2'
                 : 'min-[600px]:grid-cols-2 lg:grid-cols-3',
@@ -90,14 +90,14 @@ export default function FacilitiesPage() {
                         <Expand className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </div>
-                    <div className="p-6">
+                    <div className="p-5 sm:p-6">
                       <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
                         {item.category}
                       </span>
-                      <h2 className="mt-1.5 font-serif text-xl font-semibold text-navy transition-colors group-hover:text-teal-dark">
+                      <h2 className="mt-1.5 font-serif text-[clamp(1.1rem,1.02rem+0.35vw,1.25rem)] font-semibold text-navy transition-colors group-hover:text-teal-dark">
                         {item.title}
                       </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
+                      <p className="text-fluid-body mt-2 leading-relaxed text-muted">{item.description}</p>
                     </div>
                   </button>
                 </div>

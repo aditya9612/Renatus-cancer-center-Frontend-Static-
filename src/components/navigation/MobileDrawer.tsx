@@ -137,7 +137,7 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
                               key={sub.label}
                               to={sub.to}
                               tabIndex={isOpenGroup ? 0 : -1}
-                              className="block rounded-lg px-3 py-2 text-xs font-medium text-muted hover:bg-soft-white hover:text-navy"
+                              className="block rounded-lg px-3 py-2 text-[13px] font-medium text-muted hover:bg-soft-white hover:text-navy"
                             >
                               {sub.label}
                             </Link>

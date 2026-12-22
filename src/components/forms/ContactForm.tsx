@@ -148,11 +148,11 @@ export function ContactForm() {
       noValidate
       className="rounded-2xl border border-border-subtle bg-white p-5 editorial-shadow sm:p-8 lg:p-9"
     >
-      <div className="mb-6 border-b border-border-subtle pb-5">
+      <div className="mb-5 border-b border-border-subtle pb-4 sm:mb-6 sm:pb-5">
         <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
           Patient &amp; Caregiver Support
         </span>
-        <h3 className="mt-1 font-serif text-2xl font-semibold text-navy">Send a Message</h3>
+        <h3 className="text-fluid-panel-h2 mt-1 font-serif font-semibold text-navy">Send a Message</h3>
         {!ENV.isContactApiConfigured && (
           <p className="mt-2.5 flex items-start gap-2 rounded-xl border border-border-subtle bg-soft-white p-3 text-xs leading-relaxed text-muted">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-dark" aria-hidden="true" />
@@ -177,7 +177,7 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="min-w-0">
-          <label htmlFor="contact-fullName" className="block text-xs font-medium text-navy">
+          <label htmlFor="contact-fullName" className="block text-[13px] font-medium text-navy">
             Your Name <span className="text-teal-dark">*</span>
           </label>
           <input
@@ -203,7 +203,7 @@ export function ContactForm() {
         </div>
 
         <div className="min-w-0">
-          <label htmlFor="contact-phone" className="block text-xs font-medium text-navy">
+          <label htmlFor="contact-phone" className="block text-[13px] font-medium text-navy">
             Mobile Number <span className="text-teal-dark">*</span>
           </label>
           <input
@@ -229,7 +229,7 @@ export function ContactForm() {
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="contact-email" className="block text-xs font-medium text-navy">
+          <label htmlFor="contact-email" className="block text-[13px] font-medium text-navy">
             Email Address <span className="text-teal-dark">*</span>
           </label>
           <input
@@ -255,7 +255,7 @@ export function ContactForm() {
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="contact-subject" className="block text-xs font-medium text-navy">
+          <label htmlFor="contact-subject" className="block text-[13px] font-medium text-navy">
             Subject <span className="text-teal-dark">*</span>
           </label>
           <input
@@ -280,7 +280,7 @@ export function ContactForm() {
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="contact-message" className="block text-xs font-medium text-navy">
+          <label htmlFor="contact-message" className="block text-[13px] font-medium text-navy">
             Message <span className="text-teal-dark">*</span>
           </label>
           <textarea

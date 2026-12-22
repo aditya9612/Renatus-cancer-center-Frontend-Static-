@@ -20,7 +20,7 @@ export function DepartmentCareCard({ specialty }: DepartmentCareCardProps) {
   return (
     <article
       onPointerMove={onPointerMove}
-      className="renatus-spotlight-card flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border-subtle bg-white p-6 editorial-shadow transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-teal/35 hover:editorial-shadow-hover sm:p-7"
+      className="renatus-spotlight-card flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border-subtle bg-white p-5 editorial-shadow transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-teal/35 hover:editorial-shadow-hover sm:p-6"
     >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -29,16 +29,16 @@ export function DepartmentCareCard({ specialty }: DepartmentCareCardProps) {
             <span>{meta.departmentName}</span>
           </span>
           {meta.badge && (
-            <span className="shrink-0 rounded-md border border-border-subtle bg-soft-neutral/60 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-navy">
+            <span className="shrink-0 rounded-md border border-border-subtle bg-soft-neutral/60 px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-navy">
               {meta.badge}
             </span>
           )}
         </div>
 
-        <h3 className="mt-3 font-serif text-xl font-semibold text-navy">{meta.label}</h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-muted">{meta.description}</p>
+        <h3 className="mt-3 font-serif text-[clamp(1.15rem,1.05rem+0.35vw,1.3rem)] font-semibold leading-snug text-navy">{meta.label}</h3>
+        <p className="text-fluid-body mt-2 leading-relaxed text-muted">{meta.description}</p>
 
-        <div className="mt-4 rounded-xl border border-border-subtle bg-soft-white p-3.5 text-xs leading-relaxed text-ink">
+        <div className="mt-4 rounded-xl border border-border-subtle bg-soft-white p-3.5 text-[13px] leading-relaxed text-ink">
           Individual specialist profiles for this department are coordinated through our reception
           desk. Call{' '}
           <a href={HOSPITAL_INFO.phoneHref} className="font-semibold text-teal-dark underline">

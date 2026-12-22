@@ -27,15 +27,15 @@ export function BlogCard({ article, featured = false }: BlogCardProps) {
             imgClassName="object-[50%_22%]"
           />
         </Link>
-        <div className="flex flex-col justify-between p-6 sm:p-7 lg:col-span-6">
+        <div className="flex flex-col justify-between p-5 sm:p-7 lg:col-span-6">
           <div>
             <span className="inline-block rounded-md border border-border-subtle bg-soft-white px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-teal-dark">
               {article.category}
             </span>
-            <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark sm:text-2xl">
+            <h3 className="mt-3 font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.55rem)] font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark">
               <Link to={`/blogs/${article.slug}`}>{article.title}</Link>
             </h3>
-            <p className="mt-2.5 text-sm leading-[1.7] text-muted">
+            <p className="text-fluid-body mt-2.5 max-w-[60ch] leading-[1.7] text-muted">
               {article.excerpt}
             </p>
           </div>
@@ -79,27 +79,27 @@ export function BlogCard({ article, featured = false }: BlogCardProps) {
           imgClassName="object-[50%_22%]"
         />
       </Link>
-      <div className="flex flex-1 flex-col justify-between p-5">
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-teal-dark">
               {article.category}
             </span>
-            <span className="inline-flex items-center gap-1 text-[11px] text-muted">
-              <Clock className="h-3 w-3 text-teal-dark" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 text-xs text-muted">
+              <Clock className="h-3.5 w-3.5 text-teal-dark" aria-hidden="true" />
               {article.readTime}
             </span>
           </div>
-          <h3 className="mt-2 font-serif text-lg font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark">
+          <h3 className="mt-2 font-serif text-[clamp(1.08rem,1rem+0.3vw,1.2rem)] font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark">
             <Link to={`/blogs/${article.slug}`}>{article.title}</Link>
           </h3>
-          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
+          <p className="text-fluid-body mt-2 line-clamp-3 leading-relaxed text-muted">
             {article.excerpt}
           </p>
         </div>
 
         <div className="mt-4 flex items-center justify-between border-t border-border-subtle pt-3.5">
-          <span className="text-[11px] text-muted">{article.publishedDate}</span>
+          <span className="text-xs text-muted">{article.publishedDate}</span>
           <Link
             to={`/blogs/${article.slug}`}
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-navy transition group-hover:text-teal-dark"

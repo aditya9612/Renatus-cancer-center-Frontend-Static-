@@ -12,7 +12,7 @@ interface PageHeroProps {
 
 export function PageHero({ eyebrow, title, description, breadcrumbs, badge }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-navy-deep via-navy to-[#133353] pb-10 pt-24 text-white sm:pb-14 sm:pt-28">
+    <section className="relative overflow-hidden bg-gradient-to-b from-navy-deep via-navy to-[#133353] pb-9 pt-[88px] text-white sm:pb-12 sm:pt-[104px] lg:pb-14 lg:pt-[112px]">
       {/* Subtle architectural hairline accents */}
       <div
         aria-hidden="true"
@@ -36,21 +36,21 @@ export function PageHero({ eyebrow, title, description, breadcrumbs, badge }: Pa
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs items={breadcrumbs} light className="renatus-fade-enter mb-7" />
+        <Breadcrumbs items={breadcrumbs} light className="renatus-fade-enter mb-4 sm:mb-6" />
 
         <div className="max-w-3xl">
-          <div className="renatus-hero-enter mb-3.5 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold sm:text-xs">
+          <div className="renatus-hero-enter mb-3 flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold sm:text-xs">
               <span className="h-px w-7 bg-gold/80" aria-hidden="true" />
               <span>{eyebrow}</span>
             </span>
             {badge}
           </div>
 
-          <h1 className="renatus-hero-enter-delay-1 font-serif text-[clamp(1.75rem,3.6vw,2.9rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-white">
+          <h1 className="renatus-hero-enter-delay-1 text-fluid-hero-page font-serif font-semibold leading-[1.13] tracking-[-0.02em] text-white">
             {title}
           </h1>
-          <p className="renatus-hero-enter-delay-2 mt-4 max-w-2xl text-sm leading-[1.7] text-white/82 sm:text-base">
+          <p className="renatus-hero-enter-delay-2 text-fluid-lead mt-3.5 max-w-[64ch] leading-[1.68] text-white/82">
             {description}
           </p>
         </div>

@@ -55,16 +55,16 @@ export function DepartmentSelector() {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <h2 className="font-serif text-2xl font-semibold text-navy sm:text-3xl">
+      <div className="space-y-1.5">
+        <h2 className="text-fluid-panel-h2 font-serif font-semibold leading-tight text-navy">
           Choose Department
         </h2>
-        <p className="text-sm text-muted sm:text-base">
+        <p className="text-fluid-body text-muted">
           Select the department or specialty you would like to consult with
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
         {DEPARTMENT_BOOKING_CONFIGS.map((config) => {
           const Icon = DEPARTMENT_ICONS[config.department] || Stethoscope;
           const isSelected = selectedDepartment === config.department;
@@ -102,10 +102,10 @@ export function DepartmentSelector() {
               </div>
 
               <div className="space-y-1">
-                <h3 className="font-semibold text-navy">
+                <h3 className="text-[15.5px] font-semibold leading-snug text-navy">
                   {config.department}
                 </h3>
-                <p className="text-xs leading-relaxed text-muted">
+                <p className="text-[13px] leading-relaxed text-muted">
                   {description}
                 </p>
               </div>

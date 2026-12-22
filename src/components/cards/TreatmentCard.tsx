@@ -48,7 +48,7 @@ export function TreatmentCard({ treatment }: TreatmentCardProps) {
         />
       </Link>
 
-      <div className="flex flex-1 flex-col justify-between p-5">
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
           <div className="flex items-start justify-between gap-3">
             <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
@@ -63,10 +63,10 @@ export function TreatmentCard({ treatment }: TreatmentCardProps) {
               </span>
             )}
           </div>
-          <h3 className="mt-2 font-serif text-lg font-semibold text-navy transition-colors group-hover:text-teal-dark">
+          <h3 className="mt-2 font-serif text-[clamp(1.1rem,1.02rem+0.3vw,1.22rem)] font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark">
             <Link to={treatment.route}>{treatment.title}</Link>
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
+          <p className="text-fluid-body mt-2 leading-relaxed text-muted">
             {treatment.shortDescription}
           </p>
         </div>

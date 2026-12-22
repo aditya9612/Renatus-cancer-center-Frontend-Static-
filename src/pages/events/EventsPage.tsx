@@ -29,21 +29,21 @@ export default function EventsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border-subtle bg-gradient-to-b from-white via-[#F9FBFD] to-soft-white pb-10 pt-24 sm:pb-14 sm:pt-28 lg:pb-16 lg:pt-32">
+      <section className="relative overflow-hidden border-b border-border-subtle bg-gradient-to-b from-white via-[#F9FBFD] to-soft-white pb-9 pt-[88px] sm:pb-12 sm:pt-[104px] lg:pb-14 lg:pt-[112px]">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs items={[{ label: 'Events & Activities' }]} className="mb-5" />
+          <Breadcrumbs items={[{ label: 'Events & Activities' }]} className="mb-4 sm:mb-6" />
 
           <div className="max-w-3xl">
-            <div className="renatus-hero-enter mb-3.5 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-teal-dark">
-              <span className="h-px w-8 bg-gold" aria-hidden="true" />
+            <div className="renatus-hero-enter mb-3 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-dark sm:text-xs">
+              <span className="h-px w-7 bg-gold" aria-hidden="true" />
               <span>{EVENTS_PAGE_COPY.eyebrow}</span>
             </div>
 
-            <h1 className="renatus-hero-enter-delay-1 font-serif text-3xl font-semibold leading-[1.12] tracking-[-0.02em] text-navy sm:text-4xl lg:text-[46px]">
+            <h1 className="renatus-hero-enter-delay-1 text-fluid-hero-page font-serif font-semibold leading-[1.13] tracking-[-0.02em] text-navy">
               {EVENTS_PAGE_COPY.heading}
             </h1>
 
-            <p className="renatus-hero-enter-delay-2 mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base lg:text-[17px]">
+            <p className="renatus-hero-enter-delay-2 text-fluid-lead mt-3.5 max-w-[64ch] leading-[1.68] text-muted">
               {EVENTS_PAGE_COPY.subtitle}
             </p>
           </div>
@@ -71,7 +71,7 @@ export default function EventsPage() {
                     aria-pressed={categoryFilter === category}
                     onClick={() => setCategoryFilter(category)}
                     className={cn(
-                      'btn-press inline-flex min-h-[38px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium',
+                      'btn-press inline-flex min-h-[40px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium',
                       categoryFilter === category
                         ? 'bg-navy text-white shadow-sm'
                         : 'border border-border-subtle bg-white text-muted hover:border-teal/45 hover:text-navy',

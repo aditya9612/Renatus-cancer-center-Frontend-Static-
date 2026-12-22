@@ -51,7 +51,7 @@ export default function FaqPage() {
                   aria-pressed={category === cat}
                   onClick={() => setCategory(cat)}
                   className={cn(
-                    'btn-press min-h-[38px] rounded-lg px-3.5 py-2 text-xs font-medium',
+                    'btn-press min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-medium',
                     category === cat
                       ? 'bg-navy text-white shadow-sm'
                       : 'border border-border-subtle bg-white text-muted hover:border-teal/45 hover:text-navy',
@@ -70,7 +70,7 @@ export default function FaqPage() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search questions..."
                 aria-label="Search FAQs"
-                className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-white py-2.5 pl-9 pr-3 text-xs text-navy transition focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/15"
+                className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-white py-2.5 pl-9 pr-3 text-[13px] text-navy transition focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/15"
               />
             </div>
           </div>
@@ -97,10 +97,10 @@ export default function FaqPage() {
                       className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left sm:px-6 sm:py-5"
                     >
                       <div className="min-w-0 flex-1">
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
                           {faq.category}
                         </span>
-                        <h2 className="mt-1 font-serif text-lg font-semibold leading-snug text-navy">
+                        <h2 className="mt-1 font-serif text-[clamp(1rem,0.95rem+0.25vw,1.125rem)] font-semibold leading-snug text-navy">
                           {faq.question}
                         </h2>
                       </div>
@@ -120,7 +120,7 @@ export default function FaqPage() {
                       aria-hidden={!isOpen}
                     >
                       <div className="renatus-accordion-inner">
-                        <p className="border-t border-border-subtle/75 px-4 pb-4 pt-3.5 text-sm leading-[1.72] text-muted sm:px-6 sm:pb-5 sm:pt-4">
+                        <p className="text-fluid-body border-t border-border-subtle/75 px-4 pb-4 pt-3.5 leading-[1.72] text-muted sm:px-6 sm:pb-5 sm:pt-4">
                           {faq.answer}
                         </p>
                       </div>

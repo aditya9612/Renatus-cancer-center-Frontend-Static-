@@ -30,7 +30,7 @@ export default function CancerPreventionPage() {
 
       <section className="section-padding bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <Reveal direction="curtain" className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-border-subtle editorial-shadow">
                 <ResponsiveImage
@@ -52,8 +52,8 @@ export default function CancerPreventionPage() {
 
               <ul className="mt-6 space-y-3 border-t border-border-subtle pt-6">
                 {prevention.keyFocusAreas.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-ink">
-                    <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-teal-dark" aria-hidden="true" />
+                  <li key={item} className="text-fluid-body flex items-start gap-3 leading-relaxed text-ink">
+                    <CheckCircle2 className="mt-1 h-4.5 w-4.5 shrink-0 text-teal-dark" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -89,7 +89,7 @@ export default function CancerPreventionPage() {
             />
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 md:grid-cols-3 lg:gap-7">
             {[
               {
                 title: 'Age-Appropriate Screening',
@@ -105,12 +105,12 @@ export default function CancerPreventionPage() {
               },
             ].map((card, idx) => (
               <Reveal key={card.title} direction="up" delay={idx * 70} className="h-full">
-                <div className="h-full rounded-2xl border border-border-subtle bg-white p-7 editorial-shadow transition-all duration-300 hover:border-teal/35 hover:editorial-shadow-hover">
+                <div className="h-full rounded-2xl border border-border-subtle bg-white p-5 editorial-shadow transition-all duration-300 hover:border-teal/35 hover:editorial-shadow-hover sm:p-7">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-teal/20 bg-soft-white text-teal-dark">
                     <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 font-serif text-xl font-semibold text-navy">{card.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{card.body}</p>
+                  <h3 className="mt-4 font-serif text-[clamp(1.1rem,1.02rem+0.35vw,1.25rem)] font-semibold text-navy sm:mt-5">{card.title}</h3>
+                  <p className="text-fluid-body mt-2 leading-relaxed text-muted">{card.body}</p>
                 </div>
               </Reveal>
             ))}

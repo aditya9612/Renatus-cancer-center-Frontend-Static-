@@ -45,31 +45,31 @@ export function DoctorSelector() {
   if (availableDoctors.length === 0) {
     return (
       <div className="space-y-6">
-        <div className="space-y-2">
-          <h2 className="font-serif text-2xl font-semibold text-navy sm:text-3xl">
+        <div className="space-y-1.5">
+          <h2 className="text-fluid-panel-h2 font-serif font-semibold leading-tight text-navy">
             Choose Doctor
           </h2>
-          <p className="text-sm text-muted">
+          <p className="text-fluid-body text-muted">
             Department: <span className="font-semibold text-navy">{department}</span>
           </p>
         </div>
 
-        <div className="rounded-xl border border-border-subtle bg-soft-white p-8 text-center">
+        <div className="rounded-xl border border-border-subtle bg-soft-white p-6 text-center sm:p-8">
           <Info className="mx-auto h-10 w-10 text-teal-dark" aria-hidden="true" />
           <h3 className="mt-4 font-serif text-lg font-semibold text-navy">
             Specialist Coordination
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted max-w-md mx-auto">
+          <p className="text-fluid-body mx-auto mt-2 max-w-md leading-relaxed text-muted">
             Individual specialist profiles for {department} are coordinated directly by our reception desk.
             Please continue to select your preferred date and time, and our team will assign the appropriate specialist.
           </p>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-border-subtle pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
           <button
             type="button"
             onClick={goToPreviousStep}
-            className="inline-flex items-center gap-2 rounded-lg border border-border-subtle px-5 py-2.5 text-sm font-medium text-navy hover:bg-soft-white"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border-subtle px-5 py-2.5 text-sm font-medium text-navy hover:bg-soft-white"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back</span>
@@ -85,7 +85,7 @@ export function DoctorSelector() {
               markStepComplete('doctor');
               goToNextStep();
             }}
-            className="inline-flex items-center gap-2 rounded-lg bg-navy px-6 py-2.5 text-sm font-medium text-white hover:bg-teal"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-navy px-6 py-2.5 text-sm font-medium text-white hover:bg-teal"
           >
             <span>Continue</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -97,16 +97,25 @@ export function DoctorSelector() {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <h2 className="font-serif text-2xl font-semibold text-navy sm:text-3xl">
+      <div className="space-y-1.5">
+        <h2 className="text-fluid-panel-h2 font-serif font-semibold leading-tight text-navy">
           Choose Doctor
         </h2>
-        <p className="text-sm text-muted">
+        <p className="text-fluid-body text-muted">
           Department: <span className="font-semibold text-navy">{department}</span>
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        className={cn(
+          'grid grid-cols-1 gap-4',
+          availableDoctors.length === 1
+            ? 'max-w-sm'
+            : availableDoctors.length === 2
+              ? 'sm:grid-cols-2'
+              : 'sm:grid-cols-2 lg:grid-cols-3',
+        )}
+      >
         {availableDoctors.map((doctor) => {
           const isSelected = doctorId === doctor.id;
 
@@ -135,22 +144,22 @@ export function DoctorSelector() {
                   alt={doctor.imageAlt}
                   sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw"
                   aspectClassName="aspect-[4/4] rounded-lg"
-                  imgClassName="object-[50%_12%]"
+                  imgClassName={doctor.focalPointClass ?? 'object-[50%_12%]'}
                 />
               </div>
 
               <div className="flex flex-col gap-2 p-4">
                 <div>
-                  <span className="text-[10px] font-semibold uppercase tracking-widest text-teal-dark">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-dark">
                     {doctor.specialisationLabel || doctor.specialisation}
                   </span>
-                  <h3 className="mt-1 font-serif text-lg font-semibold text-navy leading-tight">
+                  <h3 className="mt-1 font-serif text-lg font-semibold leading-tight text-navy">
                     {doctor.name}
                   </h3>
                 </div>
 
                 {doctor.qualifications && doctor.qualifications.length > 0 && (
-                  <ul className="space-y-0.5 text-[11px] text-muted">
+                  <ul className="space-y-0.5 text-xs text-muted">
                     {doctor.qualifications.slice(0, 2).map((qual) => (
                       <li key={qual} className="flex items-center gap-1.5">
                         <span className="h-1 w-1 rounded-full bg-teal shrink-0" aria-hidden="true" />
@@ -160,7 +169,7 @@ export function DoctorSelector() {
                   </ul>
                 )}
 
-                <p className="text-xs text-muted mt-1">
+                <p className="mt-1 text-xs text-muted">
                   {doctor.experienceLabel}
                 </p>
               </div>
@@ -169,11 +178,11 @@ export function DoctorSelector() {
         })}
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t border-border-subtle pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
         <button
           type="button"
           onClick={goToPreviousStep}
-          className="inline-flex items-center gap-2 rounded-lg border border-border-subtle px-5 py-2.5 text-sm font-medium text-navy hover:bg-soft-white"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border-subtle px-5 py-2.5 text-sm font-medium text-navy hover:bg-soft-white"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back</span>
@@ -184,7 +193,7 @@ export function DoctorSelector() {
           onClick={handleContinue}
           disabled={!doctorId}
           className={cn(
-            'inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-medium transition-all',
+            'inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-all sm:px-6',
             'disabled:cursor-not-allowed disabled:opacity-50',
             doctorId
               ? 'bg-navy text-white hover:bg-teal'

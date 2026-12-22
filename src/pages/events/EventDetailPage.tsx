@@ -49,9 +49,9 @@ function RelatedInitiatives({ events, onWhiteBg = false }: RelatedInitiativesPro
           : 'border-t border-border-subtle bg-soft-white py-12 sm:py-16'
       }
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="font-serif text-2xl font-semibold text-navy">
+          <h2 className="text-fluid-panel-h2 font-serif font-semibold text-navy">
             More Initiatives at Renatus
           </h2>
           <Link
@@ -162,14 +162,14 @@ export default function EventDetailPage() {
   return (
     <>
       {/* Editorial Light Header */}
-      <section className="relative overflow-hidden border-b border-border-subtle bg-gradient-to-b from-white via-[#F9FBFD] to-soft-white pb-10 pt-28 sm:pb-14 sm:pt-32">
+      <section className="relative overflow-hidden border-b border-border-subtle bg-gradient-to-b from-white via-[#F9FBFD] to-soft-white pb-9 pt-[88px] sm:pb-12 sm:pt-[104px] lg:pb-14 lg:pt-[112px]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-28 -top-24 h-72 w-72 rounded-full bg-teal/8 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-4 sm:mb-6">
             <Breadcrumbs
               items={[
                 { label: 'Events & Activities', to: '/events' },
@@ -211,20 +211,20 @@ export default function EventDetailPage() {
               )}
             </div>
 
-            <h1 className="renatus-hero-enter-delay-1 font-serif text-3xl font-semibold leading-[1.15] tracking-[-0.02em] text-navy sm:text-4xl lg:text-5xl">
+            <h1 className="renatus-hero-enter-delay-1 text-fluid-hero-page font-serif font-semibold leading-[1.13] tracking-[-0.02em] text-navy">
               {event.title}
             </h1>
 
             {event.subtitle && (
-              <p className="renatus-hero-enter-delay-2 mt-3 text-base font-medium text-teal-dark sm:text-lg">{event.subtitle}</p>
+              <p className="renatus-hero-enter-delay-2 text-fluid-lead mt-3 font-medium text-teal-dark">{event.subtitle}</p>
             )}
           </div>
         </div>
       </section>
 
       {/* Main Cover Photograph */}
-      <section className="bg-white pt-8 sm:pt-12">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-white pt-8 sm:pt-10 lg:pt-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal direction="curtain">
             <div className="overflow-hidden rounded-2xl border border-border-subtle bg-soft-white editorial-shadow">
             <button
@@ -260,25 +260,25 @@ export default function EventDetailPage() {
       </section>
 
       {/* Narrative, Clinical Demonstration & Event Summary */}
-      <section className="bg-white py-10 sm:py-14 lg:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <section className="section-padding bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Main Story */}
-            <div className="space-y-8 lg:col-span-7">
+            <div className="space-y-7 lg:col-span-7">
               <div>
                 <div className="mb-3 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal">
                   <span className="h-px w-6 bg-gold" aria-hidden="true" />
                   <span>Event Overview</span>
                 </div>
-                <h2 className="font-serif text-2xl font-semibold text-navy sm:text-3xl">
+                <h2 className="text-fluid-section-h2 font-serif font-semibold leading-tight text-navy">
                   About This Initiative
                 </h2>
 
-                <div className="mt-5 space-y-4">
+                <div className="mt-5 max-w-[64ch] space-y-4">
                   {event.fullDescription.map((paragraph) => (
                     <p
                       key={paragraph}
-                      className="text-base leading-[1.78] text-ink/90 sm:text-[17px]"
+                      className="text-fluid-lead leading-[1.76] text-ink/90"
                     >
                       {paragraph}
                     </p>
@@ -566,7 +566,7 @@ export default function EventDetailPage() {
           aria-labelledby="event-gallery-heading"
           className="section-padding border-t border-border-subtle bg-soft-white"
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <div className="mb-2.5 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal">
@@ -575,7 +575,7 @@ export default function EventDetailPage() {
                 </div>
                 <h2
                   id="event-gallery-heading"
-                  className="font-serif text-2xl font-semibold text-navy sm:text-3xl"
+                  className="text-fluid-section-h2 font-serif font-semibold leading-tight text-navy"
                 >
                   {isSurvivorsDay
                     ? 'Captured Moments from the Celebration'

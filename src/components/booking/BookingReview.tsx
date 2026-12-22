@@ -55,35 +55,35 @@ export function BookingReview() {
             <CheckCircle2 className="h-8 w-8 text-teal" aria-hidden="true" />
           </div>
           
-          <h2 className="mt-5 font-serif text-2xl font-semibold text-navy sm:text-3xl">
+          <h2 className="text-fluid-panel-h2 mt-5 font-serif font-semibold leading-tight text-navy">
             Appointment Request Submitted
           </h2>
           
-          <p className="mt-3 text-sm leading-relaxed text-muted max-w-md mx-auto">
+          <p className="text-fluid-body mx-auto mt-3 max-w-md leading-relaxed text-muted">
             Your appointment request has been received. Our reception team will contact you shortly 
             to confirm the exact time slot based on doctor availability.
           </p>
 
           <div className="mt-6 rounded-xl border border-border-subtle bg-soft-white p-5 text-left">
-            <h3 className="text-sm font-semibold text-navy mb-3">Appointment Summary</h3>
-            <dl className="space-y-2 text-xs">
-              <div className="flex justify-between">
-                <dt className="text-muted">Department:</dt>
-                <dd className="font-medium text-navy">{formData.department}</dd>
+            <h3 className="mb-3 text-sm font-semibold text-navy">Appointment Summary</h3>
+            <dl className="space-y-2 text-[13px]">
+              <div className="flex justify-between gap-4">
+                <dt className="shrink-0 text-muted">Department:</dt>
+                <dd className="text-right font-medium text-navy">{formData.department}</dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-muted">Doctor:</dt>
-                <dd className="font-medium text-navy">{formData.doctorName}</dd>
+              <div className="flex justify-between gap-4">
+                <dt className="shrink-0 text-muted">Doctor:</dt>
+                <dd className="text-right font-medium text-navy">{formData.doctorName}</dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-muted">Date:</dt>
-                <dd className="font-medium text-navy">
+              <div className="flex justify-between gap-4">
+                <dt className="shrink-0 text-muted">Date:</dt>
+                <dd className="text-right font-medium text-navy">
                   {formData.appointmentDate && formatDisplayDate(formData.appointmentDate)}
                 </dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-muted">Time:</dt>
-                <dd className="font-medium text-navy">{formData.appointmentTime}</dd>
+              <div className="flex justify-between gap-4">
+                <dt className="shrink-0 text-muted">Time:</dt>
+                <dd className="text-right font-medium text-navy">{formData.appointmentTime}</dd>
               </div>
             </dl>
           </div>
@@ -115,11 +115,11 @@ export function BookingReview() {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <h2 className="font-serif text-2xl font-semibold text-navy sm:text-3xl">
+      <div className="space-y-1.5">
+        <h2 className="text-fluid-panel-h2 font-serif font-semibold leading-tight text-navy">
           Review Your Appointment
         </h2>
-        <p className="text-sm text-muted">
+        <p className="text-fluid-body text-muted">
           Please review all details before submitting your appointment request
         </p>
       </div>
@@ -149,13 +149,13 @@ export function BookingReview() {
             </button>
           </div>
           <dl className="space-y-2 text-sm">
-            <div className="flex justify-between">
-              <dt className="text-muted">Department:</dt>
-              <dd className="font-medium text-navy">{formData.department}</dd>
+            <div className="flex justify-between gap-4">
+              <dt className="shrink-0 text-muted">Department:</dt>
+              <dd className="text-right font-medium text-navy">{formData.department}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-muted">Doctor:</dt>
-              <dd className="font-medium text-navy">{formData.doctorName}</dd>
+            <div className="flex justify-between gap-4">
+              <dt className="shrink-0 text-muted">Doctor:</dt>
+              <dd className="text-right font-medium text-navy">{formData.doctorName}</dd>
             </div>
           </dl>
         </div>
@@ -177,14 +177,14 @@ export function BookingReview() {
             </button>
           </div>
           <dl className="space-y-2 text-sm">
-            <div className="flex justify-between">
-              <dt className="text-muted">Date:</dt>
-              <dd className="font-medium text-navy">
+            <div className="flex justify-between gap-4">
+              <dt className="shrink-0 text-muted">Date:</dt>
+              <dd className="text-right font-medium text-navy">
                 {formData.appointmentDate && formatDisplayDate(formData.appointmentDate)}
               </dd>
             </div>
-            <div className="flex justify-between items-center">
-              <dt className="text-muted">Time:</dt>
+            <div className="flex items-center justify-between gap-4">
+              <dt className="shrink-0 text-muted">Time:</dt>
               <dd className="flex items-center gap-1.5 font-medium text-navy">
                 <Clock className="h-4 w-4 text-teal-dark" aria-hidden="true" />
                 <span>{formData.appointmentTime}</span>
@@ -210,34 +210,34 @@ export function BookingReview() {
             </button>
           </div>
           <dl className="space-y-2 text-sm">
-            <div className="flex justify-between">
-              <dt className="text-muted">Name:</dt>
-              <dd className="font-medium text-navy">{formData.patientName}</dd>
+            <div className="flex justify-between gap-4">
+              <dt className="shrink-0 text-muted">Name:</dt>
+              <dd className="text-right font-medium text-navy">{formData.patientName}</dd>
             </div>
-            <div className="flex justify-between items-center">
-              <dt className="text-muted">Mobile:</dt>
+            <div className="flex items-center justify-between gap-4">
+              <dt className="shrink-0 text-muted">Mobile:</dt>
               <dd className="flex items-center gap-1.5 font-medium text-navy">
                 <Phone className="h-3.5 w-3.5 text-teal-dark" aria-hidden="true" />
                 <span>{formData.mobileNumber}</span>
               </dd>
             </div>
-            <div className="flex justify-between items-center">
-              <dt className="text-muted">Email:</dt>
-              <dd className="flex items-center gap-1.5 font-medium text-navy text-right break-all">
+            <div className="flex items-center justify-between gap-4">
+              <dt className="shrink-0 text-muted">Email:</dt>
+              <dd className="flex min-w-0 items-center gap-1.5 break-all text-right font-medium text-navy">
                 <Mail className="h-3.5 w-3.5 shrink-0 text-teal-dark" aria-hidden="true" />
                 <span>{formData.email}</span>
               </dd>
             </div>
             {formData.age && (
-              <div className="flex justify-between">
-                <dt className="text-muted">Age:</dt>
-                <dd className="font-medium text-navy">{formData.age} years</dd>
+              <div className="flex justify-between gap-4">
+                <dt className="shrink-0 text-muted">Age:</dt>
+                <dd className="text-right font-medium text-navy">{formData.age} years</dd>
               </div>
             )}
             {formData.gender && (
-              <div className="flex justify-between">
-                <dt className="text-muted">Gender:</dt>
-                <dd className="font-medium text-navy">{formData.gender}</dd>
+              <div className="flex justify-between gap-4">
+                <dt className="shrink-0 text-muted">Gender:</dt>
+                <dd className="text-right font-medium text-navy">{formData.gender}</dd>
               </div>
             )}
           </dl>
@@ -260,13 +260,13 @@ export function BookingReview() {
             </button>
           </div>
           <dl className="space-y-2 text-sm">
-            <div className="flex justify-between">
-              <dt className="text-muted">Appointment Type:</dt>
-              <dd className="font-medium text-navy">{formData.appointmentType}</dd>
+            <div className="flex justify-between gap-4">
+              <dt className="shrink-0 text-muted">Appointment Type:</dt>
+              <dd className="text-right font-medium text-navy">{formData.appointmentType}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-muted">Consultation Type:</dt>
-              <dd className="font-medium text-navy">{formData.consultationType}</dd>
+            <div className="flex justify-between gap-4">
+              <dt className="shrink-0 text-muted">Consultation Type:</dt>
+              <dd className="text-right font-medium text-navy">{formData.consultationType}</dd>
             </div>
             <div className="pt-2 border-t border-border-subtle">
               <dt className="mb-1.5 text-xs font-medium text-muted">Reason for Consultation:</dt>

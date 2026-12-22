@@ -105,12 +105,12 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
           : 'border-b border-border-subtle/90 bg-white/95 text-navy shadow-[0_6px_24px_-12px_rgba(16,43,70,0.12)] backdrop-blur-md',
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6 lg:h-[72px] lg:gap-4 lg:px-8 xl:h-[76px]">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-[72px] lg:gap-4 lg:px-8 xl:h-[76px]">
         <RenatusLogo surface={useTransparentHeader ? 'dark-header' : 'light'} />
 
         <nav
           aria-label="Main navigation"
-          className="hidden xl:flex xl:items-center xl:gap-4 2xl:gap-6"
+          className="hidden xl:flex xl:items-center xl:gap-4 2xl:gap-5"
         >
           {PRIMARY_NAV_ITEMS.map((item) => {
             const label = t(item.labelKey, item.fallbackLabel);
@@ -144,7 +144,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
                       setOpenMegaMenu((prev) => (prev === menuKey ? null : menuKey))
                     }
                     className={cn(
-                      'renatus-nav-underline inline-flex items-center gap-1 whitespace-nowrap py-2 text-[13.5px] font-medium tracking-[0.005em] transition-colors',
+                      'renatus-nav-underline inline-flex items-center gap-1 whitespace-nowrap py-2 text-[13px] font-medium tracking-[0.005em] transition-colors 2xl:text-[13.5px]',
                       useTransparentHeader
                         ? isRouteActive || isExpanded
                           ? 'text-gold'
@@ -174,7 +174,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   cn(
-                    'renatus-nav-underline relative whitespace-nowrap py-2 text-[13.5px] font-medium tracking-[0.005em] transition-colors',
+                    'renatus-nav-underline relative whitespace-nowrap py-2 text-[13px] font-medium tracking-[0.005em] transition-colors 2xl:text-[13.5px]',
                     useTransparentHeader
                       ? isActive
                         ? 'text-gold'
@@ -201,7 +201,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
               aria-haspopup="menu"
               aria-label="Select interface language"
               className={cn(
-                'btn-press inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium',
+                'btn-press inline-flex h-10 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium',
                 useTransparentHeader
                   ? 'border-white/25 bg-white/10 text-white hover:bg-white/20'
                   : 'border-border-subtle bg-soft-white text-navy hover:border-teal/40 hover:bg-soft-neutral/60',
@@ -239,7 +239,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
                       )}
                     >
                       <span>{pack.nativeName}</span>
-                      <span className="text-[10px] uppercase text-muted">{pack.shortLabel}</span>
+                      <span className="text-[11px] uppercase text-muted">{pack.shortLabel}</span>
                     </button>
                   );
                 })}
@@ -252,7 +252,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
             onClick={onOpenSearch}
             aria-label="Search Renatus Cancer Centre"
             className={cn(
-              'btn-press flex h-9 w-9 items-center justify-center rounded-lg border',
+              'btn-press flex h-10 w-10 items-center justify-center rounded-lg border',
               useTransparentHeader
                 ? 'border-white/25 bg-white/10 text-white hover:bg-white/20'
                 : 'border-border-subtle bg-soft-white text-navy hover:border-teal/40 hover:bg-soft-neutral/60 hover:text-teal-dark',
@@ -264,7 +264,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
           <Link
             to="/book-appointment"
             className={cn(
-              'btn-press hidden whitespace-nowrap rounded-lg px-4 py-2.5 text-[13px] font-medium shadow-sm sm:inline-flex',
+              'btn-press hidden h-10 items-center whitespace-nowrap rounded-lg px-4 text-[13px] font-medium shadow-sm sm:inline-flex',
               useTransparentHeader
                 ? 'bg-teal text-white hover:bg-teal-dark'
                 : 'bg-navy text-white hover:bg-navy-deep',
@@ -297,7 +297,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
           onMouseLeave={scheduleCloseMegaMenu}
           className="renatus-dropdown-enter hidden border-t border-border-subtle bg-white text-navy shadow-[0_24px_48px_-16px_rgba(16,43,70,0.16)] xl:block"
         >
-          <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-8 px-8 py-8">
+          <div className="mx-auto grid max-w-7xl grid-cols-12 gap-8 px-8 py-8">
             <div className="col-span-4 flex flex-col justify-between rounded-xl border border-border-subtle bg-soft-neutral/65 p-6">
               <div>
                 <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
@@ -350,7 +350,7 @@ export function Header({ onOpenSearch, onOpenMobileMenu }: HeaderProps) {
                         {sub.label}
                       </span>
                       {sub.badge && (
-                        <span className="rounded-md border border-border-subtle bg-soft-neutral px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-navy">
+                        <span className="rounded-md border border-border-subtle bg-soft-neutral px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-navy">
                           {sub.badge}
                         </span>
                       )}

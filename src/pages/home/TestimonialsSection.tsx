@@ -140,14 +140,14 @@ export function TestimonialsSection() {
 
               <h2
                 id="patient-testimonials-heading"
-                className="font-serif text-[clamp(1.9rem,3.4vw,2.8rem)] font-semibold leading-[1.13] tracking-[-0.015em] text-white"
+                className="text-fluid-section-h2 font-serif font-semibold leading-[1.15] tracking-[-0.018em] text-white"
               >
                 {TESTIMONIALS_SECTION_COPY.headingLine1}
                 <br />
                 {TESTIMONIALS_SECTION_COPY.headingLine2}
               </h2>
 
-              <p className="mt-4 max-w-xl text-[15px] leading-[1.72] text-white/82 sm:text-[17px]">
+              <p className="text-fluid-lead mt-3.5 max-w-[58ch] leading-[1.7] text-white/82">
                 {TESTIMONIALS_SECTION_COPY.description}
               </p>
             </div>

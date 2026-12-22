@@ -64,7 +64,7 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
 
       <section className="section-padding bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
             <Reveal direction="curtain" className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-border-subtle editorial-shadow">
                 <ResponsiveImage
@@ -104,26 +104,26 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
                 />
               </div>
 
-              <div className="rounded-2xl border border-border-subtle bg-soft-white p-6 sm:p-7">
-                <h3 className="font-serif text-xl font-semibold text-navy">Key Focus Areas</h3>
+              <div className="rounded-2xl border border-border-subtle bg-soft-white p-5 sm:p-7">
+                <h3 className="font-serif text-[clamp(1.15rem,1.05rem+0.4vw,1.3rem)] font-semibold text-navy">Key Focus Areas</h3>
                 <ul className="mt-4 space-y-3">
                   {treatment.keyFocusAreas.map((point) => (
-                    <li key={point} className="flex items-start gap-3 text-sm text-ink">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
+                    <li key={point} className="text-fluid-body flex items-start gap-3 leading-relaxed text-ink">
+                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
                       <span>{point}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-border-subtle bg-white p-6 sm:p-7">
-                <h3 className="font-serif text-xl font-semibold text-navy">
+              <div className="rounded-2xl border border-border-subtle bg-white p-5 sm:p-7">
+                <h3 className="font-serif text-[clamp(1.15rem,1.05rem+0.4vw,1.3rem)] font-semibold text-navy">
                   What Patients &amp; Families Can Expect
                 </h3>
                 <ul className="mt-4 space-y-2.5">
                   {treatment.patientExpectations.map((exp) => (
-                    <li key={exp} className="flex items-start gap-2.5 text-sm text-muted">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+                    <li key={exp} className="text-fluid-body flex items-start gap-2.5 leading-relaxed text-muted">
+                      <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
                       <span>{exp}</span>
                     </li>
                   ))}
@@ -153,7 +153,7 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
       <section className="section-padding bg-soft-neutral/55">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h2 className="font-serif text-3xl font-semibold text-navy">
+            <h2 className="text-fluid-section-h2 font-serif font-semibold leading-tight text-navy">
               Related Specialist Pathways
             </h2>
             <Link
@@ -190,23 +190,23 @@ export default function TreatmentDetailPage({ treatmentId }: TreatmentDetailPage
           </div>
 
           <div className="mt-10 border-t border-border-subtle pt-8">
-            <h3 className="font-serif text-xl font-semibold text-navy">
+            <h3 className="font-serif text-[clamp(1.15rem,1.05rem+0.4vw,1.35rem)] font-semibold text-navy">
               Other Confirmed Services
             </h3>
-            <div className="mt-5 grid grid-cols-1 gap-4 min-[600px]:grid-cols-2 md:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 gap-4 min-[600px]:grid-cols-2 lg:grid-cols-3">
               {otherTreatments.map((other) => (
                 <Link
                   key={other.id}
                   to={other.route}
                   className="group rounded-xl border border-border-subtle bg-white p-5 transition hover:border-teal/45 hover:editorial-shadow"
                 >
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-teal-dark">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-dark">
                     {other.categoryGroup}
                   </span>
                   <h4 className="mt-1 font-serif text-lg font-semibold text-navy group-hover:text-teal-dark">
                     {other.title}
                   </h4>
-                  <p className="mt-1 line-clamp-2 text-xs text-muted">{other.shortDescription}</p>
+                  <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-muted">{other.shortDescription}</p>
                 </Link>
               ))}
             </div>

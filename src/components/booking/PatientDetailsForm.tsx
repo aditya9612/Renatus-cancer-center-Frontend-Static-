@@ -67,15 +67,15 @@ export function PatientDetailsForm() {
   }
 
   const inputBase =
-    'w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition-all duration-200 focus:bg-white focus:outline-none focus:ring-2';
+    'min-h-[44px] w-full rounded-lg border bg-soft-white px-3.5 py-2.5 text-sm text-navy transition-all duration-200 focus:bg-white focus:outline-none focus:ring-2';
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      <div className="space-y-2">
-        <h2 className="font-serif text-2xl font-semibold text-navy sm:text-3xl">
+      <div className="space-y-1.5">
+        <h2 className="text-fluid-panel-h2 font-serif font-semibold leading-tight text-navy">
           Your Details
         </h2>
-        <p className="text-sm text-muted">
+        <p className="text-fluid-body text-muted">
           Please provide your information for the appointment
         </p>
       </div>
@@ -337,11 +337,11 @@ export function PatientDetailsForm() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t border-border-subtle pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
         <button
           type="button"
           onClick={goToPreviousStep}
-          className="inline-flex items-center gap-2 rounded-lg border border-border-subtle px-5 py-2.5 text-sm font-medium text-navy hover:bg-soft-white"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border-subtle px-5 py-2.5 text-sm font-medium text-navy hover:bg-soft-white"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back</span>
@@ -349,7 +349,7 @@ export function PatientDetailsForm() {
 
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-lg bg-navy px-6 py-2.5 text-sm font-medium text-white hover:bg-teal"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-sm font-medium text-white hover:bg-teal sm:px-6"
         >
           <span>Review Appointment</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

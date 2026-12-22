@@ -71,8 +71,8 @@ export function RenatusLogo({
             className={cn(
               'mt-0.5 truncate font-semibold uppercase text-teal',
               isFooterDark
-                ? 'text-[10px] tracking-[0.16em]'
-                : 'text-[9px] tracking-[0.12em] sm:text-[10px] sm:tracking-[0.16em]',
+                ? 'text-[10.5px] tracking-[0.15em]'
+                : 'text-[9.5px] tracking-[0.11em] sm:text-[10.5px] sm:tracking-[0.15em]',
             )}
           >
             Cancer Centre

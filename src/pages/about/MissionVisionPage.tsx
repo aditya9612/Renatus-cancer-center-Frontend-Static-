@@ -29,36 +29,36 @@ export default function MissionVisionPage() {
 
       <section className="section-padding bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
             <Reveal direction="up">
-              <div className="h-full rounded-2xl border border-border-subtle bg-soft-white p-8 editorial-shadow sm:p-10">
+              <div className="h-full rounded-2xl border border-border-subtle bg-soft-white p-6 editorial-shadow sm:p-9">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold">
                   <Compass className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <span className="mt-5 block text-[11px] font-semibold uppercase tracking-[0.2em] text-teal-dark">
                   Our Mission
                 </span>
-                <h2 className="mt-2 font-serif text-3xl font-semibold text-navy">
+                <h2 className="text-fluid-panel-h2 mt-2 font-serif font-semibold leading-snug text-navy">
                   Compassion Backed by Clinical Clarity
                 </h2>
-                <p className="mt-4 text-base leading-[1.74] text-muted">
+                <p className="text-fluid-lead mt-3.5 max-w-[58ch] leading-[1.74] text-muted">
                   {ABOUT_CONTENT.mission}
                 </p>
               </div>
             </Reveal>
 
             <Reveal direction="up" delay={90}>
-              <div className="h-full rounded-2xl border border-navy/15 bg-navy p-8 text-white editorial-shadow sm:p-10">
+              <div className="h-full rounded-2xl border border-navy/15 bg-navy p-6 text-white editorial-shadow sm:p-9">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal text-white">
                   <Eye className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <span className="mt-5 block text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
                   Our Vision
                 </span>
-                <h2 className="mt-2 font-serif text-3xl font-semibold text-white">
+                <h2 className="text-fluid-panel-h2 mt-2 font-serif font-semibold leading-snug text-white">
                   A Trusted Sanctuary for Cancer Care in Pune
                 </h2>
-                <p className="mt-4 text-base leading-[1.74] text-white/85">
+                <p className="text-fluid-lead mt-3.5 max-w-[58ch] leading-[1.74] text-white/85">
                   {ABOUT_CONTENT.vision}
                 </p>
               </div>
@@ -66,7 +66,7 @@ export default function MissionVisionPage() {
           </div>
 
           <Reveal direction="up" delay={120}>
-            <div className="mt-12 grid grid-cols-1 items-center gap-10 rounded-2xl border border-border-subtle bg-soft-neutral/55 p-8 lg:grid-cols-12 lg:p-10">
+            <div className="mt-9 grid grid-cols-1 items-center gap-7 rounded-2xl border border-border-subtle bg-soft-neutral/55 p-5 sm:mt-12 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10">
               <div className="lg:col-span-6">
                 <ResponsiveImage
                   src="/images/hero-consultation.jpg"
@@ -82,22 +82,22 @@ export default function MissionVisionPage() {
                   <Sparkles className="h-4 w-4 text-gold-deep" aria-hidden="true" />
                   <span>Our Approach</span>
                 </span>
-                <h3 className="mt-2 font-serif text-2xl font-semibold text-navy sm:text-3xl">
+                <h3 className="mt-2 font-serif text-[clamp(1.25rem,1.08rem+0.8vw,1.7rem)] font-semibold leading-snug text-navy">
                   Coordinated Care Around Every Family
                 </h3>
-                <p className="mt-3 text-sm leading-[1.72] text-muted sm:text-base">
+                <p className="text-fluid-lead mt-3 max-w-[60ch] leading-[1.72] text-muted">
                   {ABOUT_CONTENT.approach}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     to="/treatments"
-                    className="btn-press inline-flex min-h-[42px] items-center rounded-lg bg-navy px-5 py-2.5 text-xs font-medium text-white hover:bg-teal"
+                    className="btn-press inline-flex min-h-[44px] items-center rounded-lg bg-navy px-5 py-2.5 text-xs font-medium text-white hover:bg-teal"
                   >
                     Explore Treatments
                   </Link>
                   <Link
                     to="/experts"
-                    className="btn-press inline-flex min-h-[42px] items-center rounded-lg border border-border-subtle bg-white px-5 py-2.5 text-xs font-medium text-navy hover:border-teal"
+                    className="btn-press inline-flex min-h-[44px] items-center rounded-lg border border-border-subtle bg-white px-5 py-2.5 text-xs font-medium text-navy hover:border-teal"
                   >
                     View Our Experts
                   </Link>

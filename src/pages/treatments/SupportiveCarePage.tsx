@@ -57,7 +57,7 @@ export default function SupportiveCarePage() {
             <a
               key={pillar.id}
               href={`#${pillar.anchor}`}
-              className="btn-press inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-soft-white px-4 py-2 text-xs font-medium text-navy hover:border-teal hover:text-teal-dark"
+              className="btn-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border-subtle bg-soft-white px-4 py-2 text-xs font-medium text-navy hover:border-teal hover:text-teal-dark"
             >
               <pillar.icon className="h-3.5 w-3.5 text-teal-dark" aria-hidden="true" />
               <span>{pillar.data.title}</span>
@@ -67,13 +67,13 @@ export default function SupportiveCarePage() {
       </div>
 
       <section className="section-padding bg-soft-white">
-        <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl space-y-8 px-4 sm:space-y-11 sm:px-6 lg:px-8">
           {SUPPORTIVE_PILLARS.map((pillar, idx) => (
             <Reveal key={pillar.id} direction="up" delay={idx * 60}>
-              <div className="rounded-2xl border border-border-subtle bg-white p-6 editorial-shadow sm:p-9">
+              <div className="rounded-2xl border border-border-subtle bg-white p-5 editorial-shadow sm:p-8 lg:p-9">
                 <article
                   id={pillar.anchor}
-                  className="scroll-mt-28 grid grid-cols-1 items-center gap-8 lg:grid-cols-12"
+                  className="scroll-mt-28 grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-9"
                 >
                   <div className={idx % 2 === 1 ? 'lg:order-2 lg:col-span-5' : 'lg:col-span-5'}>
                     <ResponsiveImage
@@ -91,16 +91,16 @@ export default function SupportiveCarePage() {
                       <pillar.icon className="h-4 w-4" aria-hidden="true" />
                       <span>Supportive Oncology Discipline</span>
                     </div>
-                    <h2 className="mt-2 font-serif text-3xl font-semibold text-navy">
+                    <h2 className="text-fluid-section-h2 mt-2 font-serif font-semibold leading-tight text-navy">
                       {pillar.data.title}
                     </h2>
-                    <p className="mt-3 text-sm leading-[1.72] text-muted sm:text-base">
+                    <p className="text-fluid-lead mt-3 max-w-[64ch] leading-[1.72] text-muted">
                       {pillar.data.overview}
                     </p>
 
                     <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                       {pillar.data.keyFocusAreas.map((area) => (
-                        <div key={area} className="flex items-start gap-2 text-xs leading-relaxed text-ink">
+                        <div key={area} className="flex items-start gap-2 text-[13px] leading-relaxed text-ink">
                           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
                           <span>{area}</span>
                         </div>
@@ -110,7 +110,7 @@ export default function SupportiveCarePage() {
                     <div className="mt-6">
                       <Link
                         to={`/book-appointment?department=${encodeURIComponent(pillar.data.title)}`}
-                        className="btn-press inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-xs font-medium text-white hover:bg-teal"
+                        className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-xs font-medium text-white hover:bg-teal"
                       >
                         <CalendarCheck className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                         <span>Request {pillar.data.title} Session</span>

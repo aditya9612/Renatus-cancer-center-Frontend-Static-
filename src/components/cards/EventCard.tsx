@@ -35,7 +35,7 @@ export function EventCard({ event, featured = false }: EventCardProps) {
           />
         </Link>
 
-        <div className="flex flex-col justify-between p-6 sm:p-7 lg:col-span-6">
+        <div className="flex flex-col justify-between p-5 sm:p-7 lg:col-span-6">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center rounded-md border border-border-subtle bg-soft-white px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-dark">
@@ -52,12 +52,12 @@ export function EventCard({ event, featured = false }: EventCardProps) {
             </div>
 
             {event.subtitle && (
-              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep">
+              <p className="mt-3 text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-gold-deep">
                 {event.subtitle}
               </p>
             )}
 
-            <h3 className="mt-2 font-serif text-xl font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark sm:text-2xl">
+            <h3 className="mt-2 font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.55rem)] font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark">
               <Link to={`/events/${event.slug}`}>{event.title}</Link>
             </h3>
 
@@ -126,24 +126,24 @@ export function EventCard({ event, featured = false }: EventCardProps) {
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center rounded-md border border-border-subtle bg-soft-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-teal-dark">
+            <span className="inline-flex items-center rounded-md border border-border-subtle bg-soft-white px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-dark">
               {event.category}
             </span>
             {photoCount > 0 && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted">
-                <Images className="h-3 w-3 text-gold-deep" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-muted">
+                <Images className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
                 <span>{photoCount} Photos</span>
               </span>
             )}
           </div>
 
           {event.subtitle && (
-            <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep">
+            <p className="mt-2.5 text-[11px] font-semibold uppercase leading-snug tracking-[0.08em] text-gold-deep">
               {event.subtitle}
             </p>
           )}
 
-          <h3 className="mt-1.5 font-serif text-lg font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark sm:text-xl">
+          <h3 className="mt-1.5 font-serif text-[clamp(1.1rem,1.02rem+0.35vw,1.25rem)] font-semibold leading-snug text-navy transition-colors group-hover:text-teal-dark">
             <Link to={`/events/${event.slug}`}>{event.title}</Link>
           </h3>
 
@@ -160,7 +160,7 @@ export function EventCard({ event, featured = false }: EventCardProps) {
             </p>
           </div>
 
-          <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">
+          <p className="text-fluid-body mt-3 line-clamp-3 leading-relaxed text-muted">
             {event.shortDescription}
           </p>
         </div>

@@ -20,9 +20,9 @@ export default function PrivacyPolicyPage() {
       />
 
       <section className="section-padding bg-white">
-        <div className="mx-auto max-w-4xl space-y-8 px-4 text-sm leading-relaxed text-ink sm:px-6 lg:px-8">
+        <div className="text-fluid-lead mx-auto max-w-3xl space-y-7 px-4 leading-[1.76] text-ink sm:px-6 lg:px-8">
           {!ENV.isAppointmentApiConfigured && (
-            <div className="rounded-2xl border border-teal/25 bg-soft-white p-5 text-navy">
+            <div className="rounded-2xl border border-teal/25 bg-soft-white p-5 text-[14.5px] leading-relaxed text-navy">
               <strong>Online Form Connection Notice:</strong> Until live backend scheduling is
               activated, details entered in appointment or contact forms stay solely in your
               current browser session and are not transmitted to external servers. To schedule a
@@ -35,8 +35,8 @@ export default function PrivacyPolicyPage() {
           )}
 
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-navy">1. Information Scope</h2>
-            <p className="mt-2 text-muted">
+            <h2 className="text-fluid-panel-h2 font-serif font-semibold text-navy">1. Information Scope</h2>
+            <p className="mt-2.5 text-muted">
               Consultation requests and contact details shared with Renatus Cancer Centre are used
               strictly for appointment coordination, clinical preparation, and patient communication
               in accordance with applicable Indian healthcare and digital privacy standards.
@@ -44,10 +44,10 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-navy">
+            <h2 className="text-fluid-panel-h2 font-serif font-semibold text-navy">
               2. Protection of Clinical Records
             </h2>
-            <p className="mt-2 text-muted">
+            <p className="mt-2.5 text-muted">
               Please avoid entering sensitive diagnostic attachments or confidential medical
               histories into general inquiry fields. Bring physical or digital reports directly to
               your outpatient consultation, or coordinate with reception via{' '}
@@ -63,8 +63,8 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-navy">3. Hospital Address</h2>
-            <p className="mt-2 text-muted">{HOSPITAL_INFO.fullAddress}</p>
+            <h2 className="text-fluid-panel-h2 font-serif font-semibold text-navy">3. Hospital Address</h2>
+            <p className="mt-2.5 text-muted">{HOSPITAL_INFO.fullAddress}</p>
           </div>
         </div>
       </section>

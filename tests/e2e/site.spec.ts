@@ -15,6 +15,7 @@ const ALL_ROUTES = [
   '/experts',
   '/experts/dr-chakor-vora',
   '/experts/dr-parnavi-kherade',
+  '/experts/purva-sharma',
   '/blogs',
   '/blogs/understanding-early-breast-screening-and-awareness',
   '/events',
@@ -101,8 +102,25 @@ test.describe('Renatus Cancer Centre — Full Frontend E2E, Responsive & Accessi
     await page.getByRole('button', { name: 'Psychology' }).click();
     await expect(page.getByRole('heading', { name: 'Dr. Parnavi Kherade' })).toBeVisible();
 
-    await page.getByRole('button', { name: 'Breast Surgeons' }).click();
+    await page.getByRole('button', { name: 'Nutritionists' }).click();
+    await expect(page.getByRole('heading', { name: 'Purva Sharma' })).toBeVisible();
+    const purvaCardImg = page.locator('img[src="/images/purva-sharma.jpg"]');
+    await expect(purvaCardImg).toBeVisible();
+    expect(
+      await purvaCardImg.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
+    ).toBe(true);
+
+    await page.getByRole('button', { name: 'Physiotherapy' }).click();
     await expect(page.getByText(/Individual specialist profiles for this department/i)).toBeVisible();
+
+    // Purva Sharma individual profile page renders her portrait cleanly
+    await page.goto('/experts/purva-sharma', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { name: 'Purva Sharma' })).toBeVisible();
+    const purvaProfileImg = page.locator('img[src="/images/purva-sharma.jpg"]');
+    await expect(purvaProfileImg).toBeVisible();
+    expect(
+      await purvaProfileImg.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
+    ).toBe(true);
 
     // Language switch updates <html lang>
     await page.getByRole('button', { name: 'Select interface language' }).click();

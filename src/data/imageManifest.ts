@@ -227,6 +227,14 @@ export const IMAGE_MANIFEST: Record<string, ImageVariantMetadata> = {
     "webpSrcSet": "/images/pillar-holistic-healing-640w.webp 640w, /images/pillar-holistic-healing.webp 1152w",
     "avifSrcSet": "/images/pillar-holistic-healing-640w.avif 640w, /images/pillar-holistic-healing.avif 1152w"
   },
+  "/images/purva-sharma.jpg": {
+    "width": 1023,
+    "height": 1537,
+    "webpSrc": "/images/purva-sharma.webp",
+    "avifSrc": "/images/purva-sharma.avif",
+    "webpSrcSet": "/images/purva-sharma-640w.webp 640w, /images/purva-sharma.webp 1023w",
+    "avifSrcSet": "/images/purva-sharma-640w.avif 640w, /images/purva-sharma.avif 1023w"
+  },
   "/images/services/service-immunotherapy.jpg": {
     "width": 1152,
     "height": 864,

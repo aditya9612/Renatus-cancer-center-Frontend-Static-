@@ -58,7 +58,7 @@ export function ExpertsSection() {
         </Reveal>
 
         <Reveal direction="up" delay={60}>
-          <p className="mt-7 max-w-[72ch] text-sm leading-[1.74] text-muted sm:text-[15px]">
+          <p className="text-fluid-lead mt-6 max-w-[66ch] leading-[1.72] text-muted">
             Our team brings together verified specialists and coordinated department pathways across
             Medical Oncology, Breast Surgery, Psychology, Nutrition, and Physiotherapy—each focused
             on guiding patients and families with clarity at every step of care.
@@ -78,7 +78,7 @@ export function ExpertsSection() {
                 aria-pressed={selectedSpecialty === spec}
                 onClick={() => setSelectedSpecialty(spec)}
                 className={cn(
-                  'btn-press min-h-[38px] rounded-lg px-4 py-2 text-xs font-medium',
+                  'btn-press min-h-[40px] rounded-lg px-4 py-2 text-xs font-medium',
                   selectedSpecialty === spec
                     ? 'bg-navy text-white shadow-sm'
                     : 'border border-border-subtle bg-white text-muted hover:border-teal/45 hover:text-navy',

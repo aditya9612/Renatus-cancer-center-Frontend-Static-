@@ -97,11 +97,11 @@ export function TimeSlotSelector() {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <h2 className="font-serif text-2xl font-semibold text-navy sm:text-3xl">
+      <div className="space-y-1.5">
+        <h2 className="text-fluid-panel-h2 font-serif font-semibold leading-tight text-navy">
           Select Time Slot
         </h2>
-        <p className="text-sm text-muted">
+        <p className="text-fluid-body text-muted">
           {formatDisplayDate(appointmentDate)}
         </p>
         {appointmentTime && (
@@ -248,11 +248,11 @@ export function TimeSlotSelector() {
         </p>
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t border-border-subtle pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
         <button
           type="button"
           onClick={goToPreviousStep}
-          className="inline-flex items-center gap-2 rounded-lg border border-border-subtle px-5 py-2.5 text-sm font-medium text-navy hover:bg-soft-white"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border-subtle px-5 py-2.5 text-sm font-medium text-navy hover:bg-soft-white"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back</span>
@@ -263,7 +263,7 @@ export function TimeSlotSelector() {
           onClick={handleContinue}
           disabled={!appointmentTime}
           className={cn(
-            'inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-medium transition-all',
+            'inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-all sm:px-6',
             'disabled:cursor-not-allowed disabled:opacity-50',
             appointmentTime
               ? 'bg-navy text-white hover:bg-teal'

@@ -61,11 +61,11 @@ export default function NewBookAppointmentPage() {
             <Reveal direction="up" delay={110} className="lg:col-span-4">
               <aside className="space-y-6">
                 {/* Contact Information */}
-                <div className="space-y-5 rounded-2xl border border-border-subtle bg-white p-6 editorial-shadow">
+                <div className="space-y-4 rounded-2xl border border-border-subtle bg-white p-5 editorial-shadow sm:p-6">
                   <h2 className="font-serif text-xl font-semibold text-navy">
                     Direct Reception Desk
                   </h2>
-                  <p className="text-xs leading-relaxed text-muted">
+                  <p className="text-[13px] leading-relaxed text-muted">
                     For immediate appointment confirmation or urgent outpatient coordination in Pune,
                     reach our care desk directly:
                   </p>
@@ -87,13 +87,13 @@ export default function NewBookAppointmentPage() {
                         {emailUser}@<wbr />{emailDomain}
                       </span>
                     </a>
-                    <div className="flex items-start gap-2.5 text-xs leading-relaxed text-muted">
+                    <div className="flex items-start gap-2.5 text-[13px] leading-relaxed text-muted">
                       <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
                       <span>{HOSPITAL_INFO.fullAddress}</span>
                     </div>
                   </div>
 
-                  <div className="border-t border-border-subtle pt-4 text-xs leading-relaxed text-muted">
+                  <div className="border-t border-border-subtle pt-4 text-[13px] leading-relaxed text-muted">
                     <p className="flex items-center gap-1.5 font-semibold text-navy">
                       <Clock className="h-3.5 w-3.5 text-teal-dark" aria-hidden="true" />
                       <span>OPD Timings &amp; Confirmation</span>
@@ -106,12 +106,12 @@ export default function NewBookAppointmentPage() {
                 </div>
 
                 {/* What to Bring */}
-                <div className="rounded-2xl border border-navy/15 bg-navy p-6 text-white editorial-shadow">
+                <div className="rounded-2xl border border-navy/15 bg-navy p-5 text-white editorial-shadow sm:p-6">
                   <ShieldCheck className="h-6 w-6 text-gold" aria-hidden="true" />
                   <h3 className="mt-3 font-serif text-lg font-semibold text-white">
                     What to Bring to Your Visit
                   </h3>
-                  <ul className="mt-3 space-y-2 text-xs leading-relaxed text-white/85">
+                  <ul className="mt-3 space-y-2 text-[13px] leading-relaxed text-white/85">
                     <li>· Prior pathology or biopsy reports</li>
                     <li>· Ultrasound, mammography, CT, MRI, or PET-CT films/CDs</li>
                     <li>· Current prescription and medication list</li>
@@ -120,7 +120,7 @@ export default function NewBookAppointmentPage() {
                 </div>
 
                 {/* Help Notice */}
-                <div className="rounded-xl border border-teal/25 bg-teal/5 p-5 text-xs leading-relaxed text-navy">
+                <div className="rounded-xl border border-teal/25 bg-teal/5 p-5 text-[13px] leading-relaxed text-navy">
                   <h3 className="font-semibold text-teal-dark">Need Help?</h3>
                   <p className="mt-2">
                     If you have any questions about booking or need assistance, 

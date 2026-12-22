@@ -40,7 +40,7 @@ export function SectionHeading({
       <h2
         id={headingId}
         className={cn(
-          'font-serif text-[clamp(1.6rem,2.8vw,2.4rem)] font-semibold leading-[1.15] tracking-[-0.018em]',
+          'text-fluid-section-h2 font-serif font-semibold leading-[1.15] tracking-[-0.018em]',
           light ? 'text-white' : 'text-navy',
         )}
       >
@@ -49,7 +49,8 @@ export function SectionHeading({
       {description && (
         <p
           className={cn(
-            'mt-3 text-sm leading-[1.7] sm:text-[15px]',
+            'text-fluid-lead mt-3 max-w-[64ch] leading-[1.68]',
+            isCentered && 'mx-auto',
             light ? 'text-white/82' : 'text-muted',
           )}
         >

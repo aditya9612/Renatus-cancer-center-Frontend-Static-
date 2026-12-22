@@ -43,7 +43,7 @@ export function EventsSection() {
                     aria-pressed={categoryFilter === category}
                     onClick={() => setCategoryFilter(category)}
                     className={cn(
-                      'btn-press min-h-[38px] rounded-lg px-4 py-2 text-xs font-medium',
+                      'btn-press min-h-[40px] rounded-lg px-4 py-2 text-xs font-medium',
                       categoryFilter === category
                         ? 'bg-navy text-white shadow-sm'
                         : 'border border-border-subtle bg-soft-white text-muted hover:border-teal/45 hover:text-navy',

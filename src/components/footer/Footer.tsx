@@ -23,19 +23,19 @@ export function Footer() {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent"
       />
 
-      <div className="mx-auto max-w-7xl px-4 pb-28 pt-10 sm:px-6 sm:pb-20 lg:px-8 lg:pb-10 lg:pt-14">
+      <div className="mx-auto max-w-7xl px-4 pb-26 pt-9 sm:px-6 sm:pb-22 sm:pt-12 lg:px-8 lg:pb-10 lg:pt-14">
         {/* Institutional Appointment & Direct Care Invitation Strip */}
-        <Reveal direction="up" className="mb-10">
+        <Reveal direction="up" className="mb-9 sm:mb-10">
           <div className="flex flex-col justify-between gap-5 rounded-2xl border border-white/12 bg-navy/80 p-5 sm:p-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
+              <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold sm:text-xs">
                 <span className="h-px w-6 bg-gold/75" aria-hidden="true" />
                 <span>Renatus Cancer Centre · Pune</span>
               </span>
-              <h2 className="mt-1.5 font-serif text-xl font-semibold text-white sm:text-2xl">
+              <h2 className="text-fluid-panel-h2 mt-1.5 font-serif font-semibold leading-snug text-white">
                 Guidance for New Consultations &amp; Second Opinions
               </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-white/78">
+              <p className="mt-1.5 text-fluid-body leading-relaxed text-white/78">
                 Speak directly with our reception desk or submit an outpatient consultation request online.
               </p>
             </div>
@@ -43,14 +43,14 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 to="/book-appointment"
-                className="btn-press inline-flex items-center gap-2 rounded-lg bg-teal px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white shadow-sm hover:bg-teal-dark"
+                className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-teal px-5 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-white shadow-sm hover:bg-teal-dark"
               >
                 <CalendarCheck className="h-4 w-4 text-gold" aria-hidden="true" />
                 <span>Book Appointment</span>
               </Link>
               <a
                 href={HOSPITAL_INFO.phoneHref}
-                className="btn-press inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-5 py-3 text-xs font-medium text-white hover:border-gold/55 hover:bg-white/12"
+                className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-5 py-2.5 text-xs font-medium text-white hover:border-gold/55 hover:bg-white/12"
               >
                 <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                 <span>{HOSPITAL_INFO.phoneDisplay}</span>
@@ -199,7 +199,7 @@ export function Footer() {
         </div>
 
         {/* Legal & Bottom Bar */}
-        <div className="flex flex-col items-start justify-between gap-3.5 pt-6 text-xs text-white/70 sm:flex-row sm:items-center lg:pr-76">
+        <div className="flex flex-col items-start justify-between gap-3.5 pt-6 text-xs leading-relaxed text-white/75 sm:flex-row sm:items-center sm:pr-72 lg:pr-76">
           <p>
             © {CURRENT_YEAR} {HOSPITAL_INFO.name}, Pune. All rights reserved. Medical content on
             this site is informational and does not replace direct physician evaluation.

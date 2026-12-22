@@ -24,11 +24,11 @@ export function FaqSection() {
               description="Clear guidance on appointment requests, OPD confirmation, reports to carry, billing documentation, and urgent-care steps."
             />
 
-            <div className="mt-6 rounded-xl border border-border-subtle bg-white p-4">
+            <div className="mt-6 rounded-xl border border-border-subtle bg-white p-4 sm:p-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
                 Direct Care Guidance
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-muted">
+              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
                 Need immediate clarification regarding consultation schedules or prior records? Call{' '}
                 <a
                   href={HOSPITAL_INFO.phoneHref}
@@ -84,10 +84,10 @@ export function FaqSection() {
                     className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left sm:px-6 sm:py-5"
                   >
                     <div className="min-w-0 flex-1">
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
                         {faq.category}
                       </span>
-                      <h3 className="mt-1 font-serif text-lg font-semibold leading-snug text-navy">
+                      <h3 className="mt-1 font-serif text-[clamp(1rem,0.95rem+0.25vw,1.125rem)] font-semibold leading-snug text-navy">
                         {faq.question}
                       </h3>
                     </div>
@@ -107,7 +107,7 @@ export function FaqSection() {
                     aria-hidden={!isOpen}
                   >
                     <div className="renatus-accordion-inner">
-                      <p className="border-t border-border-subtle/75 px-4 pb-4 pt-3.5 text-sm leading-[1.72] text-muted sm:px-6 sm:pb-5 sm:pt-4">
+                      <p className="text-fluid-body border-t border-border-subtle/75 px-4 pb-4 pt-3.5 leading-[1.72] text-muted sm:px-6 sm:pb-5 sm:pt-4">
                         {faq.answer}
                       </p>
                     </div>

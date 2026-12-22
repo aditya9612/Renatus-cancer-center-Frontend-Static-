@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   DOCTOR_SPECIALTIES,
@@ -6,6 +8,7 @@ import {
   PENDING_VERIFICATION_DOCTORS,
   VERIFIED_DOCTORS,
 } from '@/data/doctors';
+import { IMAGE_MANIFEST } from '@/data/imageManifest';
 import { RENATUS_EVENTS } from '@/data/events';
 import { EXPERTS_MEGA_MENU, FOOTER_LINKS } from '@/data/navigation';
 import { normalizeBookingDepartment } from '@/data/specialties';
@@ -61,13 +64,38 @@ describe('Specialties & Doctor Directory Single Source of Truth', () => {
     expect(getDoctorsBySpecialty('Psychology').map((d) => d.name)).toContain(
       'Dr. Parnavi Kherade',
     );
+    expect(getDoctorsBySpecialty('Nutritionists').map((d) => d.name)).toContain(
+      'Purva Sharma',
+    );
     expect(getDoctorsForDepartment('Mental Health').map((d) => d.name)).toEqual([
       'Dr. Parnavi Kherade',
     ]);
-    expect(getDoctorsForDepartment('Breast Surgery')).toEqual([]);
-    expect(getDoctorsForDepartment('Nutrition')).toEqual([]);
+    expect(getDoctorsForDepartment('Breast Surgery').map((d) => d.name)).toEqual([
+      'Dr. Reena Anto Johnson',
+    ]);
+    expect(getDoctorsForDepartment('Nutrition').map((d) => d.name)).toEqual([
+      'Purva Sharma',
+    ]);
     expect(getDoctorsForDepartment('Physiotherapy')).toEqual([]);
     expect(normalizeBookingDepartment('Psychology')).toBe('Mental Health');
     expect(normalizeBookingDepartment('Breast Surgeons')).toBe('Breast Surgery');
+    expect(normalizeBookingDepartment('Nutritionists')).toBe('Nutrition');
+  });
+
+  it('includes Purva Sharma verified portrait image and responsive manifest entry', () => {
+    const purva = VERIFIED_DOCTORS.find((doc) => doc.slug === 'purva-sharma');
+    expect(purva).toBeDefined();
+    expect(purva?.image).toBe('/images/purva-sharma.jpg');
+    expect(purva?.specialisation).toBe('Nutritionists');
+
+    const manifestEntry = IMAGE_MANIFEST[purva!.image];
+    expect(manifestEntry).toBeDefined();
+    expect(manifestEntry.width).toBeGreaterThan(0);
+    expect(manifestEntry.height).toBeGreaterThan(0);
+
+    const publicDir = path.resolve(process.cwd(), 'public');
+    expect(fs.existsSync(path.join(publicDir, purva!.image))).toBe(true);
+    expect(fs.existsSync(path.join(publicDir, manifestEntry.webpSrc))).toBe(true);
+    expect(fs.existsSync(path.join(publicDir, manifestEntry.avifSrc))).toBe(true);
   });
 });

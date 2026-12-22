@@ -22,7 +22,13 @@ export function FloatingActions() {
   return (
     <>
       {/* Desktop & tablet floating action stack */}
-      <div className="fixed bottom-20 right-4 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+      <div
+        className={
+          isBookingPage
+            ? 'fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6'
+            : 'fixed bottom-[4.5rem] right-4 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6'
+        }
+      >
         {waOpen && (
           <div
             ref={dialogRef}
@@ -103,7 +109,7 @@ export function FloatingActions() {
           {!isBookingPage && (
             <Link
               to="/book-appointment"
-              className="btn-press hidden items-center gap-2 rounded-lg bg-navy px-4 py-3 text-xs font-medium text-white shadow-lg ring-1 ring-gold/30 hover:-translate-y-0.5 hover:bg-navy-deep sm:inline-flex"
+              className="btn-press hidden h-11 items-center gap-2 rounded-lg bg-navy px-4 text-xs font-medium text-white shadow-lg ring-1 ring-gold/30 hover:-translate-y-0.5 hover:bg-navy-deep sm:inline-flex"
             >
               <CalendarCheck className="h-4 w-4 text-gold" aria-hidden="true" />
               <span>Book Appointment</span>
@@ -114,20 +120,20 @@ export function FloatingActions() {
 
       {/* Mobile fixed bottom appointment bar */}
       {!isBookingPage && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border-subtle bg-white/95 px-4 py-2.5 backdrop-blur-md sm:hidden">
-          <div className="flex items-center gap-2.5">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border-subtle bg-white/95 px-3 py-2 backdrop-blur-md sm:hidden">
+          <div className="flex items-center gap-2">
             <a
               href={HOSPITAL_INFO.phoneHref}
-              className="btn-press inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-border-subtle bg-soft-white py-2.5 text-xs font-medium text-navy"
+              className="btn-press inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-border-subtle bg-soft-white px-2.5 py-2 text-xs font-medium text-navy"
             >
-              <Phone className="h-3.5 w-3.5 text-teal-dark" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 shrink-0 text-teal-dark" aria-hidden="true" />
               <span>Call {HOSPITAL_INFO.phoneDisplay}</span>
             </a>
             <Link
               to="/book-appointment"
-              className="btn-press inline-flex min-h-[44px] flex-[1.4] items-center justify-center gap-1.5 rounded-lg bg-navy py-2.5 text-xs font-medium text-white"
+              className="btn-press inline-flex min-h-[42px] flex-[1.35] items-center justify-center gap-1.5 rounded-lg bg-navy px-2.5 py-2 text-xs font-medium text-white"
             >
-              <CalendarCheck className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+              <CalendarCheck className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
               <span>Book Appointment</span>
             </Link>
           </div>

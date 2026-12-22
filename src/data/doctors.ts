@@ -140,6 +140,8 @@ export const VERIFIED_DOCTORS: DoctorProfile[] = [
     approachQuote: 'Food is the cheapest and most sustainable health investment.',
     image: '/images/purva-sharma.jpg',
     imageAlt: 'Portrait of Purva Sharma, Clinical Dietitian – Onco Nutrition at Renatus Cancer Centre',
+    focalPointClass: 'object-[50%_18%]',
+    profileFocalPointClass: 'object-[50%_42%]',
     isVerified: true,
   },
 ];

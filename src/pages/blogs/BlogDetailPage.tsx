@@ -75,19 +75,19 @@ export default function BlogDetailPage() {
             </div>
           </Reveal>
 
-          <Reveal direction="up" delay={80} className="mt-10 space-y-6 text-base leading-[1.85] text-ink">
+          <Reveal direction="up" delay={80} className="mt-8 space-y-5 text-[clamp(0.95rem,0.92rem+0.2vw,1.0625rem)] leading-[1.82] text-ink sm:mt-10 sm:space-y-6">
             {article.contentParagraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </Reveal>
 
           <Reveal direction="up" delay={100}>
-            <div className="mt-10 rounded-2xl border border-border-subtle bg-soft-neutral/55 p-7">
-              <h2 className="font-serif text-xl font-semibold text-navy">Key Takeaways</h2>
+            <div className="mt-9 rounded-2xl border border-border-subtle bg-soft-neutral/55 p-5 sm:p-7">
+              <h2 className="text-fluid-panel-h2 font-serif font-semibold text-navy">Key Takeaways</h2>
               <ul className="mt-4 space-y-3">
                 {article.keyTakeaways.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5 text-sm text-ink">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
+                  <li key={point} className="text-fluid-body flex items-start gap-2.5 leading-relaxed text-ink">
+                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -95,13 +95,13 @@ export default function BlogDetailPage() {
             </div>
           </Reveal>
 
-          <p className="mt-8 rounded-xl border border-gold/45 bg-gold/10 p-4 text-xs leading-relaxed text-navy">
+          <p className="mt-7 rounded-xl border border-gold/45 bg-gold/10 p-4 text-[13px] leading-relaxed text-navy">
             Medical Disclaimer: Educational articles are provided for general awareness and do not
             replace personalised medical assessment by a qualified specialist.
           </p>
 
-          <div className="mt-14 border-t border-border-subtle pt-10">
-            <h2 className="font-serif text-2xl font-semibold text-navy">Related Reading</h2>
+          <div className="mt-12 border-t border-border-subtle pt-9">
+            <h2 className="text-fluid-panel-h2 font-serif font-semibold text-navy">Related Reading</h2>
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
               {related.map((rel) => (
                 <BlogCard key={rel.id} article={rel} />
